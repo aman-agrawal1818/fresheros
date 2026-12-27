@@ -1,0 +1,2784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#edf5f1" id="themeColorMeta" />
+<script>(function(){try{var t=localStorage.getItem("fresheros_theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<meta name="description" content="FresherOS — the first-year survival kit. One form builds your portfolio, resume and LinkedIn headline. A daily task engine, streaks, proof log and an AI Senior keep you moving." />
+<!-- Content Security Policy: only our own code, Google Fonts and Firebase/Google auth endpoints may load or connect. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" href="data:," />
+<title>FresherOS — First Year Survival Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#edf5f1; --bg2:#e2efe9;
+  --surface:rgba(255,255,255,.78); --surface2:#ffffff;
+  --ink:#0c1c22; --muted:#4d656d;
+  --line:rgba(12,28,34,.16); --line-strong:rgba(12,28,34,.85);
+  --coral:#ff4a2d; --coral-soft:#ffe0d6;
+  --teal:#00917c; --teal-soft:#c8f2e7;
+  --yellow:#ffb703; --yellow-soft:#ffedbe;
+  --blue:#2456e6; --blue-soft:#d7e2ff;
+  --pink:#f15a9e; --pink-soft:#ffdcee;
+  --lime:#7fc51c; --lime-soft:#e8f6c6;
+  --card-ink:#0c1c22;
+  --shadow:0 24px 50px -18px rgba(12,44,52,.28),0 4px 14px rgba(12,44,52,.08);
+  --shadow-sm:0 12px 28px -12px rgba(12,44,52,.32);
+  --radius:26px;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light dark;
+}
+:root[data-theme="dark"]{
+    --bg:#050e13; --bg2:#08161d;
+    --surface:rgba(13,28,36,.72); --surface2:#0d1e27;
+    --ink:#eef7f2; --muted:#9db8b0;
+    --line:rgba(238,247,242,.15); --line-strong:rgba(238,247,242,.85);
+    --coral-soft:#4d2318; --teal-soft:#0c3830; --yellow-soft:#4a3a0d;
+    --blue-soft:#1b2c5c; --pink-soft:#4a1f36; --lime-soft:#2c4212;
+    --card-ink:#eef7f2;
+    --shadow:0 28px 56px -18px rgba(0,0,0,.75),0 4px 16px rgba(0,0,0,.4);
+    --shadow-sm:0 14px 30px -12px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:16.5px;line-height:1.55;
+  overflow-x:clip;position:relative;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--yellow);color:#17202b}
+h1,h2,h3{font-family:var(--font-display);line-height:1.02;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+.mono{font-family:var(--font-mono)}
+
+/* animated gradient mesh + grain + cursor glow */
+.mesh{position:fixed;inset:-12vmax;z-index:-2;pointer-events:none;overflow:hidden}
+.mesh i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.mesh .m1{width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle at 35% 35%,#ffb703,#ff4a2d 68%,transparent 72%)}
+.mesh .m2{width:48vmax;height:48vmax;right:-16vmax;top:6vmax;background:radial-gradient(circle at 40% 40%,#19c8a8,#00917c 62%,transparent 72%)}
+.mesh .m3{width:44vmax;height:44vmax;left:22vmax;bottom:-24vmax;background:radial-gradient(circle at 40% 40%,#6f9bff,#2456e6 60%,transparent 72%);opacity:.42}
+:root[data-theme="dark"] .mesh i{opacity:.34}:root[data-theme="dark"] .mesh .m3{opacity:.3}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cursorGlow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;
+  pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(255,183,3,.20),rgba(0,145,124,.12) 42%,transparent 68%)}
+@media(pointer:coarse){#cursorGlow{display:none}}
+
+#progressBar{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral),var(--yellow),var(--teal),var(--blue));z-index:250;
+  box-shadow:0 2px 14px rgba(255,120,40,.55)}
+
+/* nav — glass, shrinks on scroll */
+header.nav{position:sticky;top:0;z-index:200;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid var(--line);transition:box-shadow .35s}
+body.scrolled header.nav{box-shadow:0 14px 34px -18px rgba(8,30,38,.4)}
+.nav-inner{display:flex;align-items:center;gap:16px;padding:16px 22px;max-width:1200px;margin:0 auto;transition:padding .35s cubic-bezier(.2,.8,.25,1)}
+body.scrolled .nav-inner{padding-top:9px;padding-bottom:9px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.42rem;letter-spacing:-.02em}
+.logo-mark{width:42px;height:42px;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--yellow),var(--coral));
+  display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(255,90,40,.75);transform:rotate(-5deg);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+.logo:hover .logo-mark{transform:rotate(8deg) scale(1.08)}
+.logo em{font-style:normal;color:var(--coral)}
+.nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{position:relative;text-decoration:none;font-weight:650;font-size:.95rem;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;transition:background .25s,color .25s}
+.nav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--coral),var(--yellow));transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{background:color-mix(in srgb,var(--yellow) 26%,transparent)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:12px 26px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-weight:750;font-size:1rem;text-decoration:none;
+  box-shadow:var(--shadow-sm);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .22s cubic-bezier(.2,.8,.25,1),box-shadow .22s,translate .35s cubic-bezier(.2,.8,.25,1)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);
+  transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 36px -14px rgba(8,30,38,.45)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.magnet{transition:transform .22s,box-shadow .22s}
+.btn-coral{background:linear-gradient(135deg,#ff6a3d,var(--coral) 55%,#e8341a);color:#fff;border-color:transparent;box-shadow:0 16px 32px -12px rgba(255,74,45,.75)}
+.btn-teal{background:linear-gradient(135deg,#12b795,var(--teal) 60%,#00705e);color:#fff;border-color:transparent;box-shadow:0 16px 32px -12px rgba(0,145,124,.75)}
+.btn-yellow{background:linear-gradient(135deg,#ffcf3f,var(--yellow) 60%,#f59e00);color:#2a1d00;border-color:transparent;box-shadow:0 16px 32px -12px rgba(255,183,3,.8)}
+.btn-ink{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn-sm{min-height:42px;padding:8px 18px;font-size:.92rem}
+#userChip{display:none;align-items:center;gap:10px;font-weight:750}
+#userChip .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#12b795,var(--teal));color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;box-shadow:var(--shadow-sm)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* hero */
+.hero{position:relative;padding:78px 0 8px;overflow-x:clip}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero-copy{will-change:transform,opacity}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--lime-soft) 82%,transparent);color:var(--card-ink);
+  border-radius:999px;padding:8px 16px;font-weight:750;font-size:.86rem;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(0,145,124,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(0,145,124,0)}100%{box-shadow:0 0 0 0 rgba(0,145,124,0)}}
+.hero h1{font-size:clamp(3rem,7.4vw,5.6rem);font-weight:800;margin:26px 0 20px}
+.hero h1 .line{display:block}
+.hero h1 .hl{position:relative;white-space:nowrap;background:linear-gradient(92deg,var(--teal),#12b795 55%,var(--lime));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .coral{background:linear-gradient(92deg,var(--coral),#ff8a3d 60%,var(--yellow));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:1.19rem;color:var(--muted);max-width:34rem;font-weight:550}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:42px}
+.fact{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 20px;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.fact:hover{transform:translateY(-5px) rotate(-1.2deg)}
+.fact b{font-family:var(--font-display);font-size:1.6rem;display:block;line-height:1.05}
+.fact span{color:var(--muted);font-size:.87rem;font-weight:650}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:38px;font-family:var(--font-mono);
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue .cue-arrow{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--surface);font-size:1rem;letter-spacing:0;
+  animation:cueBob 1.8s ease-in-out infinite;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.scroll-cue.up .cue-arrow{transform:rotate(180deg)}
+@keyframes cueBob{0%,100%{translate:0 0}50%{translate:0 6px}}
+
+/* 3D hero scene */
+.scene{perspective:1400px;min-height:500px;position:relative}
+.scene-inner{position:relative;width:100%;height:500px;transform-style:preserve-3d;will-change:transform}
+.float-card{position:absolute;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;color:var(--card-ink);will-change:transform,translate}
+.fc-portfolio{width:308px;left:1%;top:5%;background:var(--surface);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);transform:rotate(-4deg) translateZ(70px);z-index:3}
+.fc-portfolio .pf-head{display:flex;gap:13px;align-items:center}
+.pf-avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--coral),var(--yellow));
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:#fff;
+  box-shadow:0 12px 24px -10px rgba(255,100,40,.8)}
+.fc-portfolio h3{font-size:1.18rem}
+.fc-portfolio .role{color:var(--muted);font-size:.87rem;font-weight:650}
+.chiprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.79rem;font-weight:750;background:var(--surface2);color:var(--card-ink)}
+.chip.c1{background:var(--teal-soft)}.chip.c2{background:var(--yellow-soft)}.chip.c3{background:var(--blue-soft)}.chip.c4{background:var(--pink-soft)}
+.fc-task{width:278px;right:0;top:35%;color:#2a1d00;
+  background:linear-gradient(145deg,#ffd23f,var(--yellow) 58%,#f59e00);
+  transform:rotate(3.5deg) translateZ(125px);z-index:4;box-shadow:0 34px 54px -18px rgba(245,158,0,.65)}
+.fc-task .tag{font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.fc-task h3{font-size:1.3rem;margin:7px 0 5px}
+.fc-task p{font-size:.92rem;font-weight:650;color:#5c4300}
+.fc-task .task-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-weight:850}
+.fc-task .check{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#12b795,var(--teal));color:#fff;display:grid;place-items:center;font-weight:850;box-shadow:0 10px 20px -8px rgba(0,145,124,.9)}
+.fc-streak{width:238px;left:7%;bottom:1%;color:#fff;
+  background:linear-gradient(150deg,#0dbb9c,var(--teal) 58%,#00695a);
+  transform:rotate(-2.5deg) translateZ(35px);z-index:2;box-shadow:0 34px 54px -18px rgba(0,145,124,.65)}
+.fc-streak .big{font-family:var(--font-display);font-size:2.6rem;font-weight:800;line-height:1}
+.fc-streak .lbl{font-weight:700;opacity:.94;font-size:.91rem}
+.streak-dots{display:flex;gap:6px;margin-top:13px}
+.streak-dots i{width:23px;height:23px;border-radius:8px;border:1.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.22)}
+.streak-dots i.on{background:var(--yellow);border-color:transparent}
+.fc-badge{right:5%;top:0;color:#fff;font-family:var(--font-display);font-weight:800;padding:13px 20px;border-radius:999px;
+  background:linear-gradient(135deg,#ff7ab6,var(--pink) 60%,#d63d82);border-color:transparent;
+  transform:rotate(6deg) translateZ(160px);z-index:5;font-size:1.02rem;box-shadow:0 22px 38px -14px rgba(241,90,158,.8)}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero{padding-top:52px}
+  .scene{min-height:450px}.scene-inner{height:450px}
+  .fc-portfolio{width:min(308px,80vw)}
+  .fc-task{width:min(278px,76vw);top:39%}
+  .fc-streak{width:min(238px,66vw)}
+}
+
+/* velocity marquee */
+.marquee{margin:56px 0 6px;transform:rotate(-1.1deg) scale(1.03);overflow:hidden;padding:15px 0;
+  background:linear-gradient(90deg,#0a2e35,#0c1c22 45%,#123a2e);color:#eef7f2;
+  border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);
+  box-shadow:0 26px 44px -22px rgba(6,26,32,.65)}
+.marquee-track{display:flex;width:max-content;font-family:var(--font-display);font-weight:750;font-size:1.12rem;white-space:nowrap;will-change:transform}
+.marquee-track span{padding:0 18px}
+.marquee-track .star{color:var(--yellow)}
+
+/* sections + ghost words */
+section{padding:96px 0 14px;position:relative;overflow-x:clip}
+section[data-ghost]::before{content:attr(data-ghost);position:absolute;top:26px;left:-.5rem;z-index:0;
+  font-family:var(--font-display);font-weight:800;font-size:clamp(4.6rem,13vw,10.5rem);line-height:1;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 15%,transparent);
+  transform:translateX(var(--gx,0px));pointer-events:none;white-space:nowrap;will-change:transform}
+.sec-head{max-width:46rem;margin-bottom:44px;position:relative;z-index:2}
+.sec-tag{display:inline-block;font-family:var(--font-mono);font-weight:700;font-size:.78rem;letter-spacing:.11em;
+  text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 15px;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sec-head h2{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;margin:18px 0 14px}
+.sec-head p{color:var(--muted);font-size:1.1rem;font-weight:550}
+
+/* bidirectional scroll-scrubbed reveals (JS drives transform both ways) */
+.reveal{opacity:0;will-change:transform,opacity;transform-origin:50% 60%}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+  .scroll-cue .cue-arrow,.eyebrow .dot{animation:none}
+  .btn::before{display:none}
+}
+
+/* steps — 3D tilt + spotlight cards */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+.step{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow);color:var(--card-ink);transform-style:preserve-3d}
+.step::after,.member::after,.sec-card::after,.dash-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 62%);
+  opacity:0;transition:opacity .35s}
+.step:hover::after,.member:hover::after,.sec-card:hover::after,.dash-card:hover::after{opacity:1}
+.step.s1{background:linear-gradient(155deg,var(--coral-soft),color-mix(in srgb,var(--coral-soft) 55%,var(--surface2)))}
+.step.s2{background:linear-gradient(155deg,var(--yellow-soft),color-mix(in srgb,var(--yellow-soft) 55%,var(--surface2)))}
+.step.s3{background:linear-gradient(155deg,var(--teal-soft),color-mix(in srgb,var(--teal-soft) 55%,var(--surface2)))}
+.step .num{font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1;
+  background:linear-gradient(120deg,var(--coral),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step.s2 .num{background:linear-gradient(120deg,#f59e00,var(--coral));-webkit-background-clip:text;background-clip:text}
+.step.s3 .num{background:linear-gradient(120deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text}
+.step h3{font-size:1.42rem;margin:16px 0 9px}
+.step p{font-weight:580;color:color-mix(in srgb,var(--card-ink) 76%,transparent)}
+@media(max-width:840px){.steps{grid-template-columns:1fr}}
+
+/* glass panels + forms */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);
+  padding:32px;backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45)}
+.builder-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+.builder-grid>.panel:last-child{position:sticky;top:104px}
+@media(max-width:960px){.builder-grid{grid-template-columns:1fr}.builder-grid>.panel:last-child{position:static}}
+.field{margin-bottom:17px}
+.field label{display:block;font-weight:750;margin-bottom:7px;font-size:.96rem}
+.field .hint{font-weight:580;color:var(--muted);font-size:.84rem}
+input[type=text],input[type=email],input[type=password],select,textarea{
+  width:100%;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;
+  background:color-mix(in srgb,var(--surface2) 88%,transparent);color:var(--ink);
+  font-family:inherit;font-size:1rem;transition:border-color .25s,box-shadow .25s,transform .25s}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 24%,transparent);transform:translateY(-1px)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two-col{grid-template-columns:1fr}}
+.err{color:#d92d0f;font-weight:750;font-size:.88rem;margin-top:6px;display:none}
+:root[data-theme="dark"] .err{color:#ff9a85}
+.err.show{display:block}
+input.invalid{border-color:#d92d0f;background:#fff1ec;color:#3a1408}
+
+/* output tabs */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{min-height:46px;padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:color-mix(in srgb,var(--surface2) 85%,transparent);color:var(--ink);font-weight:750;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.3),background .25s,color .25s}
+.tab-btn:hover{transform:translateY(-2px)}
+.tab-btn[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:transparent;box-shadow:var(--shadow-sm)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.18)}
+@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(9deg) translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.output-card{border:1px solid var(--line);border-radius:22px;padding:26px;background:color-mix(in srgb,var(--surface2) 90%,transparent);color:var(--ink)}
+.pf-hero{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
+.pf-hero .pf-avatar{width:70px;height:70px;font-size:1.65rem;border-radius:20px}
+.pf-hero h3{font-size:1.7rem}
+.pf-hero .role{color:var(--muted);font-weight:650}
+.output-card h4{font-family:var(--font-display);margin:22px 0 7px;font-size:1.08rem}
+.output-card p{color:var(--muted);font-weight:550}
+.resume-sheet{background:#fff;color:#17202b;border:1px solid rgba(23,32,43,.2);border-radius:16px;padding:28px;font-size:.95rem;box-shadow:var(--shadow-sm)}
+.resume-sheet h3{font-size:1.6rem}
+.resume-sheet .r-contact{color:#5b6572;font-weight:650;font-size:.87rem;margin:4px 0 13px}
+.resume-sheet h4{border-bottom:3px solid var(--yellow);padding-bottom:4px;margin:18px 0 8px;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+.resume-sheet ul{margin:4px 0;padding-left:19px}
+.headline-box{font-family:var(--font-display);font-size:1.34rem;font-weight:750;line-height:1.38;
+  background:linear-gradient(145deg,var(--blue-soft),color-mix(in srgb,var(--blue-soft) 55%,var(--surface2)));
+  color:var(--card-ink);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm)}
+.out-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
+.empty-note{border:2px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:20px;padding:30px;text-align:center;color:var(--muted);font-weight:650}
+
+/* task engine */
+.task-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+.task-grid>.panel:first-child{position:sticky;top:104px}
+@media(max-width:960px){.task-grid{grid-template-columns:1fr}.task-grid>.panel:first-child{position:static}}
+.seg{display:flex;gap:9px;flex-wrap:wrap}
+.seg button{min-height:50px;padding:10px 22px;border-radius:16px;border:1.5px solid var(--line);
+  background:color-mix(in srgb,var(--surface2) 85%,transparent);color:var(--ink);font-weight:800;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.35),background .25s}
+.seg button:hover{transform:translateY(-3px) rotate(-1deg)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#ffcf3f,var(--yellow));color:#2a1d00;border-color:transparent;box-shadow:0 14px 26px -12px rgba(255,183,3,.85)}
+.best-task{position:relative;overflow:hidden;color:#2a1d00;border-radius:28px;box-shadow:0 36px 60px -22px rgba(245,158,0,.7);
+  padding:30px;transform:rotate(-.6deg);
+  background:linear-gradient(150deg,#ffd94d,var(--yellow) 52%,#ff9e2c)}
+.best-task::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-160px;
+  background:radial-gradient(circle,rgba(255,255,255,.55),transparent 66%);pointer-events:none}
+.best-task .tag{font-family:var(--font-mono);font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;position:relative;z-index:1}
+.best-task h3{font-size:1.75rem;margin:9px 0;position:relative;z-index:1}
+.best-task p{font-weight:650;color:#5c4300;position:relative;z-index:1}
+.best-task .meta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0;position:relative;z-index:1}
+.best-task .proof-row{position:relative;z-index:1}
+.alt-list{display:grid;gap:14px;margin-top:20px}
+.alt{border:1px solid var(--line);border-radius:20px;padding:19px 21px;background:var(--surface);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-sm);
+  display:flex;gap:14px;align-items:flex-start;justify-content:space-between;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s}
+.alt:hover{transform:translateY(-4px) rotate(.4deg);box-shadow:var(--shadow)}
+.alt h4{font-family:var(--font-display);margin:0 0 5px;font-size:1.12rem}
+.alt p{color:var(--muted);font-size:.94rem;font-weight:550}
+.alt .pts{font-family:var(--font-mono);font-weight:700;white-space:nowrap;background:var(--lime-soft);color:var(--card-ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.83rem}
+.proof-row{display:flex;gap:11px;margin-top:18px;flex-wrap:wrap}
+.proof-row input{flex:1;min-width:210px;background:rgba(255,255,255,.92);color:#17202b;border-color:rgba(42,29,0,.25)}
+
+/* dashboard */
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+@media(max-width:960px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:28px;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.dash-card h3{font-size:1.28rem;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ring-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ring{position:relative;width:136px;height:136px;flex:none;filter:drop-shadow(0 14px 22px rgba(0,145,124,.35))}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ring-num b{font-family:var(--font-display);font-size:2rem;line-height:1;display:block}
+.ring .ring-num span{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.stat-lines{font-weight:650;color:var(--muted);display:grid;gap:8px}
+.stat-lines b{color:var(--ink);font-family:var(--font-display)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal i{aspect-ratio:1;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--surface2) 85%,transparent);
+  display:grid;place-items:center;font-style:normal;font-size:.73rem;font-weight:750;color:var(--muted);transition:transform .25s}
+.cal i:hover{transform:scale(1.14) rotate(-4deg)}
+.cal i.done{background:linear-gradient(140deg,#12b795,var(--teal));color:#fff;border-color:transparent;box-shadow:0 8px 16px -8px rgba(0,145,124,.9)}
+.cal i.today{box-shadow:0 0 0 3px var(--yellow)}
+.cal-legend{margin-top:13px;color:var(--muted);font-size:.86rem;font-weight:650}
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 18%,transparent);font-weight:680}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{width:36px;height:36px;flex:none;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:800;background:color-mix(in srgb,var(--surface2) 85%,transparent)}
+.lb-row:nth-child(1) .lb-rank{background:linear-gradient(135deg,#ffcf3f,var(--yellow));color:#2a1d00;border-color:transparent}
+.lb-row .lb-pts{margin-left:auto;font-family:var(--font-mono);font-weight:700}
+.demo-tag{font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(135deg,#ff7ab6,var(--pink));color:#fff;border-radius:999px;padding:3px 11px;text-transform:uppercase}
+.timeline{margin-top:22px}
+.tl-item{display:flex;gap:16px;padding:16px 4px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(140deg,#b8e356,var(--lime));color:#1d2c05;
+  display:grid;place-items:center;font-weight:900;box-shadow:0 10px 20px -9px rgba(127,197,28,.9)}
+.tl-item h4{margin:0;font-family:var(--font-display);font-size:1.05rem}
+.tl-item p{color:var(--muted);font-size:.93rem;font-weight:550}
+.tl-item time{font-family:var(--font-mono);font-size:.77rem;color:var(--muted);font-weight:700}
+.lock-panel{text-align:center;padding:58px 28px}
+.lock-panel .lock-ico{width:80px;height:80px;margin:0 auto 20px;border-radius:24px;
+  background:linear-gradient(140deg,#ffcf3f,var(--yellow));display:grid;place-items:center;
+  box-shadow:0 22px 38px -14px rgba(255,183,3,.85);transform:rotate(-5deg)}
+.lock-panel h3{font-size:1.75rem;margin-bottom:10px}
+.lock-panel p{color:var(--muted);max-width:31rem;margin:0 auto 24px;font-weight:550}
+
+/* AI senior */
+.chat-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;align-items:start}
+@media(max-width:960px){.chat-grid{grid-template-columns:1fr}}
+.senior-card{position:sticky;top:104px;overflow:hidden;color:#fff;border-radius:30px;
+  box-shadow:0 38px 64px -24px rgba(36,86,230,.75);padding:32px;transform:rotate(-1deg);
+  background:linear-gradient(155deg,#3d74ff,var(--blue) 52%,#123a9e)}
+.senior-card::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;bottom:-150px;
+  background:radial-gradient(circle,rgba(255,183,3,.5),transparent 66%);pointer-events:none}
+@media(max-width:960px){.senior-card{position:static}}
+.senior-card h3{font-size:1.7rem;margin:16px 0 10px;position:relative;z-index:1}
+.senior-card p{font-weight:580;opacity:.96;position:relative;z-index:1}
+.senior-face{width:72px;height:72px;border-radius:20px;background:linear-gradient(140deg,#ffcf3f,var(--yellow));
+  display:grid;place-items:center;box-shadow:0 18px 32px -12px rgba(0,0,0,.5);position:relative;z-index:1}
+.disclaimer{margin-top:20px;background:rgba(255,255,255,.15);border:1.5px dashed rgba(255,255,255,.65);
+  border-radius:16px;padding:14px 17px;font-size:.89rem;font-weight:650;position:relative;z-index:1;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chat-panel{display:flex;flex-direction:column;height:580px;max-height:80vh;padding:0;overflow:hidden}
+.chat-log{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px;
+  background:color-mix(in srgb,var(--bg2) 72%,transparent)}
+.msg{max-width:84%;padding:14px 18px;border:1px solid var(--line);border-radius:20px;font-weight:580;line-height:1.52;
+  white-space:pre-line;animation:msgIn .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.msg.bot{background:color-mix(in srgb,var(--surface2) 94%,transparent);align-self:flex-start;border-bottom-left-radius:6px;box-shadow:var(--shadow-sm)}
+.msg.me{background:linear-gradient(140deg,#12b795,var(--teal));color:#fff;align-self:flex-end;border-bottom-right-radius:6px;border-color:transparent;box-shadow:0 14px 26px -12px rgba(0,145,124,.85)}
+.msg.typing{font-family:var(--font-mono);color:var(--muted)}
+.chip-asks{display:flex;gap:8px;flex-wrap:wrap;padding:15px 18px 5px}
+.chip-asks button{min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--yellow-soft);color:var(--card-ink);font-weight:750;font-size:.89rem;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.35)}
+.chip-asks button:hover{transform:translateY(-3px) rotate(-1deg)}
+.chat-input{display:flex;gap:10px;padding:15px 18px 19px}
+.chat-input input{flex:1}
+
+/* security */
+.sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;perspective:1200px}
+@media(max-width:840px){.sec-grid{grid-template-columns:1fr}}
+.sec-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);color:var(--card-ink)}
+.sec-card.now{background:linear-gradient(155deg,var(--lime-soft),color-mix(in srgb,var(--lime-soft) 50%,var(--surface2)))}
+.sec-card.next{background:linear-gradient(155deg,var(--blue-soft),color-mix(in srgb,var(--blue-soft) 50%,var(--surface2)))}
+.sec-card h3{font-size:1.48rem;margin-bottom:16px}
+.sec-card ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-weight:620;color:color-mix(in srgb,var(--card-ink) 84%,transparent)}
+.sec-card li{display:flex;gap:11px}
+.sec-card li::before{content:"✓";font-weight:900;color:var(--teal);flex:none}
+.sec-card.next li::before{content:"→";color:var(--blue)}
+.honest-note{margin-top:22px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(150deg,var(--coral-soft),color-mix(in srgb,var(--coral-soft) 55%,var(--surface2)));
+  color:var(--card-ink);padding:23px 27px;font-weight:680;box-shadow:var(--shadow-sm)}
+.rules-card{margin-top:22px;border:1px solid var(--line);border-radius:28px;background:var(--surface);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);padding:30px}
+.rules-card h3{font-size:1.48rem;margin-bottom:11px}
+.rules-card p{color:var(--muted);font-weight:580;margin-bottom:15px}
+.rules-card ol{margin:0 0 19px;padding-left:22px;font-weight:620;color:var(--muted);display:grid;gap:9px}
+.rules-card pre{background:#08161d;color:#c9f5b8;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:21px;
+  white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:.83rem;line-height:1.65;margin:0;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),var(--shadow-sm)}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;perspective:1200px}
+@media(max-width:960px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.team-grid{grid-template-columns:1fr}}
+.member{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:28px;
+  box-shadow:var(--shadow);color:var(--card-ink)}
+.member .m-avatar{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:#fff;margin-bottom:17px;box-shadow:var(--shadow-sm)}
+.member h3{font-size:1.3rem}
+.member p{font-weight:620;color:color-mix(in srgb,var(--card-ink) 76%,transparent);font-size:.94rem;margin-top:6px}
+
+footer{margin-top:110px;position:relative;overflow:hidden;color:#eef7f2;
+  background:linear-gradient(160deg,#0a2e35,#06161c 55%,#0d2b21);
+  padding:64px 0 calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer::before{content:"FresherOS";position:absolute;right:-1rem;bottom:-2.6rem;font-family:var(--font-display);
+  font-weight:800;font-size:clamp(5rem,15vw,12rem);line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px rgba(238,247,242,.14);pointer-events:none}
+footer .wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .f-logo{font-family:var(--font-display);font-weight:800;font-size:2.1rem;letter-spacing:-.02em}
+footer .f-logo em{font-style:normal;color:var(--yellow)}
+footer p{opacity:.85;font-weight:580;max-width:33rem;margin-top:8px}
+
+/* back to top — appears when scrolling up */
+#toTop{position:fixed;right:20px;z-index:220;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+  background:var(--ink);color:var(--bg);font-size:1.25rem;font-weight:900;box-shadow:var(--shadow);
+  display:none;place-items:center;
+  bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.35)}
+#toTop.show{display:grid;animation:toTopIn .45s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes toTopIn{from{opacity:0;transform:translateY(26px) scale(.85)}to{opacity:1;transform:none}}
+#toTop:hover{transform:translateY(-4px)}
+
+/* auth modal */
+.modal-back{position:fixed;inset:0;background:rgba(5,16,20,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:300;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}
+.modal{background:var(--surface);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  border:1px solid var(--line);border-radius:32px;box-shadow:0 44px 90px -28px rgba(0,0,0,.65);
+  width:min(450px,100%);max-height:92vh;overflow-y:auto;padding:32px;animation:pop .4s cubic-bezier(.2,.9,.3,1.18)}
+.modal h2{font-size:1.85rem;margin-bottom:7px}
+.modal .sub{color:var(--muted);font-weight:580;margin-bottom:22px}
+.modal-close{float:right;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);
+  background:var(--coral-soft);color:var(--card-ink);font-weight:900;font-size:1.05rem;box-shadow:var(--shadow-sm);
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.modal-close:hover{transform:rotate(90deg)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:78px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:38px;padding:5px 13px;
+  border:1px solid var(--line);border-radius:11px;background:var(--yellow-soft);color:var(--card-ink);font-weight:800;font-size:.83rem}
+.strength{height:11px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface2);margin-top:10px}
+.strength i{display:block;height:100%;width:0;transition:width .35s,background .35s}
+.strength-lbl{font-size:.84rem;font-weight:750;color:var(--muted);margin-top:6px}
+.auth-note{margin-top:19px;font-size:.87rem;color:var(--muted);font-weight:650;
+  background:color-mix(in srgb,var(--bg2) 75%,transparent);
+  border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:16px;padding:13px 16px}
+.w-full{width:100%}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:19px 0;color:var(--muted);font-weight:750;font-size:.86rem}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;border-top:1.5px dashed color-mix(in srgb,var(--ink) 26%,transparent)}
+.btn-google{background:var(--surface2)}
+.btn-google .g{font-family:var(--font-display);font-weight:800;font-size:1.18rem;
+  background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* toast + confetti + badges */
+#toast{position:fixed;left:50%;z-index:400;max-width:min(92vw,500px);text-align:center;
+  bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,96px) scale(.94);background:var(--ink);color:var(--bg);
+  border:1px solid var(--line);border-radius:18px;padding:15px 24px;font-weight:750;
+  box-shadow:0 26px 50px -18px rgba(0,0,0,.6);opacity:0;
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.25),opacity .35s}
+#toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+.confetti{position:fixed;pointer-events:none;z-index:390;width:11px;height:15px;border-radius:3px}
+.mode-badge{font-family:var(--font-mono);font-size:.69rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--yellow-soft);color:var(--card-ink);white-space:nowrap}
+.mode-badge.live{background:var(--lime-soft)}
+@media(max-width:660px){.mode-badge{display:none}.rules-card .mode-badge{display:inline-block}}
+@media(max-width:560px){
+  section{padding-top:72px}
+  .panel{padding:24px}
+  .hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}
+  .chat-panel{height:540px}
+  .msg{max-width:90%}
+}
+
+/* ===== advanced polish: theme, search, loader, palette, buttons ===== */
+html.theme-anim body,html.theme-anim .panel,html.theme-anim .dash-card,html.theme-anim .alt,
+html.theme-anim header.nav,html.theme-anim .output-card,html.theme-anim input,html.theme-anim select,
+html.theme-anim textarea,html.theme-anim .modal,html.theme-anim .fact,html.theme-anim .chip,
+html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-results{
+  transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+.icon-btn{position:relative;width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow-sm);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.35),box-shadow .3s}
+.icon-btn:hover{transform:translateY(-2px) rotate(-6deg);box-shadow:0 16px 30px -12px rgba(8,30,38,.45)}
+.icon-btn:active{transform:scale(.93)}
+#themeToggle svg{position:absolute;transition:transform .55s cubic-bezier(.2,.9,.3,1.3),opacity .35s}
+#themeToggle .ico-sun{transform:rotate(90deg) scale(.4);opacity:0}
+#themeToggle .ico-moon{transform:none;opacity:1}
+:root[data-theme="dark"] #themeToggle .ico-sun{transform:none;opacity:1}
+:root[data-theme="dark"] #themeToggle .ico-moon{transform:rotate(-90deg) scale(.4);opacity:0}
+#paletteBtn{width:auto;border-radius:999px;padding:0 16px;gap:8px;display:inline-flex;align-items:center;font-weight:750;font-size:.9rem}
+#paletteBtn kbd,.search-bar kbd,.palette-foot kbd,.shortcut-list kbd{font-family:var(--font-mono);font-size:.72rem;font-weight:700;
+  border:1px solid var(--line);border-bottom-width:2.5px;border-radius:7px;padding:2px 7px;background:var(--surface2);color:var(--muted)}
+@media(max-width:760px){#paletteBtn kbd{display:none}#paletteBtn{padding:0 13px}}
+@media(max-width:430px){.logo{font-size:1.22rem}.logo-mark{width:36px;height:36px}#openAuthBtn{padding:8px 13px;font-size:.85rem}}
+
+/* hero search */
+.search-wrap{position:relative;margin-top:34px;max-width:560px;z-index:30}
+.search-bar{position:relative;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 20px;border-radius:999px;
+  background:var(--surface);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:var(--shadow-sm);transition:transform .4s cubic-bezier(.2,.9,.3,1.25),box-shadow .4s}
+.search-bar::before{content:"";position:absolute;inset:-2px;border-radius:999px;z-index:-1;opacity:.75;
+  background:linear-gradient(100deg,var(--coral),var(--yellow),var(--teal),var(--blue),var(--coral));
+  background-size:300% 100%;animation:searchFlow 7s linear infinite;transition:opacity .35s}
+@keyframes searchFlow{to{background-position:300% 0}}
+.search-wrap:focus-within .search-bar{transform:scale(1.025) translateY(-2px);
+  box-shadow:0 26px 48px -18px rgba(0,145,124,.55),0 10px 26px -12px rgba(255,150,40,.5)}
+.search-wrap:focus-within .search-bar::before{opacity:1}
+.search-bar .s-ico{flex:none;display:grid;place-items:center;color:var(--teal);transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.search-wrap:focus-within .s-ico{transform:rotate(-14deg) scale(1.18)}
+.search-bar input{flex:1;min-width:0;border:none!important;background:transparent!important;box-shadow:none!important;
+  min-height:44px;padding:8px 2px;font-size:1rem;font-weight:600;transform:none!important}
+.search-bar input::placeholder{color:var(--muted)}
+.search-bar kbd{flex:none;transition:opacity .3s,transform .3s}
+.search-wrap:focus-within .search-bar kbd{opacity:0;transform:translateX(8px)}
+.search-go{flex:none;min-height:44px;padding:9px 20px}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 12px);border:1px solid var(--line);border-radius:24px;
+  background:color-mix(in srgb,var(--surface2) 94%,transparent);backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 38px 70px -24px rgba(6,26,32,.55);
+  padding:10px;max-height:420px;overflow-y:auto;opacity:0;transform:translateY(-10px) scale(.98);
+  pointer-events:none;transition:opacity .32s,transform .38s cubic-bezier(.2,.9,.3,1.2);transform-origin:50% 0}
+.search-results.open{opacity:1;transform:none;pointer-events:auto}
+.sr-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sr-head button{border:none;background:none;color:var(--coral);font-weight:800;font-size:.78rem;padding:4px 6px}
+.sr-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;border:none;background:transparent;
+  color:var(--ink);border-radius:16px;padding:12px;transition:background .22s,transform .25s cubic-bezier(.2,.9,.3,1.25)}
+.sr-item:hover,.sr-item.active{background:color-mix(in srgb,var(--yellow) 20%,transparent);transform:translateX(5px)}
+.sr-ico{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:1rem;color:#fff;box-shadow:var(--shadow-sm)}
+.sr-ico.feature{background:linear-gradient(140deg,#12b795,var(--teal))}
+.sr-ico.task{background:linear-gradient(140deg,#ffcf3f,var(--yellow));color:#2a1d00}
+.sr-ico.senior{background:linear-gradient(140deg,#3d74ff,var(--blue))}
+.sr-ico.action{background:linear-gradient(140deg,#ff6a3d,var(--coral))}
+.sr-main{flex:1;min-width:0}
+.sr-main b{display:block;font-family:var(--font-display);font-size:1.02rem;line-height:1.25}
+.sr-main span{display:block;color:var(--muted);font-size:.86rem;font-weight:580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-cat{flex:none;font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface);color:var(--muted)}
+.sr-item mark{background:linear-gradient(180deg,transparent 52%,var(--yellow) 52%);color:inherit;padding:0 1px;border-radius:2px}
+:root[data-theme="dark"] .sr-item mark{background:linear-gradient(180deg,transparent 52%,rgba(255,183,3,.75) 52%)}
+.sr-empty{padding:26px 18px;text-align:center;color:var(--muted);font-weight:650}
+.sr-empty b{display:block;font-family:var(--font-display);font-size:1.15rem;color:var(--ink);margin-bottom:5px}
+.recent-chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 12px 10px}
+.recent-chips button{border:1.5px solid var(--line);background:var(--yellow-soft);color:var(--card-ink);
+  border-radius:999px;padding:7px 15px;font-weight:750;font-size:.87rem;min-height:38px;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.35)}
+.recent-chips button:hover{transform:translateY(-2px) rotate(-1deg)}
+
+/* button ripple / spinner / success */
+.btn .ripple,.tab-btn .ripple,.seg button .ripple,.chip-asks button .ripple,.icon-btn .ripple{
+  position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,.15) 62%,transparent 70%);
+  animation:rippleGo .65s ease-out forwards}
+@keyframes rippleGo{to{transform:scale(2.6);opacity:0}}
+.tab-btn,.seg button,.chip-asks button{position:relative;overflow:hidden}
+.btn.loading{pointer-events:none;opacity:.92}
+.btn .btn-spin{width:19px;height:19px;flex:none;border-radius:50%;border:3px solid rgba(255,255,255,.4);
+  border-top-color:#fff;animation:spinGo .7s linear infinite}
+.btn:not(.btn-coral):not(.btn-teal):not(.btn-ink) .btn-spin{border-color:rgba(12,28,34,.22);border-top-color:var(--teal)}
+@keyframes spinGo{to{transform:rotate(360deg)}}
+.btn.success{background:linear-gradient(135deg,#12b795,var(--teal))!important;color:#fff!important;border-color:transparent!important}
+.btn.success .btn-check{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;
+  background:#fff;color:var(--teal);font-weight:900;animation:checkPop .45s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes checkPop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+
+/* branded intro loader */
+#introLoader{position:fixed;inset:0;z-index:900;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(155deg,#0a2e35,#06161c 55%,#0d2b21);color:#eef7f2;
+  animation:loaderFailsafe .6s ease 2.6s forwards}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden}}
+#introLoader.done{transform:translateY(-100%);transition:transform .65s cubic-bezier(.7,0,.25,1)}
+#introLoader .ld-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+#introLoader .ld-b1{width:44vmax;height:44vmax;left:-14vmax;top:-16vmax;background:radial-gradient(circle,#ffb703,#ff4a2d 68%,transparent 72%);animation:ldDrift 3.2s ease-in-out infinite alternate}
+#introLoader .ld-b2{width:40vmax;height:40vmax;right:-14vmax;bottom:-16vmax;background:radial-gradient(circle,#19c8a8,#00917c 62%,transparent 72%);animation:ldDrift 3.8s ease-in-out infinite alternate-reverse}
+@keyframes ldDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(4vmax,3vmax) scale(1.12)}}
+.ld-inner{position:relative;text-align:center;padding:24px}
+.ld-mark{width:92px;height:92px;margin:0 auto 22px;border-radius:27px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--yellow),var(--coral));box-shadow:0 30px 55px -16px rgba(255,110,40,.8);
+  animation:ldMark 1.15s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes ldMark{0%{transform:rotate(-16deg) scale(.4);opacity:0}60%{transform:rotate(7deg) scale(1.1);opacity:1}100%{transform:rotate(-5deg) scale(1)}}
+.ld-mark svg{animation:ldStar 1.6s ease-in-out infinite}
+@keyframes ldStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(14deg)}}
+.ld-word{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,9vw,4.2rem);letter-spacing:-.02em;line-height:1}
+.ld-word span{display:inline-block;opacity:0;transform:translateY(26px) rotateX(80deg);animation:ldLetter .6s cubic-bezier(.2,.9,.3,1.3) forwards}
+.ld-word em{font-style:normal;color:var(--yellow)}
+@keyframes ldLetter{to{opacity:1;transform:none}}
+.ld-tag{margin-top:12px;font-weight:650;opacity:.85;animation:ldLetter .6s ease .55s both}
+.ld-track{width:min(320px,76vw);height:10px;margin:30px auto 12px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.ld-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--yellow),#19c8a8);
+  box-shadow:0 0 18px rgba(255,183,3,.8);transition:width .18s ease}
+.ld-pct{font-family:var(--font-mono);font-weight:700;font-size:.85rem;letter-spacing:.14em;opacity:.9}
+
+/* skeleton loaders */
+.skel{position:relative;overflow:hidden;border-radius:18px;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line)}
+.skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--surface2) 75%,transparent) 50%,transparent 70%);
+  animation:skelSweep 1.15s ease-in-out infinite}
+@keyframes skelSweep{to{transform:translateX(100%)}}
+.skel-card{padding:28px;border-radius:28px}
+.skel-line{height:16px;margin-bottom:13px}
+.skel-line.w40{width:40%}.skel-line.w65{width:65%}.skel-line.w85{width:85%}
+.skel-title{height:30px;width:58%;margin-bottom:18px}
+
+/* command palette + shortcuts */
+.palette{width:min(620px,100%);padding:14px;border-radius:28px}
+.palette-input-row{display:flex;align-items:center;gap:12px;padding:6px 12px 12px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.palette-input-row input{border:none!important;background:transparent!important;box-shadow:none!important;min-height:48px;
+  font-size:1.12rem;font-weight:650;padding:8px 2px;transform:none!important}
+.palette-list{max-height:min(52vh,440px);overflow-y:auto;padding:10px 2px 4px}
+.palette-foot{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px 6px;color:var(--muted);font-size:.82rem;font-weight:650;
+  border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.shortcut-list{display:grid;gap:6px;margin-top:8px}
+.shortcut-list div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 6px;
+  border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 16%,transparent);font-weight:650}
+.shortcut-list div:last-child{border-bottom:none}
+.shortcut-list .keys{display:flex;gap:6px;flex:none}
+
+/* weekly chart */
+.week-chart{display:flex;align-items:flex-end;gap:12px;height:168px;padding-top:16px}
+.wc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end;min-width:0}
+.wc-val{font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:var(--muted)}
+.wc-bar{width:min(44px,100%);border-radius:12px 12px 6px 6px;height:6px;min-height:6px;
+  background:linear-gradient(180deg,#19c8a8,var(--teal));box-shadow:0 12px 22px -12px rgba(0,145,124,.8);
+  transition:height .9s cubic-bezier(.2,.9,.25,1.15)}
+.wc-col.today .wc-bar{background:linear-gradient(180deg,#ffcf3f,var(--yellow) 60%,#f59e00);box-shadow:0 12px 22px -12px rgba(255,170,0,.85)}
+.wc-day{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.wc-col.today .wc-day{color:var(--ink)}
+
+/* polished toast */
+#toast{display:flex;align-items:center;gap:12px;text-align:left;padding:15px 22px 18px;overflow:hidden;
+  transition:transform .55s cubic-bezier(.2,.9,.3,1.3),opacity .35s}
+#toast::before{content:"✓";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,#12b795,var(--teal));color:#fff;font-weight:900;font-size:.95rem;
+  box-shadow:0 8px 18px -8px rgba(0,145,124,.9)}
+#toast[data-type="warn"]::before{content:"!";background:linear-gradient(140deg,#ff6a3d,var(--coral))}
+#toast::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--coral),var(--yellow),var(--teal))}
+#toast.show::after{animation:toastBar 3.4s linear forwards}
+@keyframes toastBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* page transition wipe */
+#pageWipe{position:fixed;inset:0;z-index:800;pointer-events:none;transform:scaleY(0);transform-origin:50% 100%;
+  background:linear-gradient(160deg,var(--teal),#0a2e35 60%,var(--coral))}
+#pageWipe.go{animation:wipeGo .62s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes wipeGo{0%{transform:scaleY(0);transform-origin:50% 100%}42%{transform:scaleY(1);transform-origin:50% 100%}
+  58%{transform:scaleY(1);transform-origin:50% 0}100%{transform:scaleY(0);transform-origin:50% 0}}
+@media(prefers-reduced-motion:reduce){
+  #introLoader{animation:none}
+  .search-bar::before,.skel::after,#toast.show::after{animation:none}
+  .ld-mark,.ld-mark svg,.ld-word span,.ld-tag{animation:none;opacity:1;transform:none}
+}
+
+
+/* header fit + search contrast fixes */
+.btn{white-space:nowrap}
+.login-short{display:none}
+.nav-links a{padding:9px 10px;font-size:.93rem}
+.search-bar{background:color-mix(in srgb,var(--surface2) 93%,transparent)}
+.search-bar input::placeholder{color:color-mix(in srgb,var(--ink) 58%,transparent);opacity:1}
+@media(max-width:1280px){header.nav .mode-badge{display:none}#paletteBtn kbd{display:none}}
+@media(max-width:1080px){#paletteBtn span{display:none}#paletteBtn{padding:0 13px}}
+@media(max-width:640px){
+  .nav-inner{gap:8px;padding-left:14px;padding-right:14px}
+  .logo{gap:8px;font-size:1.08rem}
+  .logo-mark{width:35px;height:35px;border-radius:11px}
+  .icon-btn{width:42px;height:42px}
+  #paletteBtn{padding:0 11px}
+  .login-long{display:none}.login-short{display:inline}
+  #openAuthBtn{padding:8px 15px;font-size:.9rem;min-height:42px}
+  .search-bar{padding-left:15px}
+  .search-bar kbd{display:none}
+  .search-go{padding:9px 15px}
+}
+
+
+/* search gradient as border only, readable surface on top */
+.search-bar::before{display:none}
+.search-wrap::before{content:"";position:absolute;inset:-2px;border-radius:999px;z-index:0;opacity:.8;
+  background:linear-gradient(100deg,var(--coral),var(--yellow),var(--teal),var(--blue),var(--coral));
+  background-size:300% 100%;animation:searchFlow 7s linear infinite;transition:opacity .35s}
+.search-wrap:focus-within::before{opacity:1}
+.search-bar{z-index:1;background:var(--surface2)}
+:root[data-theme="dark"] .search-bar{background:#0d1e27}
+.search-results{z-index:2}
+@media(prefers-reduced-motion:reduce){.search-wrap::before{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="introLoader" role="status" aria-label="Loading FresherOS">
+  <i class="ld-blob ld-b1"></i><i class="ld-blob ld-b2"></i>
+  <div class="ld-inner">
+    <div class="ld-mark" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.6 9l6.9.5-5.3 4.5 1.7 6.7L12 17l-5.9 3.7 1.7-6.7L2.5 9.5 9.4 9z" fill="#17202b"/></svg></div>
+    <div class="ld-word" aria-hidden="true"><span style="animation-delay:.05s">F</span><span style="animation-delay:.11s">r</span><span style="animation-delay:.17s">e</span><span style="animation-delay:.23s">s</span><span style="animation-delay:.29s">h</span><span style="animation-delay:.35s">e</span><span style="animation-delay:.41s">r</span><span style="animation-delay:.47s"><em>O</em></span><span style="animation-delay:.53s"><em>S</em></span></div>
+    <p class="ld-tag">One form · One daily task · Daily proof</p>
+    <div class="ld-track"><div class="ld-bar" id="ldBar"></div></div>
+    <div class="ld-pct" id="ldPct">0%</div>
+  </div>
+</div>
+<div id="pageWipe" aria-hidden="true"></div>
+
+<div id="progressBar" aria-hidden="true"></div>
+<div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="FresherOS home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.6 9l6.9.5-5.3 4.5 1.7 6.7L12 17l-5.9 3.7 1.7-6.7L2.5 9.5 9.4 9z" fill="#17202b"/></svg>
+      </span>
+      Fresher<em>OS</em>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#builder">Builder</a>
+      <a href="#tasks">Daily Task</a>
+      <a href="#senior">AI Senior</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#security">Security</a>
+      <a href="#team">Team</a>
+    </nav>
+    
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="Open search and command palette">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11Z" fill="currentColor"/></svg>
+      <svg class="ico-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffb703"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" stroke="#ffb703" stroke-width="2.3" stroke-linecap="round"/></svg>
+    </button>
+    <span class="mode-badge live" id="modeBadge" title="Backend mode">● Firebase connected</span>
+    <div id="authArea">
+      <button class="btn btn-coral btn-sm" id="openAuthBtn" type="button"><span class="login-long">Log in / Sign up</span><span class="login-short">Log in</span></button>
+      <div id="userChip">
+        <span class="avatar" id="userAvatar">A</span>
+        <span id="userName">Student</span>
+        <button class="btn btn-sm" id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Built for first-years · Team Rising Stars</span>
+        <h1><span class="line">Your first year,</span><span class="line">finally <span class="hl">on rails.</span></span><span class="line coral">Not on luck.</span></h1>
+        <p class="lede">One form builds your portfolio, resume and LinkedIn headline. Then FresherOS gives you one right-sized task every day, tracks your streak and proof, and an AI Senior answers the questions you are too shy to ask.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-coral" href="#builder">Build my profile →</a>
+          <a class="btn btn-yellow" href="#tasks">Get today's task</a>
+        </div>
+        
+        <div class="search-wrap" id="searchWrap">
+          <form class="search-bar" id="siteSearchForm" role="search" autocomplete="off">
+            <span class="s-ico" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.5"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+            <input type="text" id="siteSearch" placeholder="Search tasks, features, senior topics…" aria-label="Search FresherOS" role="combobox" aria-expanded="false" aria-controls="searchResults" />
+            <kbd>Ctrl K</kbd>
+            <button class="btn btn-teal search-go" type="submit">Search</button>
+          </form>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><b>1 form</b><span>→ 3 ready outputs</span></div>
+          <div class="fact"><b>5 min</b><span>smallest daily task</span></div>
+          <div class="fact"><b>Daily</b><span>streak + proof log</span></div>
+        </div>
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true"><span class="cue-arrow">↓</span> Scroll — effects run both ways</div>
+      </div>
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="scene-inner" id="sceneInner">
+          <div class="float-card fc-badge" data-depth="26">★ FresherOS</div>
+          <div class="float-card fc-portfolio" data-depth="12">
+            <div class="pf-head">
+              <div class="pf-avatar" id="heroAvatar">YO</div>
+              <div>
+                <h3 id="heroName">Your Name</h3>
+                <div class="role" id="heroRole">B.Tech CSE · First Year</div>
+              </div>
+            </div>
+            <div class="chiprow" id="heroChips">
+              <span class="chip c1">HTML</span><span class="chip c2">Python</span><span class="chip c3">GitHub</span><span class="chip c4">Public Speaking</span>
+            </div>
+            <p style="margin-top:14px;font-weight:600;color:#5b6572;font-size:.9rem">Portfolio, resume &amp; headline — generated from one form, in seconds.</p>
+          </div>
+          <div class="float-card fc-task" data-depth="20">
+            <div class="tag">Today's 5-min task</div>
+            <h3>Push one commit to GitHub</h3>
+            <p>Small proof beats big plans. Every single day.</p>
+            <div class="task-meta"><span>+20 points</span><span class="check">✓</span></div>
+          </div>
+          <div class="float-card fc-streak" data-depth="7">
+            <div class="big" id="heroStreak">0 days</div>
+            <div class="lbl">current streak — keep it alive</div>
+            <div class="streak-dots" id="heroDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how" data-ghost="SYSTEM">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--coral-soft);color:var(--card-ink)">How it works</span>
+        <h2>Three steps. Zero confusion.</h2>
+        <p>Most freshers don't lack talent — they lack a system. FresherOS is that system, small enough to actually use every day.</p>
+      </div>
+      <div class="steps">
+        <article class="step s1 reveal"><div class="num">01</div><h3>Fill one form</h3><p>Name, college, branch, goal, level and skills. FresherOS instantly writes your portfolio preview, a clean resume and a LinkedIn headline worth copying.</p></article>
+        <article class="step s2 reveal"><div class="num">02</div><h3>Do today's task</h3><p>Tell us your goal, level and free time — 5, 30 or 60 minutes. The engine picks the single best task, plus alternatives if you want a swap.</p></article>
+        <article class="step s3 reveal"><div class="num">03</div><h3>Log proof, grow streak</h3><p>Mark it done, add a one-line proof, earn points. Your dashboard shows the score ring, streak calendar and a timeline of everything you've actually done.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section id="builder" data-ghost="BUILD">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--yellow-soft);color:var(--card-ink)">Profile Builder</span>
+        <h2>One form. Portfolio, resume, headline.</h2>
+        <p>Fill it once — all three outputs update live as you type. Download the resume, copy the headline, done.</p>
+      </div>
+      <div class="builder-grid">
+        <form class="panel reveal" id="profileForm" novalidate>
+          <div class="field">
+            <label for="fName">Full name</label>
+            <input type="text" id="fName" autocomplete="name" placeholder="e.g. Aarav Sharma" />
+            <p class="err" id="eName">Please enter your name (at least 2 characters).</p>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="fCollege">College</label>
+              <input type="text" id="fCollege" placeholder="e.g. Medi-Caps University" />
+              <p class="err" id="eCollege">Please enter your college.</p>
+            </div>
+            <div class="field">
+              <label for="fBranch">Branch</label>
+              <select id="fBranch">
+                <option>CSE</option><option>IT</option><option>AI &amp; ML</option><option>Data Science</option>
+                <option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="fGoal">Main goal this year</label>
+              <select id="fGoal">
+                <option value="coding">Learn coding</option>
+                <option value="portfolio">Build portfolio &amp; personal brand</option>
+                <option value="hackathon">Win hackathons</option>
+                <option value="internship">Get an internship</option>
+                <option value="academics">Top my academics</option>
+                <option value="communication">Communication &amp; confidence</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fLevel">Current level</label>
+              <select id="fLevel">
+                <option value="beginner">Beginner — just starting</option>
+                <option value="intermediate">Intermediate — basics done</option>
+                <option value="advanced">Advanced — building projects</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fSkills">Skills <span class="hint">(comma separated)</span></label>
+            <input type="text" id="fSkills" placeholder="HTML, CSS, Python, Canva" />
+            <p class="err" id="eSkills">Add at least one skill — even "MS Word" counts.</p>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" />
+            <p class="err" id="eEmail">That email doesn't look right.</p>
+          </div>
+          <div class="field">
+            <label for="fAbout">One line about you <span class="hint">(optional)</span></label>
+            <textarea id="fAbout" placeholder="First-year student who loves building small things and showing up daily."></textarea>
+          </div>
+          <button class="btn btn-coral w-full" type="submit">Generate my profile ✦</button>
+          <p style="margin-top:13px;color:var(--muted);font-size:.88rem;font-weight:600;text-align:center">Signed in? Your profile syncs to Cloud Firestore, so it follows you across devices. Using FresherOS as a guest? Everything stays saved only in this browser on this device.</p>
+        </form>
+
+        <div class="panel reveal" aria-live="polite">
+          <div class="tabs" role="tablist" aria-label="Generated outputs">
+            <button class="tab-btn" role="tab" aria-selected="true" data-tab="tabPortfolio" type="button">Portfolio</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tabResume" type="button">Resume</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tabLinkedin" type="button">LinkedIn headline</button>
+          </div>
+
+          <div class="tab-panel active" id="tabPortfolio" role="tabpanel">
+            <div id="portfolioOut"><div class="empty-note">Your portfolio preview will appear here.<br/>Start typing on the left — it updates live.</div></div>
+            <div class="out-actions">
+              <button class="btn btn-teal btn-sm" id="copyPortfolioBtn" type="button">Copy portfolio summary</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tabResume" role="tabpanel">
+            <div id="resumeOut"><div class="empty-note">Your resume preview will appear here, ready to download.</div></div>
+            <div class="out-actions">
+              <button class="btn btn-yellow btn-sm" id="downloadResumeBtn" type="button">Download resume (.html)</button>
+              <button class="btn btn-sm" id="copyResumeBtn" type="button">Copy resume text</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tabLinkedin" role="tabpanel">
+            <div id="headlineOut"><div class="empty-note">Your LinkedIn headline will appear here.</div></div>
+            <div class="out-actions">
+              <button class="btn btn-coral btn-sm" id="copyHeadlineBtn" type="button">Copy headline</button>
+              <button class="btn btn-sm" id="regenHeadlineBtn" type="button">Try another style</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TASK ENGINE -->
+  <section id="tasks" data-ghost="DAILY">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--teal-soft);color:var(--card-ink)">Daily Task Engine</span>
+        <h2>One task. Right size. Every day.</h2>
+        <p>The engine matches your goal, your level, the time you actually have, and your current streak — then picks the single best next move.</p>
+      </div>
+      <div class="task-grid">
+        <div class="panel reveal">
+          <div class="field">
+            <label for="tGoal">Goal</label>
+            <select id="tGoal">
+              <option value="coding">Learn coding</option>
+              <option value="portfolio">Build portfolio &amp; personal brand</option>
+              <option value="hackathon">Win hackathons</option>
+              <option value="internship">Get an internship</option>
+              <option value="academics">Top my academics</option>
+              <option value="communication">Communication &amp; confidence</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tLevel">Level</label>
+            <select id="tLevel">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Time you have today</label>
+            <div class="seg" id="timeSeg" role="group" aria-label="Available time">
+              <button type="button" data-time="5" aria-pressed="true">5 min</button>
+              <button type="button" data-time="30" aria-pressed="false">30 min</button>
+              <button type="button" data-time="60" aria-pressed="false">60 min</button>
+            </div>
+          </div>
+          <button class="btn btn-teal w-full" id="genTaskBtn" type="button">Pick my best task ✦</button>
+          <div class="stat-lines" style="margin-top:22px">
+            <span>Current streak: <b id="sideStreak">0 days</b></span>
+            <span>Total points: <b id="sidePoints">0</b></span>
+            <span>Tasks completed: <b id="sideDone">0</b></span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div id="bestTaskOut"></div>
+          <div class="alt-list" id="altTaskOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" data-ghost="PROOF">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--blue-soft);color:var(--card-ink)">Dashboard</span>
+        <h2>Proof over promises.</h2>
+        <p>Your progress score, streak calendar and proof timeline — everything you've actually done, in one place.</p>
+      </div>
+      <div id="dashLocked" class="panel lock-panel reveal">
+        <div class="lock-ico" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" fill="#17202b"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#17202b" stroke-width="2.6"/><circle cx="12" cy="15" r="2" fill="#ffc531"/></svg>
+        </div>
+        <h3>Your dashboard is locked</h3>
+        <p>Create a free account or log in to see your progress score, streak calendar, leaderboard and proof timeline. Your tasks and points are already being counted on this device.</p>
+        <button class="btn btn-coral" id="dashLoginBtn" type="button">Log in to unlock</button>
+      </div>
+      <div id="dashContent" hidden>
+        <div class="dash-grid">
+          <div class="dash-card reveal">
+            <h3>Progress score</h3>
+            <div class="ring-wrap">
+              <div class="ring" role="img" aria-label="Progress score ring">
+                <svg width="132" height="132" viewBox="0 0 132 132">
+                  <circle cx="66" cy="66" r="56" fill="none" stroke="var(--bg2)" stroke-width="15"/>
+                  <circle id="ringFg" cx="66" cy="66" r="56" fill="none" stroke="var(--teal)" stroke-width="15" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="351.8" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1)"/>
+                </svg>
+                <div class="ring-num"><div><b id="scoreNum">0</b><span>/ 100 score</span></div></div>
+              </div>
+              <div class="stat-lines">
+                <span>Points: <b id="dashPoints">0</b></span>
+                <span>Streak: <b id="dashStreak">0 days</b></span>
+                <span>Best streak: <b id="dashBest">0 days</b></span>
+                <span>Tasks done: <b id="dashDone">0</b></span>
+              </div>
+            </div>
+            <p style="margin-top:16px;color:var(--muted);font-size:.9rem;font-weight:600">Score grows with points, streak length and consistency over the last 28 days.</p>
+          </div>
+          <div class="dash-card reveal">
+            <h3>Streak calendar <span style="color:var(--muted);font-size:.85rem;font-family:var(--font-body);font-weight:600">last 28 days</span></h3>
+            <div class="cal" id="streakCal" aria-label="Streak calendar, last 28 days"></div>
+            <p class="cal-legend">Green = task completed · ring = today. One green square a day is the whole game.</p>
+          </div>
+          <div class="dash-card reveal">
+            <h3>Leaderboard <span class="demo-tag">Sample</span></h3>
+            <div id="leaderboard"></div>
+            <p style="margin-top:13px;color:var(--muted);font-size:.86rem;font-weight:600">Sample names show how ranking works — your row uses your real points, synced to your account.</p>
+          </div>
+        </div>
+        <div class="dash-card timeline reveal">
+          <h3>Proof timeline</h3>
+          <div id="proofTimeline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI SENIOR -->
+  <section id="senior" data-ghost="SENIOR">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--pink-soft);color:var(--card-ink)">AI Senior</span>
+        <h2>Ask what you'd ask a senior.</h2>
+        <p>Clubs, coding, hackathons, internships, or just "I feel lazy today" — get a straight, practical answer with a next step.</p>
+      </div>
+      <div class="chat-grid">
+        <div class="senior-card reveal">
+          <div class="senior-face" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M12 4 22 9l-10 5L2 9z" fill="#2a1d00"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3z" fill="#2a1d00" opacity=".72"/><path d="M22 9v5" stroke="#2a1d00" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Meet your AI Senior</h3>
+          <p>Trained on the questions every first-year actually asks. It knows your goal, level and streak from this page, so answers stay personal and practical — never generic gyaan.</p>
+          <div class="disclaimer">Guidance, not official notices. For exam dates, fees, attendance rules and deadlines, always confirm with your college office or official circular.</div>
+        </div>
+        <div class="panel chat-panel reveal">
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <div class="chip-asks" id="chipAsks">
+            <button type="button">Which clubs should I join?</button>
+            <button type="button">How do I start coding?</button>
+            <button type="button">First hackathon tips</button>
+            <button type="button">Internship in first year?</button>
+            <button type="button">I feel lazy today</button>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <input type="text" id="chatText" placeholder="Ask your senior anything…" aria-label="Ask your AI Senior" autocomplete="off" />
+            <button class="btn btn-coral" type="submit">Ask</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" data-ghost="SECURE">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--lime-soft);color:var(--card-ink)">Security, honestly</span>
+        <h2>No fake "100% secure" claims.</h2>
+        <p>FresherOS is live on Firebase — real accounts, a real database, and owner-only access rules. Here is exactly what protects your data today, and what comes next.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="sec-card now reveal">
+          <h3>Live today</h3>
+          <ul>
+            <li>Real accounts with Firebase Authentication — email/password and Google sign-in. Your password is handled by Firebase's secure auth service; FresherOS never sees or stores it.</li>
+            <li>Your profile, points, streak and proof log sync to Cloud Firestore, so your progress follows you across devices.</li>
+            <li>Firestore security rules enforce owner-only access: you can read and write only your own document — nobody else's.</li>
+            <li>Strict input validation, password-strength meter, show/hide, login lockout after 5 failed attempts (15 minutes), and rate limits on signup, AI Senior chat and task completion.</li>
+            <li>Dashboard stays locked until you log in, logout clears your session instantly, and every input is escaped against XSS under a Content-Security-Policy that only allows Firebase/Google endpoints.</li>
+          </ul>
+        </div>
+        <div class="sec-card next reveal">
+          <h3>Production roadmap</h3>
+          <ul>
+            <li>Email verification at signup and a self-serve password-reset flow.</li>
+            <li>College-email verification so leaderboards can be campus-wise and real.</li>
+            <li>Data export and one-tap account deletion, right from your dashboard.</li>
+            <li>App Check and abuse monitoring as the student base grows.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="honest-note reveal">Honest note: no product on the internet is literally "100% secure", and anyone who claims otherwise is selling something. What FresherOS does is use Firebase Authentication and owner-only Firestore rules — the same building blocks production apps ship with — plus lockouts, rate limits and XSS protection on top. Still, use a unique password here, turn on 2-Step Verification for your Google account, and log out on shared devices: a local cache on this device keeps your progress loading fast.</div>
+      <div class="rules-card reveal">
+        <h3>Firebase backend — live <span class="mode-badge live" id="modeBadge2">● Firebase connected</span></h3>
+        <p>FresherOS runs on its own Firebase project (<span class="mono">fresheros</span>): Firebase Authentication for accounts and Cloud Firestore for your progress data. What is configured:</p>
+        <ol>
+          <li><b>Authentication</b> with Email/Password and Google sign-in providers enabled.</li>
+          <li><b>Cloud Firestore</b> in production mode, storing each student's state in their own <span class="mono">users/{uid}</span> document.</li>
+          <li><b>Security rules</b> (below) that allow each signed-in student to read and write only their own document — everything else is denied.</li>
+          <li>If Firebase ever fails to load (for example, no network), the app falls back to a local mode on this device instead of breaking, and the badge above says so honestly.</li>
+        </ol>
+        <p style="margin-bottom:10px"><b>Firestore security rules</b> — every student can read and write only their own document:</p>
+        <pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         &amp;&amp; request.auth.uid == userId;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}</pre>
+        <p style="margin-top:14px">Extra guards active on top of Firebase: login lockout after 5 failed attempts (15 minutes), signup throttling, AI Senior rate limit (20 messages/minute), task-completion debounce, full input escaping against XSS, and a Content-Security-Policy that only allows Firebase/Google endpoints. No secrets live in this code — a Firebase web config is a public project identifier, and the rules above are what protect the data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" data-ghost="RISING">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--coral-soft);color:var(--card-ink)">Team Rising Stars</span>
+        <h2>Built by freshers, for freshers.</h2>
+        <p>Four first-years who felt the same confusion — and decided to build the system they wished existed on day one.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal" style="background:var(--coral-soft)">
+          <div class="m-avatar" style="background:var(--coral)">AA</div>
+          <h3>Aman Agrawal</h3>
+          <p>Team lead · product &amp; development. Turns the idea into a working product and keeps the team shipping.</p>
+        </article>
+        <article class="member reveal" style="background:var(--yellow-soft)">
+          <div class="m-avatar" style="background:var(--yellow);color:#17202b">AN</div>
+          <h3>Arpita Nagar</h3>
+          <p>UI/UX &amp; design. Owns the look, flow and feel so freshers actually enjoy opening FresherOS daily.</p>
+        </article>
+        <article class="member reveal" style="background:var(--teal-soft)">
+          <div class="m-avatar" style="background:var(--teal)">AM</div>
+          <h3>Anjali Modi</h3>
+          <p>Content &amp; AI Senior logic. Writes the task bank and senior-style answers students can trust.</p>
+        </article>
+        <article class="member reveal" style="background:var(--blue-soft)">
+          <div class="m-avatar" style="background:var(--blue)">HP</div>
+          <h3>Harshada Patil</h3>
+          <p>Testing &amp; documentation. Breaks things before judges do, and keeps every claim honest.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="f-logo">Fresher<em>OS</em></div>
+      <p>The first-year survival kit — one form, one daily task, daily proof. Built by Team Rising Stars for The Code Solstice.</p>
+    </div>
+    <a class="btn btn-yellow" href="#builder">Start building →</a>
+  </div>
+</footer>
+
+
+<div class="modal-back" id="paletteBack" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="modal palette">
+    <div class="palette-input-row">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="var(--teal)" stroke-width="2.5"/><path d="m20 20-3.8-3.8" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <input type="text" id="paletteInput" placeholder="Type a task, feature or command…" aria-label="Command palette search" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-list" id="paletteList" role="listbox" aria-label="Commands"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>?</kbd> all shortcuts</span></div>
+  </div>
+</div>
+<div class="modal-back" id="shortcutsBack" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+  <div class="modal">
+    <button class="modal-close" id="shortcutsClose" type="button" aria-label="Close shortcuts">✕</button>
+    <h2 id="shortcutsTitle">Keyboard shortcuts</h2>
+    <p class="sub">Move around FresherOS without touching the mouse.</p>
+    <div class="shortcut-list">
+      <div><span>Command palette</span><span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+      <div><span>Focus search</span><span class="keys"><kbd>/</kbd></span></div>
+      <div><span>Toggle light / dark</span><span class="keys"><kbd>T</kbd></span></div>
+      <div><span>Pick today's task</span><span class="keys"><kbd>G</kbd></span></div>
+      <div><span>Ask AI Senior</span><span class="keys"><kbd>A</kbd></span></div>
+      <div><span>This help</span><span class="keys"><kbd>?</kbd></span></div>
+      <div><span>Close dialog</span><span class="keys"><kbd>Esc</kbd></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-back" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <button class="modal-close" id="authClose" type="button" aria-label="Close">✕</button>
+    <h2 id="authTitle">Welcome to FresherOS</h2>
+    <p class="sub">Log in to unlock your dashboard, or create a free account in seconds.</p>
+    <div class="tabs" role="tablist" aria-label="Login or sign up">
+      <button class="tab-btn" role="tab" aria-selected="true" id="tabLoginBtn" type="button">Log in</button>
+      <button class="tab-btn" role="tab" aria-selected="false" id="tabSignupBtn" type="button">Sign up</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field" id="authNameField" hidden>
+        <label for="authName">Full name</label>
+        <input type="text" id="authName" autocomplete="name" placeholder="Your name" />
+        <p class="err" id="eAuthName">Please enter your name.</p>
+      </div>
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" />
+        <p class="err" id="eAuthEmail">Enter a valid email address.</p>
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimum 8 characters" />
+          <button class="pw-toggle" id="pwToggle" type="button" aria-label="Show password">Show</button>
+        </div>
+        <div class="strength" id="strengthWrap" hidden><i id="strengthBar"></i></div>
+        <p class="strength-lbl" id="strengthLbl" hidden></p>
+        <p class="err" id="eAuthPassword">Password must be at least 8 characters.</p>
+      </div>
+      <p class="err" id="eAuthForm" role="alert"></p>
+      <button class="btn btn-coral w-full" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <div class="auth-divider">or</div>
+    <button class="btn btn-google w-full" id="googleBtn" type="button"><span class="g">G</span> Continue with Google</button>
+    <div class="auth-note" id="authNote">Secured by Firebase Auth. Your account and progress sync to Firestore — only you can read or write your own data (enforced by security rules).</div>
+  </div>
+</div>
+
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Firebase SDK (compat builds: same Auth + Firestore APIs, loadable as classic
+     scripts so this stays a single exportable file for Netlify / GitHub Pages). -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   FIREBASE — live project "fresheros".
+   Authentication (Email/Password + Google) and Cloud Firestore with
+   owner-only security rules (users/{uid}: only that user may read or
+   write). If the Firebase SDK fails to load or initialise (e.g. no
+   network), FresherOS falls back to a local mode on this device
+   (localStorage + salted SHA-256 password hashing) so it never breaks,
+   and the mode badge reports that honestly.
+   Note: a Firebase web config is a public project identifier, not a
+   secret — data is protected by the Firestore security rules, not by
+   hiding this object. Never put service-account keys in front-end code.
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCZ5Be__FLTWECoLwKZeSRLQfWyJWJ-z3A",
+  authDomain: "fresheros.firebaseapp.com",
+  projectId: "fresheros",
+  storageBucket: "fresheros.firebasestorage.app",
+  messagingSenderId: "205306513828",
+  appId: "1:205306513828:web:2d6e9db5a621f2be1a9931"
+};
+window.FB = { mode: "demo", auth: null, db: null };
+(function initFirebase(){
+  const isPlaceholder = !firebaseConfig.apiKey || firebaseConfig.apiKey.indexOf("PASTE_") === 0;
+  if(isPlaceholder || typeof firebase === "undefined") return; /* graceful demo fallback */
+  try{
+    firebase.initializeApp(firebaseConfig);
+    window.FB = { mode: "firebase", auth: firebase.auth(), db: firebase.firestore() };
+  }catch(e){
+    window.FB = { mode: "demo", auth: null, db: null };
+  }
+})();
+(function paintModeBadge(){
+  const live = window.FB.mode === "firebase";
+  ["modeBadge","modeBadge2"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){ el.textContent = live ? "● Firebase connected" : "Demo mode"; el.classList.toggle("live", live); }
+  });
+  const note = document.getElementById("authNote");
+  if(note) note.textContent = live
+    ? "Secured by Firebase Auth. Your account and progress sync to Firestore — only you can read or write your own data (enforced by security rules)."
+    : "Firebase could not load, so you are in local fallback mode on this device: your password is salted + SHA-256 hashed and stored only in this browser. Please use a password you do not use elsewhere.";
+})();
+</script>
+
+<script>
+"use strict";
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = (d) => { const x = d ? new Date(d) : new Date(); return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); };
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); toast(okMsg); }catch(_){ toast("Copy failed — select and copy manually."); }
+    ta.remove();
+  }
+}
+
+/* ---------- state ---------- */
+const defaultState = { points:0, streak:0, bestStreak:0, lastDoneDate:null, doneDates:{}, proofs:[], totalDone:0, profile:null };
+let state = Object.assign({}, defaultState, store.get("fresheros_state_v1", {}));
+let firestoreSyncTimer = null;
+function saveState(){
+  store.set("fresheros_state_v1", state);
+  /* Firestore sync (only when Firebase is connected and a user is signed in).
+     Debounced so rapid actions write once. Rules restrict each user to
+     their own users/{uid} document. */
+  if(window.FB && window.FB.mode === "firebase" && window.__fosUser && window.__fosUser.uid){
+    clearTimeout(firestoreSyncTimer);
+    firestoreSyncTimer = setTimeout(() => {
+      window.FB.db.collection("users").doc(window.__fosUser.uid)
+        .set({ state: state, updatedAt: Date.now() }, { merge: true })
+        .catch(() => { /* offline etc: local copy already saved */ });
+    }, 800);
+  }
+}
+function refreshStreak(){
+  if(!state.lastDoneDate) return;
+  const today = todayKey(), yesterday = todayKey(Date.now() - 864e5);
+  if(state.lastDoneDate !== today && state.lastDoneDate !== yesterday) state.streak = 0;
+}
+refreshStreak();
+
+/* ---------- marquee ---------- */
+(function(){
+  const items = ["One form, three outputs","5-minute daily tasks","Streaks that stick","Proof over promises","AI Senior on call","Built by Team Rising Stars"];
+  const half = items.map(i => "<span>" + esc(i) + "</span><span class='star'>★</span>").join("");
+  $("#marqueeTrack").innerHTML = half + half;
+})();
+
+/* ---------- advanced bidirectional scroll engine ----------
+   Every effect is scrubbed to scroll position, so scrolling DOWN
+   animates elements in from below (3D flip / slide / zoom) and they
+   tilt away as they leave the top — and scrolling UP plays the exact
+   same motion in reverse: elements re-enter from the top and exit
+   back down. Parallax layers, the gradient mesh, ghost words, hero
+   cards and the marquee all reverse with scroll direction too. */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){
+  const bar = $("#progressBar"), scene = $("#scene"), sceneInner = $("#sceneInner");
+  const heroCopy = $(".hero-copy"), cue = $("#scrollCue"), toTop = $("#toTop");
+  const track = $("#marqueeTrack");
+  const meshBits = $$(".mesh i");
+  const ghostSections = $$("section[data-ghost]");
+  const finePointer = window.matchMedia("(pointer:fine)").matches;
+
+  /* assign a 3D entrance variant per element */
+  const cycle = ["flip","left","zoom","right","up"];
+  const reveals = $$(".reveal").map((el, i) => {
+    let fx = cycle[i % cycle.length];
+    if(el.classList.contains("sec-head")) fx = "left";
+    else if(el.classList.contains("panel") || el.classList.contains("rules-card") ||
+            el.classList.contains("lock-panel") || el.classList.contains("timeline")) fx = "soft";
+    else if(el.classList.contains("step") || el.classList.contains("member") ||
+            el.classList.contains("sec-card") || el.classList.contains("dash-card")) fx = (i % 2 ? "flipR" : "flip");
+    el.dataset.fx = fx;
+    return el;
+  });
+
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  if(reduceMotion){
+    reveals.forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
+    const onScrollRM = () => {
+      const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+      document.body.classList.toggle("scrolled", h.scrollTop > 40);
+    };
+    window.addEventListener("scroll", onScrollRM, { passive:true }); onScrollRM();
+    if(toTop) toTop.addEventListener("click", () => window.scrollTo(0, 0));
+    return;
+  }
+
+  /* mouse state for hero tilt + cursor glow */
+  let mouseX = innerWidth / 2, mouseY = innerHeight / 2, glowX = mouseX, glowY = mouseY;
+  let tiltX = 0, tiltY = 0, tiltTX = 0, tiltTY = 0;
+  const glow = $("#cursorGlow");
+  if(finePointer){
+    window.addEventListener("mousemove", e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      if(glow) glow.style.opacity = "1";
+    }, { passive:true });
+    if(scene){
+      scene.addEventListener("mousemove", e => {
+        const r = scene.getBoundingClientRect();
+        tiltTY = ((e.clientX - r.left) / r.width - .5) * 15;
+        tiltTX = -((e.clientY - r.top) / r.height - .5) * 11;
+      });
+      scene.addEventListener("mouseleave", () => { tiltTX = 0; tiltTY = 0; });
+    }
+    /* magnetic buttons */
+    $$(".btn").forEach(btn => {
+      btn.addEventListener("mousemove", e => {
+        const r = btn.getBoundingClientRect();
+        btn.classList.add("magnet");
+        btn.style.translate = ((e.clientX - r.left - r.width / 2) * .28) + "px " +
+                              ((e.clientY - r.top - r.height / 2) * .34) + "px";
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.classList.remove("magnet");
+        btn.style.translate = "0px 0px";
+      });
+    });
+    /* 3D tilt + spotlight on cards (combined with scroll transform) */
+    $$(".step,.member,.sec-card,.dash-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.dataset.rx = ((.5 - py) * 11).toFixed(2);
+        card.dataset.ry = ((px - .5) * 13).toFixed(2);
+        card.style.setProperty("--mx", (px * 100) + "%");
+        card.style.setProperty("--my", (py * 100) + "%");
+      });
+      card.addEventListener("mouseleave", () => { card.dataset.rx = "0"; card.dataset.ry = "0"; });
+    });
+  }
+
+  /* animated counters — replay in both scroll directions */
+  const counters = $$(".fact b").map(el => {
+    const m = el.textContent.match(/^(\d+)(.*)$/);
+    return m ? { el, target: parseInt(m[1], 10), suffix: m[2] } : null;
+  }).filter(Boolean);
+  if(counters.length){
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      const c = counters.find(x => x.el === e.target); if(!c) return;
+      if(e.isIntersecting){
+        c.el.dataset.counting = "1";
+        const t0 = performance.now();
+        (function tick(t){
+          const p = clamp01((t - t0) / 900);
+          c.el.textContent = Math.round(easeOut(p) * c.target) + c.suffix;
+          if(p < 1 && c.el.dataset.counting === "1") requestAnimationFrame(tick);
+          else c.el.textContent = c.target + c.suffix; /* always land on the real value */
+        })(t0);
+      } else {
+        c.el.dataset.counting = "0"; /* counts again when scrolled back, either direction */
+      }
+    }), { threshold:.5 });
+    counters.forEach(c => cio.observe(c.el));
+  }
+
+  /* active nav link follows section in view, both directions */
+  const navLinks = $$(".nav-links a");
+  if(navLinks.length){
+    const nio = new IntersectionObserver(es => es.forEach(e => {
+      if(e.isIntersecting){
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }
+    }), { rootMargin:"-38% 0px -55% 0px" });
+    ["builder","tasks","senior","dashboard","security","team"].forEach(id => {
+      const s = document.getElementById(id); if(s) nio.observe(s);
+    });
+  }
+
+  if(toTop) toTop.addEventListener("click", () =>
+    window.scrollTo({ top:0, behavior:"smooth" }));
+
+  /* per-element scroll-scrubbed transform */
+  function paintReveal(el, vh){
+    const r = el.getBoundingClientRect();
+    if(r.bottom < -160 || r.top > vh + 160){
+      if(el.dataset.near === "1"){ el.style.opacity = "0"; el.dataset.near = "0"; }
+      return;
+    }
+    el.dataset.near = "1";
+    /* enter: 0 below viewport -> 1 fully arrived (reverses scrolling up) */
+    const enter = easeOut(clamp01((vh * .96 - r.top) / (vh * .52)));
+    /* exit: 0 in view -> 1 leaving through the top (reverses scrolling up) */
+    const exit = easeOut(clamp01((vh * .30 - r.bottom) / (vh * .30)));
+    const inv = 1 - enter;
+    const dir = (el.dataset.fx === "left" || el.dataset.fx === "flip") ? -1 : 1;
+    let tx = 0, ty = 0, rx = 0, ry = 0, rz = 0, sc = 1;
+    switch(el.dataset.fx){
+      case "left":  tx = inv * -96; ry = inv * 24; ty = inv * 26; sc = 1 - inv * .05; break;
+      case "right": tx = inv * 96;  ry = inv * -24; ty = inv * 26; sc = 1 - inv * .05; break;
+      case "zoom":  sc = 1 - inv * .22; rz = inv * -4; ty = inv * 54; break;
+      case "flip":  rx = inv * 62; ty = inv * 84; sc = 1 - inv * .07; rz = inv * -2.5; break;
+      case "flipR": rx = inv * 62; ty = inv * 84; sc = 1 - inv * .07; rz = inv * 2.5; ry = inv * -14; break;
+      case "soft":  rx = inv * 9; ty = inv * 44; sc = 1 - inv * .025; break;
+      default:      rx = inv * 26; ty = inv * 76; sc = 1 - inv * .06;
+    }
+    /* leaving through the top: tilt the other way + drift up + shrink */
+    rx += exit * -34; ty += exit * -64; tx += exit * dir * 34;
+    rz += exit * dir * 2.2; sc *= 1 - exit * .09;
+    /* hover tilt rides on top of the scroll transform */
+    rx += parseFloat(el.dataset.rx || 0);
+    ry += parseFloat(el.dataset.ry || 0);
+    const opacity = clamp01(Math.min(enter * 1.5, 1 - exit * .92));
+    el.style.opacity = opacity.toFixed(3);
+    el.style.transform =
+      "perspective(1150px) translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0)" +
+      " rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)" +
+      " rotateZ(" + rz.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+  }
+
+  /* buttery main loop: lerped scroll drives everything */
+  let smoothY = window.scrollY, lastY = window.scrollY, velocity = 0;
+  let marqueeX = 0;
+  const floatCards = $$(".float-card");
+  function frame(now){
+    const y = window.scrollY;
+    velocity = velocity * .82 + (y - lastY) * .18;
+    lastY = y;
+    smoothY += (y - smoothY) * .14;
+    if(Math.abs(y - smoothY) < .05) smoothY = y;
+    const vh = innerHeight, h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+
+    bar.style.transform = "scaleX(" + (max > 0 ? clamp01(smoothY / max) : 0) + ")";
+    document.body.classList.toggle("scrolled", y > 40);
+    if(cue) cue.classList.toggle("up", velocity < -1.2);
+    if(toTop) toTop.classList.toggle("show", y > 650 && velocity < 2.5);
+
+    /* gradient mesh drifts opposite ways per blob — reverses on scroll up */
+    if(meshBits[0]) meshBits[0].style.transform = "translate3d(" + (smoothY * .05) + "px," + (smoothY * .11) + "px,0) scale(" + (1 + Math.sin(now / 5200) * .07) + ")";
+    if(meshBits[1]) meshBits[1].style.transform = "translate3d(" + (smoothY * -.07) + "px," + (smoothY * .16) + "px,0) scale(" + (1 + Math.cos(now / 6100) * .08) + ")";
+    if(meshBits[2]) meshBits[2].style.transform = "translate3d(" + (smoothY * .04) + "px," + (smoothY * -.09) + "px,0)";
+
+    /* hero: copy parallaxes away, scene rotates in 3D, cards separate by depth */
+    const hp = clamp01(smoothY / 720);
+    if(heroCopy){
+      heroCopy.style.transform = "translate3d(0," + (smoothY * .22) + "px,0) rotateX(" + (hp * 9) + "deg)";
+      heroCopy.style.opacity = String(1 - hp * .75);
+    }
+    tiltX += (tiltTX - tiltX) * .09;
+    tiltY += (tiltTY - tiltY) * .09;
+    if(sceneInner){
+      sceneInner.style.transform =
+        "rotateY(" + (tiltY + hp * -13) + "deg) rotateX(" + (tiltX + hp * 11) + "deg)" +
+        " translateY(" + (smoothY * .13) + "px) scale(" + (1 - hp * .07) + ")";
+    }
+    floatCards.forEach((c, i) => {
+      const depth = parseFloat(c.dataset.depth || 10);
+      const bob = Math.sin(now / 1400 + i * 1.7) * 7;
+      c.style.translate = "0 " + (bob - smoothY * depth / 130) + "px";
+    });
+
+    /* marquee: constant drift + scroll velocity (direction flips with scroll) */
+    if(track){
+      marqueeX -= .55 + velocity * .55;
+      const half = track.scrollWidth / 2;
+      if(half > 0){
+        marqueeX = ((marqueeX % half) + half) % half;
+        track.style.transform = "translate3d(" + (-marqueeX) + "px,0,0) skewX(" + Math.max(-7, Math.min(7, velocity * -.22)) + "deg)";
+      }
+    }
+
+    /* ghost words slide sideways through their section, both ways */
+    ghostSections.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > vh) return;
+      const p = (vh - r.top) / (vh + r.height); /* 0 entering -> 1 leaving */
+      s.style.setProperty("--gx", ((p - .5) * -190).toFixed(1) + "px");
+    });
+
+    reveals.forEach(el => paintReveal(el, vh));
+
+    /* cursor glow eases after the pointer */
+    if(glow && finePointer){
+      glowX += (mouseX - glowX) * .08;
+      glowY += (mouseY - glowY) * .08;
+      glow.style.transform = "translate3d(" + glowX + "px," + glowY + "px,0)";
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- profile builder ---------- */
+const GOAL_LABEL = { coding:"Learn coding", portfolio:"Build portfolio & personal brand", hackathon:"Win hackathons", internship:"Get an internship", academics:"Top my academics", communication:"Communication & confidence" };
+const LEVEL_LABEL = { beginner:"Beginner", intermediate:"Intermediate", advanced:"Advanced" };
+let headlineStyle = 0;
+
+function readProfile(){
+  return {
+    name: $("#fName").value.trim(),
+    college: $("#fCollege").value.trim(),
+    branch: $("#fBranch").value,
+    goal: $("#fGoal").value,
+    level: $("#fLevel").value,
+    skills: $("#fSkills").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 10),
+    email: $("#fEmail").value.trim(),
+    about: $("#fAbout").value.trim()
+  };
+}
+function initials(name){
+  const parts = name.split(/\s+/).filter(Boolean);
+  if(!parts.length) return "YO";
+  return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+}
+function goalLine(p){
+  const map = {
+    coding:"learning to code one small project at a time",
+    portfolio:"building a public portfolio and personal brand",
+    hackathon:"competing in hackathons and shipping under pressure",
+    internship:"preparing for my first internship",
+    academics:"aiming for top grades with a daily study system",
+    communication:"building communication skills and stage confidence"
+  };
+  return map[p.goal] || map.coding;
+}
+function headlineFor(p, style){
+  const skillStr = p.skills.slice(0, 3).join(" · ");
+  const styles = [
+    "B.Tech " + p.branch + " Student at " + p.college + " | " + skillStr + " | " + GOAL_LABEL[p.goal],
+    "First-Year " + p.branch + " @ " + p.college + " | Building in public with " + skillStr + " | Open to internships & hackathons",
+    p.branch + " Fresher | " + skillStr + " | " + goalLine(p).replace(/^./, c => c.toUpperCase()) + " | " + p.college,
+    "Aspiring Developer | B.Tech " + p.branch + ", " + p.college + " | Skills: " + skillStr + " | Daily learner, daily proof"
+  ];
+  return styles[style % styles.length];
+}
+function aboutFor(p){
+  if(p.about) return p.about;
+  return "First-year B.Tech " + p.branch + " student at " + p.college + ", " + goalLine(p) + ". Currently at a " + LEVEL_LABEL[p.level].toLowerCase() + " level in " + (p.skills.slice(0,3).join(", ") || "core skills") + " and improving with one small, provable task every day.";
+}
+function renderProfile(p){
+  const has = p.name.length >= 2 && p.college && p.skills.length;
+  /* hero sync */
+  if(p.name){ $("#heroName").textContent = p.name; $("#heroAvatar").textContent = initials(p.name); }
+  $("#heroRole").textContent = "B.Tech " + p.branch + " · " + (p.college || "First Year");
+  if(p.skills.length){
+    $("#heroChips").innerHTML = p.skills.slice(0,4).map((s,i) => '<span class="chip c' + (i+1) + '">' + esc(s) + "</span>").join("");
+  }
+  if(!has) return;
+  const chips = p.skills.map((s,i) => '<span class="chip c' + ((i % 4) + 1) + '">' + esc(s) + "</span>").join("");
+  $("#portfolioOut").innerHTML =
+    '<div class="output-card"><div class="pf-hero"><div class="pf-avatar">' + esc(initials(p.name)) + "</div><div>" +
+    "<h3>" + esc(p.name) + '</h3><div class="role">B.Tech ' + esc(p.branch) + " · " + esc(p.college) + "</div></div></div>" +
+    "<h4>About</h4><p>" + esc(aboutFor(p)) + "</p>" +
+    "<h4>Skills</h4><div class='chiprow'>" + chips + "</div>" +
+    "<h4>Current focus</h4><p>" + esc(GOAL_LABEL[p.goal]) + " · " + esc(LEVEL_LABEL[p.level]) + " level · one task a day, with proof.</p>" +
+    (p.email ? "<h4>Contact</h4><p>" + esc(p.email) + "</p>" : "") + "</div>";
+  $("#resumeOut").innerHTML =
+    '<div class="resume-sheet"><h3>' + esc(p.name) + '</h3><div class="r-contact">' +
+    esc("B.Tech " + p.branch + " · " + p.college + (p.email ? " · " + p.email : "")) + "</div>" +
+    "<h4>Summary</h4><p>" + esc(aboutFor(p)) + "</p>" +
+    "<h4>Education</h4><ul><li>B.Tech in " + esc(p.branch) + " — " + esc(p.college) + " (First Year)</li></ul>" +
+    "<h4>Skills</h4><ul>" + p.skills.map(s => "<li>" + esc(s) + "</li>").join("") + "</ul>" +
+    "<h4>Focus &amp; Goals</h4><ul><li>" + esc(GOAL_LABEL[p.goal]) + " (" + esc(LEVEL_LABEL[p.level]) + " level)</li>" +
+    "<li>Daily practice system: one task + proof log, " + state.streak + "-day current streak, " + state.totalDone + " tasks completed on FresherOS</li></ul></div>";
+  $("#headlineOut").innerHTML = '<div class="headline-box">' + esc(headlineFor(p, headlineStyle)) + "</div>" +
+    '<p style="margin-top:13px;color:var(--muted);font-weight:600;font-size:.92rem">Paste this into LinkedIn → Edit profile → Headline. Tap "Try another style" for a different tone.</p>';
+}
+function validateProfile(p, showErrors){
+  const checks = [
+    ["fName","eName", p.name.length >= 2],
+    ["fCollege","eCollege", p.college.length >= 2],
+    ["fSkills","eSkills", p.skills.length >= 1],
+    ["fEmail","eEmail", !p.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email)]
+  ];
+  let ok = true;
+  checks.forEach(([f, e, valid]) => {
+    if(showErrors){ $("#" + e).classList.toggle("show", !valid); $("#" + f).classList.toggle("invalid", !valid); }
+    if(!valid) ok = false;
+  });
+  return ok;
+}
+function syncProfile(save){
+  const p = readProfile();
+  renderProfile(p);
+  if(save && validateProfile(p, false)){ state.profile = p; saveState(); }
+  /* keep task engine in sync */
+  $("#tGoal").value = p.goal; $("#tLevel").value = p.level;
+}
+["fName","fCollege","fBranch","fGoal","fLevel","fSkills","fEmail","fAbout"].forEach(id => {
+  $("#" + id).addEventListener("input", () => syncProfile(true));
+  $("#" + id).addEventListener("change", () => syncProfile(true));
+});
+let lastProfileSubmit = 0;
+$("#profileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if(Date.now() - lastProfileSubmit < 1200){ toast("One second — already generating."); return; }
+  lastProfileSubmit = Date.now();
+  const p = readProfile();
+  if(!validateProfile(p, true)){ toast("Almost there — fix the highlighted fields."); return; }
+  state.profile = p; saveState(); renderProfile(p);
+  if(window.__btnFeedback) window.__btnFeedback(e.target.querySelector('button[type="submit"]'), "Profile ready");
+  toast("Profile generated — portfolio, resume & headline are ready ✦");
+  $("#portfolioOut").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"nearest" });
+});
+/* tabs */
+$$(".tab-btn[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+  $$(".tab-btn[data-tab]").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+  $$(".tab-panel").forEach(pn => pn.classList.toggle("active", pn.id === btn.dataset.tab));
+}));
+function needProfile(){
+  const p = readProfile();
+  if(!validateProfile(p, true)){ toast("Fill name, college and at least one skill first."); return null; }
+  return p;
+}
+$("#copyHeadlineBtn").addEventListener("click", () => { const p = needProfile(); if(p) copyText(headlineFor(p, headlineStyle), "Headline copied — paste it on LinkedIn."); });
+$("#regenHeadlineBtn").addEventListener("click", () => { headlineStyle++; const p = needProfile(); if(p) renderProfile(p); });
+$("#copyPortfolioBtn").addEventListener("click", () => {
+  const p = needProfile(); if(!p) return;
+  copyText(p.name + " — B.Tech " + p.branch + ", " + p.college + "\n" + aboutFor(p) + "\nSkills: " + p.skills.join(", ") + "\nFocus: " + GOAL_LABEL[p.goal] + (p.email ? "\nContact: " + p.email : ""), "Portfolio summary copied.");
+});
+function resumeText(p){
+  return p.name.toUpperCase() + "\nB.Tech " + p.branch + " · " + p.college + (p.email ? " · " + p.email : "") +
+    "\n\nSUMMARY\n" + aboutFor(p) +
+    "\n\nEDUCATION\nB.Tech in " + p.branch + " — " + p.college + " (First Year)" +
+    "\n\nSKILLS\n" + p.skills.join(", ") +
+    "\n\nFOCUS & GOALS\n" + GOAL_LABEL[p.goal] + " (" + LEVEL_LABEL[p.level] + " level)\nDaily practice: one task + proof log on FresherOS (" + state.totalDone + " tasks, " + state.streak + "-day streak)";
+}
+$("#copyResumeBtn").addEventListener("click", () => { const p = needProfile(); if(p) copyText(resumeText(p), "Resume text copied."); });
+$("#downloadResumeBtn").addEventListener("click", () => {
+  const p = needProfile(); if(!p) return;
+  const html = "<!doctype html><html><head><meta charset='utf-8'><title>" + esc(p.name) + " — Resume</title>" +
+    "<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#17202b;line-height:1.55}h1{margin:0;font-size:30px}.c{color:#5b6572;font-weight:bold}h2{border-bottom:3px solid #ffc531;padding-bottom:4px;text-transform:uppercase;font-size:15px;letter-spacing:.06em;margin-top:26px}@media print{body{margin:0}}</style></head><body>" +
+    "<h1>" + esc(p.name) + "</h1><p class='c'>B.Tech " + esc(p.branch) + " · " + esc(p.college) + (p.email ? " · " + esc(p.email) : "") + "</p>" +
+    "<h2>Summary</h2><p>" + esc(aboutFor(p)) + "</p>" +
+    "<h2>Education</h2><p>B.Tech in " + esc(p.branch) + " — " + esc(p.college) + " (First Year)</p>" +
+    "<h2>Skills</h2><p>" + esc(p.skills.join(", ")) + "</p>" +
+    "<h2>Focus &amp; Goals</h2><p>" + esc(GOAL_LABEL[p.goal]) + " (" + esc(LEVEL_LABEL[p.level]) + " level). Daily practice system on FresherOS: " + state.totalDone + " tasks completed, " + state.streak + "-day current streak.</p>" +
+    "</body></html>";
+  const blob = new Blob([html], { type:"text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-resume.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("Resume downloaded — open it in a browser and print to PDF.");
+});
+</script>
+
+<script>
+"use strict";
+/* ---------- task engine ---------- */
+const TASK_BANK = {
+  coding: {
+    5: [["Push one commit to GitHub","Open any project, improve one line or README, commit with a clear message."],
+        ["Solve one tiny problem","Pick the easiest problem on any practice site and solve it without copying."],
+        ["Type 10 lines from memory","Write a loop, a function and a condition from memory. No peeking."],
+        ["Read one error properly","Take your last error message and write what it actually means in one line."]],
+    30: [["Build a mini feature","Add one small feature to an existing project — a button, a form, a filter."],
+         ["Finish one tutorial section","Complete one full section and rebuild the example with your own twist."],
+         ["Debug like a senior","Take a broken snippet, add prints, and find the bug step by step."],
+         ["Learn one concept deeply","Arrays, loops or functions — notes + 3 examples in your own words."]],
+    60: [["Ship a one-page project","Build and deploy a single-page site today. Ugly but live beats perfect but hidden."],
+         ["Clone a UI you like","Recreate one screen of an app you use daily, pixel by pixel."],
+         ["Two-problem sprint","Solve two medium problems with a timer. Write what slowed you down."],
+         ["Refactor yesterday's code","Clean names, remove repetition, add comments a stranger would understand."]]
+  },
+  portfolio: {
+    5: [["Update one profile line","Improve your LinkedIn headline or bio by exactly one line."],
+        ["Post one proof","Share one thing you built or learned today, with a screenshot."],
+        ["Fix your GitHub bio","One line: who you are, what you build, what you want."],
+        ["Pin your best repo","Pin the project you'd show a senior first, with a clean README title."]],
+    30: [["Write a project README","What it does, screenshot, tech used, how to run it. Future you says thanks."],
+         ["Add a project to LinkedIn","Add one project with a description and link. Proof, not claims."],
+         ["Polish your portfolio hero","Name, role, one-line pitch, one button. Remove everything else above the fold."],
+         ["Record a 60-second intro","Introduce yourself and your goal on camera. Watch it once, note one fix."]],
+    60: [["Publish your portfolio","Deploy your portfolio live and add the link to LinkedIn and GitHub."],
+         ["Write a build-in-public post","What you built, what broke, what you learned. Post it with screenshots."],
+         ["Create a case-study page","One project, told as problem → approach → result, with visuals."],
+         ["Audit your profiles","Google your name. Fix the top 3 things a recruiter would notice."]]
+  },
+  hackathon: {
+    5: [["Read one problem statement","Pick any past hackathon problem and write your first idea in 3 lines."],
+        ["Message one teammate","Ask one person: 'Next hackathon, team up?' Building the squad is step one."],
+        ["List your hackathon kit","Tools, templates and snippets you'd reuse. Save it as a note."],
+        ["Study one winning project","Find a past winner and note why it won in 2 lines."]],
+    30: [["Prototype one screen","Sketch or build the single most important screen of an idea."],
+         ["Practice your 60-second pitch","Problem, solution, demo, impact. Record and time it."],
+         ["Build a starter template","Auth page + landing + dashboard shell you can reuse in every hackathon."],
+         ["Map judging criteria","Write how judges score, and one way to earn each point."]],
+    60: [["Run a mock hackathon","Pick a problem, build an MVP in one focused hour, demo it to a friend."],
+         ["Build a demo-ready feature","One feature that works end-to-end, even if everything else is fake."],
+         ["Prepare your pitch deck shell","Problem, solution, demo, tech, team — 6 slides, reusable forever."],
+         ["Interview one user","Ask a real student about a real problem. Write 5 exact quotes."]]
+  },
+  internship: {
+    5: [["Save one internship listing","Find one role you'd want and note the 3 skills it asks for."],
+        ["Update your resume headline","One line under your name that says what you can do."],
+        ["Follow 3 companies","Follow companies you'd intern at, on LinkedIn. Watch what they post."],
+        ["Write one outreach line","Draft a 2-line message you'd send a senior. Save it for later."]],
+    30: [["Tailor your resume once","Match your skills section to one real job description."],
+         ["Apply to one opportunity","One real application, properly filled. Done beats perfect."],
+         ["Prepare your intro answer","'Tell me about yourself' in 45 seconds. Write it, say it aloud twice."],
+         ["Build one proof project","A small project that proves the #1 skill in listings you saved."]],
+    60: [["Apply to three roles","Three tailored applications with your portfolio link attached."],
+         ["Mock interview round","Answer 5 common questions on record. Note where you fumbled."],
+         ["Create an internship tracker","Company, role, deadline, status. Update it weekly."],
+         ["Deep-dive one company","Their product, tech stack, recent news — notes you'd use in an interview."]]
+  },
+  academics: {
+    5: [["Revise one formula set","Write today's key formulas from memory, then check."],
+        ["Teach one concept aloud","Explain one topic in 2 minutes like teaching a friend."],
+        ["List tomorrow's classes","Check the timetable and keep books/notes ready tonight."],
+        ["One page of notes","Summarise today's toughest lecture on a single page."]],
+    30: [["Solve 5 practice questions","From the current chapter, timed, without notes first."],
+         ["Make flashcards for one topic","10 cards, question on front, answer on back. Revise once."],
+         ["Redo yesterday's mistakes","Every wrong answer from yesterday, solved again cleanly."],
+         ["Pre-read tomorrow's topic","Skim headings and examples so the lecture lands twice as well."]],
+    60: [["Full chapter revision","Notes, formulas, 10 questions — one chapter, closed book at the end."],
+         ["Previous-year paper sprint","One PYQ set under exam timing. Mark honestly."],
+         ["Build a formula sheet","Every formula of the subject on 2 pages, in your handwriting."],
+         ["Group study session","Teach one topic, learn one topic. Both count double."]]
+  },
+  communication: {
+    5: [["Speak for 60 seconds","Pick any topic, talk for one minute without stopping. Record it."],
+        ["Write 5 lines in English","About your day. Simple sentences, zero fear."],
+        ["Learn 3 new words","Use each in a sentence about your own life."],
+        ["Introduce yourself aloud","Name, college, goal — 30 seconds, confident smile."]],
+    30: [["Watch and shadow","Watch a 5-minute talk and repeat lines aloud with the speaker."],
+         ["Write a short post","150 words on something you learned. Post or save it."],
+         ["Practice one presentation","Present any topic to your phone camera for 3 minutes."],
+         ["Conversation practice","Talk with a friend in English for 15 minutes. No switching."]],
+    60: [["Prepare a 5-minute talk","Structure, slides or notes, two full rehearsals on camera."],
+         ["Join a speaking session","Attend a club, MUN practice or debate — speak at least once."],
+         ["Write and refine an essay","400 words, then cut 20% without losing meaning."],
+         ["Record a mock interview","Answer 6 questions on camera; watch and list 3 fixes."]]
+  }
+};
+const LEVEL_TWEAK = {
+  beginner: "Keep it simple — finishing matters more than difficulty today.",
+  intermediate: "Push slightly past comfortable: no copy-paste, explain each step.",
+  advanced: "Advanced mode: add one twist — automate it, teach it, or make it public."
+};
+let selectedTime = 5, currentTask = null, taskSeed = 0;
+
+$("#timeSeg").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-time]"); if(!btn) return;
+  selectedTime = parseInt(btn.dataset.time, 10);
+  $$("#timeSeg button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  generateTasks(false);
+});
+function pickTasks(){
+  const goal = $("#tGoal").value, level = $("#tLevel").value;
+  const pool = TASK_BANK[goal][selectedTime].slice();
+  const daySeed = Math.floor(Date.now() / 864e5) + taskSeed;
+  const start = ((daySeed % pool.length) + pool.length) % pool.length;
+  const ordered = pool.slice(start).concat(pool.slice(0, start));
+  const basePts = selectedTime === 5 ? 20 : selectedTime === 30 ? 50 : 90;
+  const bonus = level === "advanced" ? 10 : level === "intermediate" ? 5 : 0;
+  const streakBonus = state.streak >= 3 ? 5 : 0;
+  return ordered.map(([t, d], i) => ({
+    title: t, desc: d + " " + LEVEL_TWEAK[level],
+    points: basePts + bonus + (i === 0 ? streakBonus : 0),
+    time: selectedTime, goal, level
+  }));
+}
+function generateTasks(announce){
+  const tasks = pickTasks();
+  currentTask = tasks[0];
+  renderBestTask();
+  $("#altTaskOut").innerHTML = tasks.slice(1).map((t, i) =>
+    '<div class="alt"><div><h4>' + esc(t.title) + "</h4><p>" + esc(t.desc) + '</p></div>' +
+    '<div style="display:grid;gap:8px;justify-items:end"><span class="pts">+' + t.points + ' pts</span>' +
+    '<button class="btn btn-sm" type="button" data-alt="' + (i + 1) + '">Do this instead</button></div></div>'
+  ).join("");
+  $$("#altTaskOut [data-alt]").forEach(btn => btn.addEventListener("click", () => {
+    const all = pickTasks();
+    currentTask = all[parseInt(btn.dataset.alt, 10)];
+    renderBestTask();
+    toast("Swapped — this is now your task.");
+  }));
+  if(announce) toast("Best task picked for your goal, level and time ✦");
+}
+function renderBestTask(){
+  const t = currentTask; if(!t) return;
+  const doneToday = !!state.doneDates[todayKey()];
+  $("#bestTaskOut").innerHTML =
+    '<div class="best-task"><div class="tag">Best task for you · ' + esc(GOAL_LABEL[t.goal]) + " · " + esc(LEVEL_LABEL[t.level]) + "</div>" +
+    "<h3>" + esc(t.title) + "</h3><p>" + esc(t.desc) + "</p>" +
+    '<div class="meta"><span class="chip c1">' + t.time + ' minutes</span><span class="chip c3">+' + t.points + ' points</span>' +
+    (state.streak >= 3 ? '<span class="chip c4">Streak bonus included</span>' : "") +
+    (doneToday ? '<span class="chip c2">Streak safe today ✓</span>' : "") + "</div>" +
+    '<div class="proof-row"><input type="text" id="proofInput" placeholder="Your proof in one line (link, screenshot note, what you did)…" aria-label="Proof of completion" />' +
+    '<button class="btn btn-ink" id="completeBtn" type="button">Mark done ✓</button></div>' +
+    '<div class="proof-row"><button class="btn btn-sm" id="shuffleBtn" type="button">Shuffle tasks</button></div></div>';
+  $("#completeBtn").addEventListener("click", completeTask);
+  $("#shuffleBtn").addEventListener("click", () => { taskSeed++; generateTasks(false); });
+}
+function confettiBurst(){
+  if(reduceMotion) return;
+  const colors = ["#ff5a3c","#ffc531","#0e9f8a","#2f6bff","#ff7ab6","#9ed42a"];
+  for(let i = 0; i < 42; i++){
+    const el = document.createElement("div");
+    el.className = "confetti";
+    el.style.background = colors[i % colors.length];
+    el.style.left = (42 + Math.random() * 16) + "vw";
+    el.style.top = "58vh";
+    document.body.appendChild(el);
+    const dx = (Math.random() - .5) * 420, dy = -(140 + Math.random() * 260), rot = (Math.random() - .5) * 720;
+    el.animate([
+      { transform:"translate(0,0) rotate(0deg)", opacity:1 },
+      { transform:"translate(" + dx + "px," + (dy + 340) + "px) rotate(" + rot + "deg)", opacity:0 }
+    ], { duration: 1150 + Math.random() * 500, easing:"cubic-bezier(.2,.8,.3,1)" }).onfinish = () => el.remove();
+  }
+}
+let lastCompleteAt = 0;
+function completeTask(){
+  if(!currentTask) return;
+  if(Date.now() - lastCompleteAt < 1500){ toast("Easy there — one completion at a time."); return; }
+  lastCompleteAt = Date.now();
+  const proof = ($("#proofInput").value || "").trim() || "Completed: " + currentTask.title;
+  const today = todayKey(), yesterday = todayKey(Date.now() - 864e5);
+  const firstToday = !state.doneDates[today];
+  if(firstToday){
+    state.streak = (state.lastDoneDate === yesterday) ? state.streak + 1 : 1;
+    state.lastDoneDate = today;
+    state.doneDates[today] = true;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+  }
+  state.points += currentTask.points;
+  state.totalDone += 1;
+  state.proofs.unshift({ title: currentTask.title, proof, points: currentTask.points, date: today, at: Date.now() });
+  state.proofs = state.proofs.slice(0, 60);
+  saveState();
+  const doneBtn = $("#completeBtn");
+  if(doneBtn){ doneBtn.classList.add("success"); doneBtn.innerHTML = '<span class="btn-check">✓</span> Done!'; doneBtn.disabled = true; }
+  confettiBurst();
+  toast("Done! +" + currentTask.points + " points" + (firstToday ? " · streak now " + state.streak + (state.streak === 1 ? " day" : " days") + " 🔥" : " · streak already safe today"));
+  renderStats(); renderDashboard(); setTimeout(renderBestTask, reduceMotion ? 60 : 720);
+  if(state.profile) renderProfile(state.profile);
+}
+$("#genTaskBtn").addEventListener("click", () => { if(window.__genWithSkeleton) window.__genWithSkeleton(); else generateTasks(true); });
+["tGoal","tLevel"].forEach(id => $("#" + id).addEventListener("change", () => generateTasks(false)));
+
+/* ---------- stats + dashboard ---------- */
+function progressScore(){
+  let done28 = 0;
+  for(let i = 0; i < 28; i++) if(state.doneDates[todayKey(Date.now() - i * 864e5)]) done28++;
+  const ptsPart = Math.min(50, state.points / 10);
+  const streakPart = Math.min(28, state.streak * 4);
+  const consPart = (done28 / 28) * 22;
+  return Math.round(Math.min(100, ptsPart + streakPart + consPart));
+}
+function renderStats(){
+  $("#sideStreak").textContent = state.streak + (state.streak === 1 ? " day" : " days");
+  $("#sidePoints").textContent = state.points;
+  $("#sideDone").textContent = state.totalDone;
+  $("#heroStreak").textContent = state.streak + (state.streak === 1 ? " day" : " days");
+  $("#heroDots").innerHTML = Array.from({ length:7 }, (_, i) => {
+    const d = todayKey(Date.now() - (6 - i) * 864e5);
+    return '<i class="' + (state.doneDates[d] ? "on" : "") + '"></i>';
+  }).join("");
+}
+function renderDashboard(){
+  const score = progressScore();
+  $("#scoreNum").textContent = score;
+  $("#ringFg").style.strokeDashoffset = String(351.8 * (1 - score / 100));
+  $("#dashPoints").textContent = state.points;
+  $("#dashStreak").textContent = state.streak + (state.streak === 1 ? " day" : " days");
+  $("#dashBest").textContent = state.bestStreak + (state.bestStreak === 1 ? " day" : " days");
+  $("#dashDone").textContent = state.totalDone;
+  /* calendar */
+  let cal = "";
+  for(let i = 27; i >= 0; i--){
+    const d = new Date(Date.now() - i * 864e5), key = todayKey(d);
+    cal += '<i class="' + (state.doneDates[key] ? "done" : "") + (i === 0 ? " today" : "") + '" title="' + key + '">' + d.getDate() + "</i>";
+  }
+  $("#streakCal").innerHTML = cal;
+  /* leaderboard (sample rows + real you) */
+  const me = (currentUser && currentUser.name) ? currentUser.name.split(" ")[0] + " (you)" : "You";
+  const rows = [
+    { name:"Sana", pts:640 }, { name:"Rohan", pts:520 },
+    { name:"Priya", pts:430 }, { name: me, pts: state.points, you:true },
+    { name:"Kabir", pts:210 }
+  ].sort((a, b) => b.pts - a.pts);
+  $("#leaderboard").innerHTML = rows.map((r, i) =>
+    '<div class="lb-row"' + (r.you ? ' style="background:var(--yellow-soft);border-radius:12px;padding-left:10px;padding-right:10px;color:var(--card-ink)"' : "") +
+    '><span class="lb-rank">' + (i + 1) + "</span><span>" + esc(r.name) + '</span><span class="lb-pts">' + r.pts + " pts</span></div>"
+  ).join("");
+  /* proof timeline */
+  $("#proofTimeline").innerHTML = state.proofs.length ? state.proofs.slice(0, 12).map(p =>
+    '<div class="tl-item"><div class="tl-dot">✓</div><div><h4>' + esc(p.title) + ' <span class="mono" style="color:var(--teal);font-size:.8rem">+' + p.points + ' pts</span></h4>' +
+    "<p>" + esc(p.proof) + "</p><time>" + esc(p.date) + "</time></div></div>"
+  ).join("") : '<div class="empty-note">No proof yet. Complete your first daily task above and it will appear here — your real, dated record of showing up.</div>';
+}
+
+/* ---------- auth ---------- */
+let currentUser = store.get("fresheros_session_v1", null);
+let authMode = "login";
+async function hashPassword(password, salt){
+  const text = salt + "::" + password;
+  if(window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  let h = 5381; for(let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0;
+  return "fallback-" + h.toString(16);
+}
+function randomSalt(){
+  const a = new Uint8Array(16);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for(let i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+  return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function setAuthMode(mode){
+  authMode = mode;
+  $("#tabLoginBtn").setAttribute("aria-selected", mode === "login" ? "true" : "false");
+  $("#tabSignupBtn").setAttribute("aria-selected", mode === "signup" ? "true" : "false");
+  $("#authNameField").hidden = mode !== "signup";
+  $("#strengthWrap").hidden = mode !== "signup";
+  $("#strengthLbl").hidden = mode !== "signup";
+  $("#authSubmit").textContent = mode === "login" ? "Log in" : "Create free account";
+  $("#authPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+  $("#eAuthForm").classList.remove("show");
+}
+$("#tabLoginBtn").addEventListener("click", () => setAuthMode("login"));
+$("#tabSignupBtn").addEventListener("click", () => setAuthMode("signup"));
+function openAuth(){ $("#authModal").classList.add("open"); setTimeout(() => $("#authEmail").focus(), 60); }
+function closeAuth(){ $("#authModal").classList.remove("open"); }
+$("#openAuthBtn").addEventListener("click", openAuth);
+$("#dashLoginBtn").addEventListener("click", openAuth);
+$("#authClose").addEventListener("click", closeAuth);
+$("#authModal").addEventListener("click", e => { if(e.target === $("#authModal")) closeAuth(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAuth(); });
+$("#pwToggle").addEventListener("click", () => {
+  const inp = $("#authPassword"), show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  $("#pwToggle").textContent = show ? "Hide" : "Show";
+  $("#pwToggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+$("#authPassword").addEventListener("input", () => {
+  const v = $("#authPassword").value;
+  let s = 0;
+  if(v.length >= 8) s++; if(v.length >= 12) s++;
+  if(/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
+  if(/\d/.test(v)) s++; if(/[^A-Za-z0-9]/.test(v)) s++;
+  const labels = ["Too weak","Weak","Okay","Good","Strong","Excellent"];
+  const colors = ["#ff5a3c","#ff5a3c","#ffc531","#9ed42a","#0e9f8a","#0e9f8a"];
+  $("#strengthBar").style.width = (s / 5 * 100) + "%";
+  $("#strengthBar").style.background = colors[s];
+  $("#strengthLbl").textContent = v ? "Password strength: " + labels[s] : "";
+});
+function authError(msg){ const e = $("#eAuthForm"); e.textContent = msg; e.classList.add("show"); }
+
+/* --- rate limiting: login lockout (5 fails / 15 min) + signup throttle --- */
+function loginGuard(){ return store.get("fresheros_login_guard", { fails:0, windowStart:0, lockedUntil:0 }); }
+function guardCheck(){
+  const g = loginGuard(), now = Date.now();
+  if(g.lockedUntil > now){
+    const secs = Math.ceil((g.lockedUntil - now) / 1000);
+    authError("Too many failed attempts. Locked for " + Math.floor(secs / 60) + "m " + String(secs % 60).padStart(2, "0") + "s — take a breath and try again.");
+    return false;
+  }
+  return true;
+}
+function guardFail(){
+  const g = loginGuard(), now = Date.now();
+  if(now - g.windowStart > 15 * 60 * 1000){ g.fails = 0; g.windowStart = now; }
+  g.fails++;
+  if(g.fails >= 5){ g.lockedUntil = now + 15 * 60 * 1000; g.fails = 0; g.windowStart = now; }
+  store.set("fresheros_login_guard", g);
+}
+function guardReset(){ store.del("fresheros_login_guard"); }
+function signupThrottled(){
+  const times = store.get("fresheros_signup_times", []).filter(t => Date.now() - t < 3600 * 1000);
+  if(times.length >= 3){ authError("Signup limit reached for this hour on this device. Try again later."); return true; }
+  times.push(Date.now()); store.set("fresheros_signup_times", times);
+  return false;
+}
+async function loadRemoteState(uid){
+  try{
+    const snap = await window.FB.db.collection("users").doc(uid).get();
+    if(snap.exists && snap.data().state && (snap.data().state.totalDone || 0) > state.totalDone){
+      state = Object.assign({}, defaultState, snap.data().state);
+      store.set("fresheros_state_v1", state);
+      renderStats(); renderDashboard(); generateTasks(false);
+      if(state.profile) renderProfile(state.profile);
+    } else {
+      saveState(); /* push local progress up */
+    }
+  }catch(e){ /* offline: local state remains source of truth */ }
+}
+$("#authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#authName").value.trim().slice(0, 80);
+  const email = $("#authEmail").value.trim().toLowerCase().slice(0, 120);
+  const password = $("#authPassword").value;
+  let ok = true;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  $("#eAuthEmail").classList.toggle("show", !emailOk); $("#authEmail").classList.toggle("invalid", !emailOk); if(!emailOk) ok = false;
+  const pwOk = password.length >= 8;
+  $("#eAuthPassword").classList.toggle("show", !pwOk); $("#authPassword").classList.toggle("invalid", !pwOk); if(!pwOk) ok = false;
+  if(authMode === "signup"){
+    const nameOk = name.length >= 2;
+    $("#eAuthName").classList.toggle("show", !nameOk); $("#authName").classList.toggle("invalid", !nameOk); if(!nameOk) ok = false;
+  }
+  if(!ok) return;
+  if(authMode === "login" && !guardCheck()) return;
+  if(authMode === "signup" && signupThrottled()) return;
+
+  if(window.FB && window.FB.mode === "firebase"){
+    /* ---- real backend: Firebase Auth + Firestore ---- */
+    try{
+      let cred;
+      if(authMode === "signup"){
+        cred = await window.FB.auth.createUserWithEmailAndPassword(email, password);
+        await cred.user.updateProfile({ displayName: name });
+        await window.FB.db.collection("users").doc(cred.user.uid)
+          .set({ name, email, state, createdAt: Date.now() }, { merge: true });
+        toast("Account created — welcome to FresherOS, " + name.split(" ")[0] + " ✦");
+      } else {
+        cred = await window.FB.auth.signInWithEmailAndPassword(email, password);
+        toast("Welcome back ✦");
+      }
+      guardReset();
+      startSession(cred.user.email, cred.user.displayName || name || "Student", cred.user.uid);
+      loadRemoteState(cred.user.uid);
+    }catch(err){
+      if(authMode === "login") guardFail();
+      const map = {
+        "auth/email-already-in-use": "An account with this email already exists. Log in instead.",
+        "auth/user-not-found": "No account found for this email. Sign up first — it takes seconds.",
+        "auth/wrong-password": "Wrong password. Check it and try again.",
+        "auth/invalid-credential": "Email or password is incorrect.",
+        "auth/too-many-requests": "Too many attempts. Firebase has paused logins for a bit — try again later.",
+        "auth/weak-password": "Password is too weak — use at least 8 characters with a mix."
+      };
+      authError(map[err.code] || "Something went wrong. Check your connection and try again.");
+      return;
+    }
+    closeAuth();
+    return;
+  }
+
+  /* ---- demo fallback: localStorage + salted SHA-256 ---- */
+  const users = store.get("fresheros_users_v1", {});
+  if(authMode === "signup"){
+    if(users[email]){ authError("An account with this email already exists on this device. Log in instead."); return; }
+    const salt = randomSalt();
+    users[email] = { name, salt, hash: await hashPassword(password, salt), createdAt: Date.now() };
+    store.set("fresheros_users_v1", users);
+    guardReset();
+    startSession(email, name);
+    toast("Account created — welcome to FresherOS, " + name.split(" ")[0] + " ✦");
+  } else {
+    const u = users[email];
+    if(!u){ guardFail(); authError("No account found for this email on this device. Sign up first — it takes seconds."); return; }
+    const hash = await hashPassword(password, u.salt);
+    if(hash !== u.hash){ guardFail(); authError("Wrong password. Check it and try again."); return; }
+    guardReset();
+    startSession(email, u.name);
+    toast("Welcome back, " + u.name.split(" ")[0] + " ✦");
+  }
+  closeAuth();
+});
+$("#googleBtn").addEventListener("click", async () => {
+  if(!window.FB || window.FB.mode !== "firebase"){
+    toast("Google sign-in is unavailable right now — Firebase could not load. Check your connection, or use email login.");
+    return;
+  }
+  try{
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const cred = await window.FB.auth.signInWithPopup(provider);
+    guardReset();
+    startSession(cred.user.email, cred.user.displayName || "Student", cred.user.uid);
+    loadRemoteState(cred.user.uid);
+    closeAuth();
+    toast("Welcome, " + (cred.user.displayName || "Student").split(" ")[0] + " ✦");
+  }catch(err){
+    authError("Google sign-in was cancelled or blocked. Try again, or use email login.");
+  }
+});
+function startSession(email, name, uid, scroll){
+  currentUser = { email, name: name || "Student", uid: uid || null, token: randomSalt(), at: Date.now() };
+  window.__fosUser = currentUser;
+  store.set("fresheros_session_v1", currentUser);
+  applyAuthUI();
+  if(scroll !== false) document.getElementById("dashboard").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
+function applyAuthUI(){
+  const loggedIn = !!currentUser;
+  window.__fosUser = currentUser;
+  $("#openAuthBtn").style.display = loggedIn ? "none" : "";
+  $("#userChip").style.display = loggedIn ? "flex" : "none";
+  if(loggedIn){
+    $("#userName").textContent = currentUser.name.split(" ")[0];
+    $("#userAvatar").textContent = initials(currentUser.name);
+  }
+  $("#dashLocked").hidden = loggedIn;
+  $("#dashContent").hidden = !loggedIn;
+  renderDashboard();
+}
+$("#logoutBtn").addEventListener("click", async () => {
+  if(window.FB && window.FB.mode === "firebase"){ try{ await window.FB.auth.signOut(); }catch(e){} }
+  currentUser = null; window.__fosUser = null; store.del("fresheros_session_v1");
+  applyAuthUI();
+  toast("Logged out. Your streak and proof stay saved.");
+});
+/* restore a Firebase session on reload (real backend mode only) */
+if(window.FB && window.FB.mode === "firebase"){
+  window.FB.auth.onAuthStateChanged(user => {
+    if(user && !currentUser){
+      startSession(user.email, user.displayName || "Student", user.uid, false);
+      loadRemoteState(user.uid);
+    }
+  });
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- AI Senior (rule-based) ---------- */
+const SENIOR_RULES = [
+  { keys:["club","society","societies","join"], reply:() =>
+    "Join 2 clubs max in first year: one technical (coding / robotics / design) and one that makes you speak or perform (MUN, debate, drama, music).\n\nWhy: clubs are where seniors, hackathon teammates and internship referrals actually come from. But 5 clubs = attendance in none.\n\nNext step: attend one session of each this week, then commit to the two where people knew your name by the end." },
+  { keys:["coding","code","programming","python","c language","java","start coding","learn to code"], reply:() =>
+    "Start with ONE language and finish its basics before touching a second. For most freshers: Python if you want speed, C if your syllabus demands it, JavaScript if you want to build websites fast.\n\nThe system that works: 30 minutes daily > 5 hours on Sunday. Learn a concept, type it yourself, break it, fix it.\n\nNext step: use today's task above — set goal to 'Learn coding', pick your time, and log proof. Day 1 done." },
+  { keys:["hackathon","hackathons","competition","buildathon"], reply:() =>
+    "First hackathon rule: a working demo beats a brilliant idea. Judges score what they can see.\n\nTeam of 4 works best: one builder, one designer/UI, one presenter, one all-rounder. Decide the ONE core feature in the first hour and protect it.\n\nNext step: build a reusable starter (landing + login + dashboard shell) before the event, so hackathon day is only about your idea." },
+  { keys:["internship","intern","job","placement","resume","linkedin"], reply:() =>
+    "Yes, first-years get internships — but they get them with proof, not marks. Recruiters ask: 'Show me something you built.'\n\nYour stack: one live portfolio link, one clean resume, one LinkedIn headline that says what you do. FresherOS just generated all three for you above.\n\nNext step: apply to 3 roles this week even if you feel 'not ready'. Rejection data is also data." },
+  { keys:["lazy","laziness","motivation","procrastinat","tired","bore","bored","no mood","demotivat"], reply:() =>
+    "Honest senior answer: motivation is unreliable, systems aren't. You're not lazy — the task in your head is just too big.\n\nShrink it. Not 'learn coding' — 'open the editor and write 5 lines'. Five minutes. Timer on.\n\nNext step: pick the 5-minute task above right now. Your streak (" + state.streak + " days) is worth protecting, and future-you is watching." },
+  { keys:["exam","study","marks","cgpa","grade","syllabus","backlog","attendance"], reply:() =>
+    "First-year marks matter more than seniors admit — they open doors for internships and clubs.\n\nSystem: revise the same day (10 min), weekly PYQ practice, and a formula sheet per subject before exams. Small daily beats all-nighters.\n\nNext step: set your task goal to 'Top my academics' and do today's revision task. For exact exam dates and attendance rules, check official college notices — I give guidance, not circulars." },
+  { keys:["friend","friends","lonely","alone","hostel","homesick","adjust"], reply:() =>
+    "Almost every fresher feels this in month one — they just don't post about it.\n\nFriends in college come from repeated small contact: same club, same canteen table, same hackathon team. Show up at the same place 4 times and you're no longer a stranger.\n\nNext step: join one club session this week and talk to exactly one person. That's the whole assignment." },
+  { keys:["portfolio","website","github","personal brand"], reply:() =>
+    "Your portfolio doesn't need to be fancy. It needs: your name, what you do, 2–3 projects with screenshots, and a contact button. Live link > perfect design.\n\nGitHub tip: pin your best repos and write READMEs like someone else will read them — because recruiters will.\n\nNext step: fill the Builder form above, download the resume, copy the headline. Ten minutes, three assets." },
+  { keys:["senior","ragging","scared","fear","shy","introvert","confidence","speak","presentation","english"], reply:() =>
+    "Confidence is a skill, not a personality type. It grows from small reps: ask one question in class, speak 60 seconds on camera, present once in a club.\n\nSeniors respect freshers who show up and try. Nobody remembers your fumbles except you.\n\nNext step: today's 5-minute communication task. Record, don't judge, repeat tomorrow." },
+  { keys:["time","manage","schedule","routine","timetable","busy"], reply:() =>
+    "You don't need a perfect timetable. You need two fixed anchors: one study block and one skill block, same time daily, even if only 30 minutes each.\n\nProtect sleep — a tired brain learns at half speed and quits twice as fast.\n\nNext step: decide your two anchor times tonight and put them in your phone calendar." },
+  { keys:["money","fees","course","paid","certificate","certification"], reply:() =>
+    "Careful with paid courses in first year. Free resources (official docs, YouTube, college library, freeCodeCamp-style platforms) cover 95% of what you need.\n\nCertificates help only when backed by projects. One live project > five PDFs.\n\nNext step: before paying for anything, ask: 'Will this make me build something?' If not, skip it." },
+  { keys:["hello","hi","hey","namaste"], reply:() =>
+    "Hey! Senior here. Ask me about clubs, coding, hackathons, internships, exams, laziness — anything first-year.\n\nOr tap a question below to start." },
+  { keys:["thank","thanks","shukriya"], reply:() =>
+    "Anytime. Now go log today's proof — that's the real thank-you. Your streak is at " + state.streak + (state.streak === 1 ? " day" : " days") + "; let's keep it alive." }
+];
+function seniorReply(text){
+  const q = text.toLowerCase();
+  for(const rule of SENIOR_RULES){
+    if(rule.keys.some(k => q.includes(k))) return rule.reply();
+  }
+  const p = state.profile;
+  const goalBit = p ? " Your current goal is '" + GOAL_LABEL[p.goal] + "' at " + LEVEL_LABEL[p.level].toLowerCase() + " level — " : " ";
+  return "Good question. Here's how a senior would think about it:" + goalBit +
+    "break it into the smallest next step you can finish today, do that, and log proof.\n\n" +
+    "I answer best on: clubs, coding, hackathons, internships, exams, portfolio, confidence and motivation. Ask me one of those in your own words.\n\n" +
+    "And remember — I'm guidance, not an official notice. For dates, fees and rules, confirm with your college.";
+}
+function addMsg(text, who){
+  const log = $("#chatLog");
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+const seniorMsgTimes = [];
+function askSenior(text){
+  const q = (text || "").trim(); if(!q) return;
+  /* rate limit: max 20 messages per minute */
+  const now = Date.now();
+  while(seniorMsgTimes.length && now - seniorMsgTimes[0] > 60000) seniorMsgTimes.shift();
+  if(seniorMsgTimes.length >= 20){
+    addMsg(q, "me");
+    addMsg("Slow down, champ — 20 questions a minute is plenty. Take a breath, try today's task, then ask me again in a bit.", "bot");
+    return;
+  }
+  seniorMsgTimes.push(now);
+  addMsg(q.slice(0, 500), "me");
+  const typing = addMsg("Senior is typing…", "bot typing");
+  setTimeout(() => {
+    typing.remove();
+    addMsg(seniorReply(q), "bot");
+  }, reduceMotion ? 60 : 650);
+}
+$("#chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#chatText").value; $("#chatText").value = "";
+  askSenior(v);
+});
+$$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(b.textContent)));
+
+/* ---------- init ---------- */
+(function init(){
+  if(state.profile){
+    const p = state.profile;
+    $("#fName").value = p.name || ""; $("#fCollege").value = p.college || "";
+    $("#fBranch").value = p.branch || "CSE"; $("#fGoal").value = p.goal || "coding";
+    $("#fLevel").value = p.level || "beginner"; $("#fSkills").value = (p.skills || []).join(", ");
+    $("#fEmail").value = p.email || ""; $("#fAbout").value = p.about || "";
+    $("#tGoal").value = p.goal || "coding"; $("#tLevel").value = p.level || "beginner";
+    renderProfile(p);
+  }
+  renderStats();
+  generateTasks(false);
+  applyAuthUI();
+  addMsg("Hey fresher, I'm your AI Senior 🎓\nAsk me about clubs, coding, hackathons, internships — or tap a question below. Straight answers, one next step, no gyaan.", "bot");
+})();
+</script>
+<script>
+"use strict";
+/* ===== advanced layer: theme, loader, search, palette, effects, chart ===== */
+(function(){
+  const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- theme toggle ---------- */
+  const themeBtn = $("#themeToggle");
+  function paintThemeBtn(){
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    const meta = $("#themeColorMeta");
+    if(meta) meta.setAttribute("content", dark ? "#050e13" : "#edf5f1");
+  }
+  function setTheme(next, save){
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      paintThemeBtn();
+    };
+    document.documentElement.classList.add("theme-anim");
+    if(!RM && document.startViewTransition){
+      try{ document.startViewTransition(apply); }catch(e){ apply(); }
+    } else apply();
+    setTimeout(() => document.documentElement.classList.remove("theme-anim"), 650);
+    if(save){ try{ localStorage.setItem("fresheros_theme", next); }catch(e){} }
+  }
+  function toggleTheme(){
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next, true);
+    toast(next === "dark" ? "Dark mode on — easy on the eyes." : "Light mode on — fresh and bright.");
+  }
+  themeBtn.addEventListener("click", toggleTheme);
+  paintThemeBtn();
+  const sysTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  if(sysTheme.addEventListener) sysTheme.addEventListener("change", e => {
+    let saved = null;
+    try{ saved = localStorage.getItem("fresheros_theme"); }catch(_){}
+    if(saved !== "light" && saved !== "dark") setTheme(e.matches ? "dark" : "light", false);
+  });
+
+  /* ---------- branded intro loader ---------- */
+  (function loader(){
+    const el = $("#introLoader"); if(!el) return;
+    const bar = $("#ldBar"), pct = $("#ldPct");
+    document.body.style.overflow = "hidden";
+    const finish = () => {
+      bar.style.width = "100%"; pct.textContent = "100%";
+      setTimeout(() => {
+        el.classList.add("done");
+        document.body.style.overflow = "";
+        setTimeout(() => el.remove(), 720);
+      }, RM ? 30 : 160);
+    };
+    if(RM){ finish(); return; }
+    let v = 0; const t0 = performance.now();
+    (function tick(now){
+      const p = Math.min(1, (now - t0) / 980);
+      v = Math.round((1 - Math.pow(1 - p, 2.2)) * 100);
+      bar.style.width = v + "%"; pct.textContent = v + "%";
+      if(p < 1) requestAnimationFrame(tick); else finish();
+    })(t0);
+  })();
+
+  /* ---------- page transition wipe on in-page navigation ---------- */
+  const wipe = $("#pageWipe");
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+    if(RM || !wipe) return;
+    wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go");
+  }));
+
+  /* ---------- button ripple (all buttons, incl. dynamic) ---------- */
+  document.addEventListener("pointerdown", e => {
+    const btn = e.target.closest(".btn,.tab-btn,.seg button,.chip-asks button,.icon-btn");
+    if(!btn || RM) return;
+    const r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.15;
+    const rip = document.createElement("span");
+    rip.className = "ripple";
+    rip.style.width = rip.style.height = d + "px";
+    rip.style.left = (e.clientX - r.left - d / 2) + "px";
+    rip.style.top = (e.clientY - r.top - d / 2) + "px";
+    btn.appendChild(rip);
+    setTimeout(() => rip.remove(), 700);
+  });
+
+  /* ---------- loading spinner -> success check ---------- */
+  window.__btnFeedback = function(btn, doneText, ms){
+    if(!btn || btn.dataset.busy === "1") return;
+    btn.dataset.busy = "1";
+    const original = btn.innerHTML;
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span> Working…';
+    setTimeout(() => {
+      btn.classList.remove("loading"); btn.classList.add("success");
+      btn.innerHTML = '<span class="btn-check">✓</span> ' + esc(doneText || "Done");
+      setTimeout(() => {
+        btn.classList.remove("success"); btn.innerHTML = original; btn.dataset.busy = "";
+      }, 1500);
+    }, ms || 620);
+  };
+  /* auth submit gets the same treatment */
+  $("#authForm").addEventListener("submit", () => {
+    const btn = $("#authSubmit");
+    if(btn.dataset.busy === "1") return;
+    btn.dataset.busy = "1";
+    const original = btn.innerHTML;
+    btn.classList.add("loading");
+    btn.innerHTML = '<span class="btn-spin" aria-hidden="true"></span> Checking…';
+    setTimeout(() => {
+      const success = !$("#authModal").classList.contains("open");
+      btn.classList.remove("loading");
+      if(success){
+        btn.classList.add("success");
+        btn.innerHTML = '<span class="btn-check">✓</span> Welcome!';
+        setTimeout(() => { btn.classList.remove("success"); btn.innerHTML = original; btn.dataset.busy = ""; }, 1400);
+      } else { btn.innerHTML = original; btn.dataset.busy = ""; }
+    }, 950);
+  });
+
+  /* ---------- polished toast (icon + progress bar + warn state) ---------- */
+  const baseToast = toast;
+  toast = function(msg){
+    const t = $("#toast");
+    t.dataset.type = /fail|fix|almost|limit|locked|wrong|no account|already exists|slow|easy there|one second|fill |please/i.test(msg) ? "warn" : "ok";
+    t.classList.remove("show"); void t.offsetWidth; /* restart progress bar */
+    baseToast(msg);
+  };
+
+  /* ---------- copy-to-clipboard button feedback ---------- */
+  const baseCopy = copyText;
+  copyText = async function(text, okMsg){
+    const btn = document.activeElement;
+    await baseCopy(text, okMsg);
+    if(btn && btn.classList && btn.classList.contains("btn") && btn.dataset.busy !== "1"){
+      btn.dataset.busy = "1";
+      const original = btn.innerHTML;
+      btn.classList.add("success");
+      btn.innerHTML = '<span class="btn-check">✓</span> Copied!';
+      setTimeout(() => { btn.classList.remove("success"); btn.innerHTML = original; btn.dataset.busy = ""; }, 1500);
+    }
+  };
+
+  /* ---------- skeleton loaders for task generation ---------- */
+  function skeletonTasks(){
+    $("#bestTaskOut").innerHTML =
+      '<div class="skel skel-card" aria-hidden="true"><div class="skel skel-line w40"></div>' +
+      '<div class="skel skel-title"></div><div class="skel skel-line w85"></div><div class="skel skel-line w65"></div></div>';
+    $("#altTaskOut").innerHTML = [1,2,3].map(() =>
+      '<div class="skel" style="padding:20px 22px;border-radius:20px" aria-hidden="true">' +
+      '<div class="skel skel-line w65"></div><div class="skel skel-line w85" style="margin:0"></div></div>').join("");
+  }
+  window.__genWithSkeleton = function(){
+    const btn = $("#genTaskBtn");
+    if(btn.dataset.busy === "1") return;
+    window.__btnFeedback(btn, "Task picked", RM ? 60 : 700);
+    if(!RM) skeletonTasks();
+    setTimeout(() => generateTasks(true), RM ? 60 : 720);
+  };
+
+  /* ---------- weekly activity chart (theme-aware, animated) ---------- */
+  const dashContent = $("#dashContent");
+  const chartCard = document.createElement("div");
+  chartCard.className = "dash-card";
+  chartCard.style.marginTop = "22px";
+  chartCard.innerHTML = "<h3>Your week in points</h3><div class='week-chart' id='weekChart' role='img' aria-label='Points earned per day, last 7 days'></div>" +
+    "<p id='weekNote' style='margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:600'></p>";
+  const timelineCard = dashContent.querySelector(".timeline");
+  dashContent.insertBefore(chartCard, timelineCard);
+  function renderWeekChart(){
+    const days = [];
+    let max = 0, total = 0;
+    for(let i = 6; i >= 0; i--){
+      const d = new Date(Date.now() - i * 864e5), key = todayKey(d);
+      const pts = state.proofs.filter(p => p.date === key).reduce((a, p) => a + (p.points || 0), 0);
+      days.push({ label: d.toLocaleDateString(undefined, { weekday:"short" }).slice(0, 3), pts, today: i === 0 });
+      max = Math.max(max, pts); total += pts;
+    }
+    $("#weekChart").innerHTML = days.map(d =>
+      '<div class="wc-col' + (d.today ? " today" : "") + '"><span class="wc-val">' + (d.pts || "") + "</span>" +
+      '<div class="wc-bar" data-h="' + (max ? Math.max(6, Math.round(d.pts / max * 118)) : 6) + '"></div>' +
+      '<span class="wc-day">' + esc(d.label) + "</span></div>").join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $$("#weekChart .wc-bar").forEach(b => { b.style.height = b.dataset.h + "px"; });
+    }));
+    $("#weekNote").textContent = total
+      ? total + " points earned in the last 7 days. Gold bar is today — keep it growing."
+      : "No points yet this week. Complete today's task and watch your first bar light up.";
+  }
+  const baseRenderDashboard = renderDashboard;
+  renderDashboard = function(){ baseRenderDashboard(); renderWeekChart(); };
+  renderWeekChart();
+
+  /* ---------- search index: features + tasks + senior topics (+ actions) ---------- */
+  function goTo(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+  }
+  const FEATURES = [
+    { title:"Profile Builder", desc:"One form → portfolio, resume & LinkedIn headline", cat:"Feature", icon:"✦", kw:"portfolio resume headline linkedin form profile generate download", run:() => goTo("builder") },
+    { title:"Daily Task Engine", desc:"Goal × level × time picks your best task", cat:"Feature", icon:"◎", kw:"task daily streak points proof goal level time", run:() => goTo("tasks") },
+    { title:"Dashboard & streak calendar", desc:"Score ring, 28-day calendar, proof timeline", cat:"Feature", icon:"▦", kw:"dashboard score streak calendar leaderboard proof progress chart", run:() => goTo("dashboard") },
+    { title:"AI Senior", desc:"Ask about clubs, coding, hackathons, internships", cat:"Feature", icon:"🎓", kw:"senior ask chat help doubt question guidance", run:() => goTo("senior") },
+    { title:"Security & Firebase", desc:"Firebase Auth, Firestore rules + honest security notes", cat:"Feature", icon:"🔒", kw:"security firebase login password hashing database rules privacy", run:() => goTo("security") },
+    { title:"Team Rising Stars", desc:"The four freshers who built FresherOS", cat:"Feature", icon:"★", kw:"team rising stars aman arpita anjali harshada about", run:() => goTo("team") },
+    { title:"How it works", desc:"Three steps: form, task, proof", cat:"Feature", icon:"≡", kw:"how steps start begin guide system", run:() => goTo("how") }
+  ];
+  const SENIOR_TOPICS = [
+    "Which clubs should I join?", "How do I start coding?", "First hackathon tips",
+    "Internship in first year?", "I feel lazy today", "How to improve my CGPA and exam marks?",
+    "How to make friends in hostel?", "How to build my portfolio and GitHub?",
+    "I feel shy speaking English — confidence tips?", "How to manage my time and routine?",
+    "Should I pay for a course or certificate?"
+  ].map(q => ({
+    title:q, desc:"Ask your AI Senior", cat:"AI Senior", icon:"🎓", kw:"senior " + q.toLowerCase(),
+    run:() => { goTo("senior"); setTimeout(() => askSenior(q), RM ? 60 : 650); }
+  }));
+  const TASK_ITEMS = [];
+  Object.keys(TASK_BANK).forEach(goal => {
+    [5, 30, 60].forEach(time => {
+      TASK_BANK[goal][time].forEach(([title, desc]) => {
+        TASK_ITEMS.push({
+          title, desc: desc + " · " + GOAL_LABEL[goal] + " · " + time + " min",
+          cat:"Task · " + time + "m", icon:"✓", kw:(goal + " " + GOAL_LABEL[goal] + " " + title + " " + desc).toLowerCase(),
+          run:() => {
+            $("#tGoal").value = goal;
+            selectedTime = time;
+            $$("#timeSeg button").forEach(b => b.setAttribute("aria-pressed", parseInt(b.dataset.time, 10) === time ? "true" : "false"));
+            goTo("tasks");
+            if(!RM) skeletonTasks();
+            setTimeout(() => { generateTasks(false); toast("Task loaded: " + title); }, RM ? 60 : 620);
+          }
+        });
+      });
+    });
+  });
+  const ACTIONS = [
+    { title:"Toggle light / dark mode", desc:"Switch the theme instantly", cat:"Action", icon:"◐", kw:"dark light theme mode toggle night", run:toggleTheme },
+    { title:"Pick today's best task", desc:"Run the task engine now", cat:"Action", icon:"✦", kw:"generate task pick today shuffle", run:() => { goTo("tasks"); setTimeout(() => window.__genWithSkeleton(), 500); } },
+    { title:"Log in / Sign up", desc:"Unlock your dashboard", cat:"Action", icon:"→", kw:"login signup account register dashboard unlock", run:() => openAuth() },
+    { title:"Keyboard shortcuts", desc:"Every shortcut in one list", cat:"Action", icon:"⌨", kw:"keyboard shortcuts keys help", run:() => openShortcuts() },
+    { title:"Back to top", desc:"Return to the hero", cat:"Action", icon:"↑", kw:"top home hero start", run:() => window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" }) }
+  ];
+  const INDEX = FEATURES.concat(SENIOR_TOPICS, TASK_ITEMS);
+  const PALETTE_INDEX = ACTIONS.concat(INDEX);
+
+  function scoreItem(item, q){
+    const t = item.title.toLowerCase(), d = item.desc.toLowerCase(), k = (item.kw || "").toLowerCase();
+    let s = 0;
+    q.split(/\s+/).filter(Boolean).forEach(w => {
+      if(t.startsWith(w)) s += 60; else if(t.includes(w)) s += 42;
+      if(k.includes(w)) s += 18;
+      if(d.includes(w)) s += 10;
+    });
+    return s;
+  }
+  function searchIndex(index, query, limit){
+    const q = query.trim().toLowerCase();
+    if(!q) return index.slice(0, limit);
+    return index.map(it => ({ it, s: scoreItem(it, q) }))
+      .filter(x => x.s > 0).sort((a, b) => b.s - a.s)
+      .slice(0, limit).map(x => x.it);
+  }
+  function highlight(text, query){
+    let out = esc(text);
+    query.trim().split(/\s+/).filter(w => w.length > 1).forEach(w => {
+      const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp("(" + safe + ")", "ig"), "<mark>$1</mark>");
+    });
+    return out;
+  }
+  function kindOf(item){
+    if(item.cat.indexOf("Task") === 0) return "task";
+    if(item.cat === "AI Senior") return "senior";
+    if(item.cat === "Action") return "action";
+    return "feature";
+  }
+  function resultHTML(item, i, query){
+    return '<button type="button" class="sr-item' + (i === 0 ? " active" : "") + '" role="option" data-i="' + i + '">' +
+      '<span class="sr-ico ' + kindOf(item) + '">' + esc(item.icon) + "</span>" +
+      '<span class="sr-main"><b>' + highlight(item.title, query) + "</b><span>" + highlight(item.desc, query) + "</span></span>" +
+      '<span class="sr-cat">' + esc(item.cat) + "</span></button>";
+  }
+
+  /* recent searches */
+  function getRecents(){ try{ return JSON.parse(localStorage.getItem("fresheros_recent_searches") || "[]"); }catch(e){ return []; } }
+  function saveRecent(q){
+    q = (q || "").trim(); if(q.length < 2) return;
+    const list = [q].concat(getRecents().filter(x => x.toLowerCase() !== q.toLowerCase())).slice(0, 6);
+    try{ localStorage.setItem("fresheros_recent_searches", JSON.stringify(list)); }catch(e){}
+  }
+
+  /* ---------- hero search dropdown ---------- */
+  const sInput = $("#siteSearch"), sBox = $("#searchResults"), sWrap = $("#searchWrap");
+  let sResults = [], sActive = 0;
+  function renderSearch(){
+    const q = sInput.value;
+    if(!q.trim()){
+      const recents = getRecents();
+      sResults = searchIndex(INDEX, "", 5);
+      sActive = 0;
+      sBox.innerHTML =
+        (recents.length
+          ? '<div class="sr-head"><span>Recent searches</span><button type="button" id="clearRecents">Clear</button></div>' +
+            '<div class="recent-chips">' + recents.map(r => '<button type="button" data-recent="' + esc(r) + '">↺ ' + esc(r) + "</button>").join("") + "</div>"
+          : "") +
+        '<div class="sr-head"><span>Popular right now</span></div>' +
+        sResults.map((it, i) => resultHTML(it, i, "")).join("");
+      const clear = $("#clearRecents");
+      if(clear) clear.addEventListener("click", () => {
+        try{ localStorage.removeItem("fresheros_recent_searches"); }catch(e){}
+        renderSearch();
+      });
+      $$("#searchResults [data-recent]").forEach(b => b.addEventListener("click", () => {
+        sInput.value = b.dataset.recent; renderSearch(); sInput.focus();
+      }));
+    } else {
+      sResults = searchIndex(INDEX, q, 8);
+      sActive = 0;
+      sBox.innerHTML = sResults.length
+        ? '<div class="sr-head"><span>' + sResults.length + " result" + (sResults.length === 1 ? "" : "s") + '</span><span>↑↓ + Enter</span></div>' +
+          sResults.map((it, i) => resultHTML(it, i, q)).join("")
+        : '<div class="sr-empty"><b>Nothing found for “' + esc(q) + '”</b>Try “coding”, “hackathon”, “resume” or “lazy” — or ask the AI Senior below.</div>';
+    }
+    $$("#searchResults .sr-item").forEach(el => {
+      el.addEventListener("click", () => pickSearch(parseInt(el.dataset.i, 10)));
+      el.addEventListener("mouseenter", () => setSearchActive(parseInt(el.dataset.i, 10)));
+    });
+    sBox.classList.add("open");
+    sInput.setAttribute("aria-expanded", "true");
+  }
+  function setSearchActive(i){
+    sActive = i;
+    $$("#searchResults .sr-item").forEach(el => el.classList.toggle("active", parseInt(el.dataset.i, 10) === i));
+    const act = $("#searchResults .sr-item.active");
+    if(act) act.scrollIntoView({ block:"nearest" });
+  }
+  function closeSearch(){
+    sBox.classList.remove("open");
+    sInput.setAttribute("aria-expanded", "false");
+  }
+  function pickSearch(i){
+    const item = sResults[i]; if(!item) return;
+    saveRecent(sInput.value || item.title);
+    closeSearch(); sInput.blur();
+    item.run();
+  }
+  sInput.addEventListener("focus", renderSearch);
+  sInput.addEventListener("input", renderSearch);
+  sInput.addEventListener("keydown", e => {
+    if(e.key === "ArrowDown"){ e.preventDefault(); if(sResults.length) setSearchActive((sActive + 1) % sResults.length); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); if(sResults.length) setSearchActive((sActive - 1 + sResults.length) % sResults.length); }
+    else if(e.key === "Escape"){ closeSearch(); sInput.blur(); }
+  });
+  $("#siteSearchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if(sResults.length) pickSearch(sActive);
+    else if(sInput.value.trim()){ saveRecent(sInput.value); toast("No match — try a shorter word like “coding”."); }
+  });
+  document.addEventListener("click", e => { if(!sWrap.contains(e.target)) closeSearch(); });
+
+  /* ---------- command palette (Ctrl+K) ---------- */
+  const pBack = $("#paletteBack"), pInput = $("#paletteInput"), pList = $("#paletteList");
+  let pResults = [], pActive = 0;
+  function renderPalette(){
+    const q = pInput.value;
+    pResults = searchIndex(PALETTE_INDEX, q, 9);
+    pActive = 0;
+    pList.innerHTML = pResults.length
+      ? pResults.map((it, i) => resultHTML(it, i, q)).join("")
+      : '<div class="sr-empty"><b>No command found</b>Try “task”, “dark”, “resume” or “senior”.</div>';
+    $$("#paletteList .sr-item").forEach(el => {
+      el.addEventListener("click", () => pickPalette(parseInt(el.dataset.i, 10)));
+      el.addEventListener("mouseenter", () => setPaletteActive(parseInt(el.dataset.i, 10)));
+    });
+  }
+  function setPaletteActive(i){
+    pActive = i;
+    $$("#paletteList .sr-item").forEach(el => el.classList.toggle("active", parseInt(el.dataset.i, 10) === i));
+    const act = $("#paletteList .sr-item.active");
+    if(act) act.scrollIntoView({ block:"nearest" });
+  }
+  function openPalette(){
+    pBack.classList.add("open");
+    pInput.value = ""; renderPalette();
+    setTimeout(() => pInput.focus(), 60);
+  }
+  function closePalette(){ pBack.classList.remove("open"); }
+  function pickPalette(i){
+    const item = pResults[i]; if(!item) return;
+    saveRecent(pInput.value || item.title);
+    closePalette();
+    item.run();
+  }
+  $("#paletteBtn").addEventListener("click", openPalette);
+  pBack.addEventListener("click", e => { if(e.target === pBack) closePalette(); });
+  pInput.addEventListener("input", renderPalette);
+  pInput.addEventListener("keydown", e => {
+    if(e.key === "ArrowDown"){ e.preventDefault(); if(pResults.length) setPaletteActive((pActive + 1) % pResults.length); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); if(pResults.length) setPaletteActive((pActive - 1 + pResults.length) % pResults.length); }
+    else if(e.key === "Enter"){ e.preventDefault(); pickPalette(pActive); }
+    else if(e.key === "Escape"){ closePalette(); }
+  });
+
+  /* ---------- shortcuts help + global keys ---------- */
+  const scBack = $("#shortcutsBack");
+  function openShortcuts(){ scBack.classList.add("open"); }
+  function closeShortcuts(){ scBack.classList.remove("open"); }
+  $("#shortcutsClose").addEventListener("click", closeShortcuts);
+  scBack.addEventListener("click", e => { if(e.target === scBack) closeShortcuts(); });
+  document.addEventListener("keydown", e => {
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      if(pBack.classList.contains("open")) closePalette(); else openPalette();
+      return;
+    }
+    if(e.key === "Escape"){ closePalette(); closeShortcuts(); closeSearch(); return; }
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(e.key === "/"){ e.preventDefault(); window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" }); setTimeout(() => sInput.focus(), RM ? 30 : 450); }
+    else if(e.key === "?"){ openShortcuts(); }
+    else if(e.key.toLowerCase() === "t"){ toggleTheme(); }
+    else if(e.key.toLowerCase() === "g"){ goTo("tasks"); setTimeout(() => window.__genWithSkeleton(), 500); }
+    else if(e.key.toLowerCase() === "a"){ goTo("senior"); setTimeout(() => $("#chatText").focus(), RM ? 30 : 650); }
+  });
+})();
+</script>
+
+</body>
+</html>
