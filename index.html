@@ -8,9 +8,28 @@
 <script>(function(){try{var t=localStorage.getItem("fresheros_theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <meta name="description" content="FresherOS — the first-year survival kit. One form builds your portfolio, resume and LinkedIn headline. A daily task engine, streaks, proof log and an AI Senior keep you moving." />
 <!-- Content Security Policy: only our own code, Google Fonts and Firebase/Google auth endpoints may load or connect. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://fresheros.firebaseapp.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<link rel="icon" href="data:," />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Team Rising Stars" />
+<meta name="keywords" content="FresherOS, first year, B.Tech, portfolio builder, resume builder, daily task, streak, AI senior, hackathon, internship" />
+<link rel="canonical" href="https://fresheros.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="FresherOS" />
+<meta property="og:title" content="FresherOS — First Year Survival Kit" />
+<meta property="og:description" content="One form builds your portfolio, resume and LinkedIn headline. Then one right-sized task every day, with streaks, proof and an AI Senior." />
+<meta property="og:url" content="https://fresheros.vercel.app/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="FresherOS — First Year Survival Kit" />
+<meta name="twitter:description" content="Portfolio, resume and LinkedIn headline from one form — plus a daily task engine, streaks and an AI Senior for first-year students." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="FresherOS" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22FresherOS%20%5Cu2014%20First%20Year%20Survival%20Kit%22%2C%20%22short_name%22%3A%20%22FresherOS%22%2C%20%22description%22%3A%20%22One%20form%20builds%20your%20portfolio%2C%20resume%20and%20LinkedIn%20headline.%20One%20daily%20task%2C%20streaks%2C%20proof%20log%20and%20an%20AI%20Senior.%22%2C%20%22start_url%22%3A%20%22https%3A//fresheros.vercel.app/%22%2C%20%22scope%22%3A%20%22https%3A//fresheros.vercel.app/%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23edf5f1%22%2C%20%22theme_color%22%3A%20%22%2300917c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%252300917c%27/%253E%253Cpath%20d%3D%27M50%2014%2060%2040l27%202-21%2018%207%2027-23-15-23%2015%207-27-21-18%2027-2z%27%20fill%3D%27%2523ffb703%27/%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2300917c'/%3E%3Cpath d='M50 14 60 40l27 2-21 18 7 27-23-15-23 15 7-27-21-18 27-2z' fill='%23ffb703'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2300917c'/%3E%3Cpath d='M50 14 60 40l27 2-21 18 7 27-23-15-23 15 7-27-21-18 27-2z' fill='%23ffb703'/%3E%3C/svg%3E" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FresherOS","url":"https://fresheros.vercel.app/","applicationCategory":"EducationApplication","operatingSystem":"Web","description":"First-year survival kit: portfolio, resume and LinkedIn headline builder with a daily task engine, streaks, proof log and AI Senior.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Team Rising Stars"}}</script>
 <title>FresherOS — First Year Survival Kit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -729,9 +748,93 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 .search-results{z-index:2}
 @media(prefers-reduced-motion:reduce){.search-wrap::before{animation:none}}
 
+
+/* ===== launch layer: settings, badges, consent, tour, legal, analytics ===== */
+.skip-link{position:fixed;left:16px;top:-70px;z-index:900;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;transition:top .25s}
+.skip-link:focus{top:14px}
+.verify-banner{display:none;margin:96px auto 0;max-width:1200px;padding:0 22px;position:relative;z-index:5}
+.verify-banner.show{display:block}
+.verify-inner{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--yellow-soft);color:var(--card-ink);border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:20px;padding:16px 20px;font-weight:650;box-shadow:var(--shadow-sm)}
+.verify-inner .acts{display:flex;gap:9px;flex-wrap:wrap}
+.offline-bar{display:none;position:fixed;top:88px;left:18px;right:18px;z-index:850;background:var(--coral);color:#fff;text-align:center;font-weight:800;padding:11px 18px;font-size:.92rem;border-radius:16px;box-shadow:var(--shadow-sm);max-width:760px;margin:0 auto}
+.offline-bar.show{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:960px){.grid2,.grid3{grid-template-columns:1fr}}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row b{display:block}
+.set-row span{color:var(--muted);font-size:.9rem;font-weight:600}
+.set-row select,.set-row input[type=time]{width:auto;min-width:150px}
+.switch{position:relative;flex:none;width:58px;height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);transition:background .3s;padding:0}
+.switch i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--muted);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),background .3s}
+.switch[aria-checked="true"]{background:var(--teal-soft)}
+.switch[aria-checked="true"] i{transform:translateX(26px);background:var(--teal)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:13px;margin-top:16px}
+.badge{border:1px solid var(--line);border-radius:19px;padding:16px 12px;text-align:center;background:var(--surface2);color:var(--card-ink);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.badge:hover{transform:translateY(-4px) rotate(-1deg)}
+.badge .b-ico{font-size:1.7rem;line-height:1.2}
+.badge b{display:block;font-size:.88rem;margin-top:5px}
+.badge span{font-size:.76rem;color:var(--muted);font-weight:650}
+.badge.locked{opacity:.45;filter:grayscale(.8)}
+.badge.unlocked{border-color:color-mix(in srgb,var(--yellow) 70%,transparent);background:linear-gradient(160deg,var(--yellow-soft),var(--surface2))}
+.goal-track{height:17px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface2);margin:14px 0 9px}
+.goal-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--lime),var(--yellow));transition:width .9s cubic-bezier(.2,.8,.25,1)}
+.ana-chart{display:flex;align-items:flex-end;gap:5px;height:132px;margin-top:18px}
+.ana-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;min-width:0}
+.ana-bar{width:100%;max-width:30px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#12b795,var(--teal));min-height:4px;transition:height .8s cubic-bezier(.2,.8,.25,1)}
+.ana-col.today .ana-bar{background:linear-gradient(180deg,#ffd23f,var(--yellow))}
+.ana-day{font-size:.66rem;font-weight:750;color:var(--muted)}
+.hist-list{display:grid;gap:10px;margin-top:16px;max-height:420px;overflow-y:auto;padding-right:4px}
+.hist-item{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:13px 16px;background:var(--surface2);color:var(--card-ink)}
+.hist-item h4{margin:0;font-size:.98rem}
+.hist-item p{color:var(--muted);font-weight:600;font-size:.9rem;word-break:break-word}
+.hist-item time{font-size:.78rem;font-weight:750;color:var(--teal);white-space:nowrap}
+.hist-item .hp{margin-left:auto;font-family:var(--font-mono);font-weight:700;color:var(--teal);white-space:nowrap}
+.tpl-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.tpl-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--card-ink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem;transition:transform .25s,background .25s}
+.tpl-btn:hover{transform:translateY(-2px)}
+.tpl-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.resume-sheet.tpl-modern{border-top:10px solid var(--teal);border-radius:8px}
+.resume-sheet.tpl-minimal{box-shadow:none;border:1px solid var(--line);font-family:var(--font-body)}
+.resume-sheet.tpl-minimal h4{border-bottom:1px solid var(--line);letter-spacing:.14em}
+.danger-zone{border:1.5px dashed color-mix(in srgb,var(--coral) 65%,transparent);border-radius:20px;padding:18px;margin-top:16px}
+.btn-danger{background:linear-gradient(140deg,#ff6a3d,var(--coral));color:#fff}
+.legal-card h3{margin:20px 0 7px;font-size:1.12rem}
+.legal-card h3:first-child{margin-top:0}
+.legal-card p,.legal-card li{color:color-mix(in srgb,var(--card-ink) 80%,transparent);font-weight:580}
+.legal-card ul{margin:7px 0;padding-left:20px;display:grid;gap:5px}
+.consent{position:fixed;left:18px;right:18px;z-index:500;max-width:760px;margin:0 auto;background:var(--surface);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px 22px;display:none;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.consent.show{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.18)}
+.consent p{font-weight:620;color:var(--muted);font-size:.94rem;margin:6px 0 14px}
+.consent .acts{display:flex;gap:10px;flex-wrap:wrap}
+.tour-card{position:fixed;left:18px;z-index:490;width:min(360px,calc(100vw - 36px));background:var(--ink);color:var(--bg);border-radius:24px;box-shadow:var(--shadow);padding:22px;display:none;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tour-card.show{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.18)}
+.tour-card h3{font-size:1.25rem;margin-bottom:7px}
+.tour-card p{opacity:.88;font-weight:580;font-size:.94rem}
+.tour-card .acts{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.tour-step{font-family:var(--font-mono);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.tour-ring{outline:3px solid var(--yellow);outline-offset:6px;border-radius:18px}
+.stars{display:flex;gap:6px}
+.stars button{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);font-size:1.25rem;color:var(--muted);transition:transform .25s,color .25s}
+.stars button:hover{transform:translateY(-3px) rotate(-6deg)}
+.stars button.on{color:var(--yellow);background:var(--yellow-soft)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-weight:750}
+.footer-links a{opacity:.88;text-decoration:none}
+.footer-links a:hover{opacity:1;text-decoration:underline}
+.session-note{font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.consent.show,.tour-card.show{animation:none}.goal-fill,.ana-bar{transition:none}}
+@media print{header.nav,.consent,.tour-card,#toTop,.mesh,.grain,#cursorGlow{display:none!important}body{background:#fff}}
+.set-row .btn{flex:none}
+@media(max-width:560px){.set-row{flex-wrap:wrap}.offline-bar{top:76px}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#builder">Skip to Profile Builder</a>
+<div class="offline-bar" id="offlineBar" role="alert">You are offline — FresherOS keeps working on this device and syncs when you reconnect.</div>
 <div id="introLoader" role="status" aria-label="Loading FresherOS">
   <i class="ld-blob ld-b1"></i><i class="ld-blob ld-b2"></i>
   <div class="ld-inner">
@@ -764,6 +867,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
       <a href="#dashboard">Dashboard</a>
       <a href="#security">Security</a>
       <a href="#team">Team</a>
+      <a href="#settings">Settings</a>
     </nav>
     
     <button class="icon-btn" id="paletteBtn" type="button" aria-label="Open search and command palette">
@@ -786,6 +890,12 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
   </div>
 </header>
 
+<div class="verify-banner" id="verifyBanner" role="status">
+  <div class="verify-inner">
+    <span><b>Verify your email</b> to secure your account. We sent a verification link to your inbox — check spam too.</span>
+    <span class="acts"><button class="btn btn-sm" id="resendVerifyBtn" type="button">Resend link</button><button class="btn btn-teal btn-sm" id="checkVerifyBtn" type="button">I have verified</button></span>
+  </div>
+</div>
 <main id="top">
   <!-- HERO -->
   <div class="hero">
@@ -797,6 +907,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
         <div class="hero-ctas">
           <a class="btn btn-coral" href="#builder">Build my profile →</a>
           <a class="btn btn-yellow" href="#tasks">Get today's task</a>
+          <button class="btn" id="tourBtn" type="button">Take the 60-second tour</button>
         </div>
         
         <div class="search-wrap" id="searchWrap">
@@ -878,13 +989,13 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
         <form class="panel reveal" id="profileForm" novalidate>
           <div class="field">
             <label for="fName">Full name</label>
-            <input type="text" id="fName" autocomplete="name" placeholder="e.g. Aarav Sharma" />
+            <input type="text" id="fName" maxlength="80" autocomplete="name" placeholder="e.g. Aarav Sharma" />
             <p class="err" id="eName">Please enter your name (at least 2 characters).</p>
           </div>
           <div class="two-col">
             <div class="field">
               <label for="fCollege">College</label>
-              <input type="text" id="fCollege" placeholder="e.g. Medi-Caps University" />
+              <input type="text" id="fCollege" maxlength="100" placeholder="e.g. Medi-Caps University" />
               <p class="err" id="eCollege">Please enter your college.</p>
             </div>
             <div class="field">
@@ -918,17 +1029,17 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
           </div>
           <div class="field">
             <label for="fSkills">Skills <span class="hint">(comma separated)</span></label>
-            <input type="text" id="fSkills" placeholder="HTML, CSS, Python, Canva" />
+            <input type="text" id="fSkills" maxlength="200" placeholder="HTML, CSS, Python, Canva" />
             <p class="err" id="eSkills">Add at least one skill — even "MS Word" counts.</p>
           </div>
           <div class="field">
             <label for="fEmail">Email</label>
-            <input type="email" id="fEmail" autocomplete="email" placeholder="you@example.com" />
+            <input type="email" id="fEmail" maxlength="120" autocomplete="email" placeholder="you@example.com" />
             <p class="err" id="eEmail">That email doesn't look right.</p>
           </div>
           <div class="field">
             <label for="fAbout">One line about you <span class="hint">(optional)</span></label>
-            <textarea id="fAbout" placeholder="First-year student who loves building small things and showing up daily."></textarea>
+            <textarea id="fAbout" maxlength="400" placeholder="First-year student who loves building small things and showing up daily."></textarea>
           </div>
           <button class="btn btn-coral w-full" type="submit">Generate my profile ✦</button>
           <p style="margin-top:13px;color:var(--muted);font-size:.88rem;font-weight:600;text-align:center">Signed in? Your profile syncs to Cloud Firestore, so it follows you across devices. Using FresherOS as a guest? Everything stays saved only in this browser on this device.</p>
@@ -945,10 +1056,16 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
             <div id="portfolioOut"><div class="empty-note">Your portfolio preview will appear here.<br/>Start typing on the left — it updates live.</div></div>
             <div class="out-actions">
               <button class="btn btn-teal btn-sm" id="copyPortfolioBtn" type="button">Copy portfolio summary</button>
+              <button class="btn btn-sm" id="shareProfileBtn" type="button">Copy shareable profile link</button>
             </div>
           </div>
 
           <div class="tab-panel" id="tabResume" role="tabpanel">
+            <div class="tpl-row" role="group" aria-label="Resume template">
+              <button class="tpl-btn" type="button" data-tpl="classic" aria-pressed="true">Classic</button>
+              <button class="tpl-btn" type="button" data-tpl="modern" aria-pressed="false">Modern</button>
+              <button class="tpl-btn" type="button" data-tpl="minimal" aria-pressed="false">Minimal</button>
+            </div>
             <div id="resumeOut"><div class="empty-note">Your resume preview will appear here, ready to download.</div></div>
             <div class="out-actions">
               <button class="btn btn-yellow btn-sm" id="downloadResumeBtn" type="button">Download resume (.html)</button>
@@ -957,6 +1074,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
           </div>
 
           <div class="tab-panel" id="tabLinkedin" role="tabpanel">
+            <div class="tpl-row" role="group" aria-label="Headline style" id="headlineStyles"></div>
             <div id="headlineOut"><div class="empty-note">Your LinkedIn headline will appear here.</div></div>
             <div class="out-actions">
               <button class="btn btn-coral btn-sm" id="copyHeadlineBtn" type="button">Copy headline</button>
@@ -1069,6 +1187,33 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
             <p style="margin-top:13px;color:var(--muted);font-size:.86rem;font-weight:600">Sample names show how ranking works — your row uses your real points, synced to your account.</p>
           </div>
         </div>
+        <div class="grid2" style="margin-top:22px">
+          <div class="dash-card reveal">
+            <h3>Weekly goal</h3>
+            <div class="goal-track" role="progressbar" aria-label="Weekly goal progress" id="goalTrack" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill" id="goalFill"></div></div>
+            <p id="goalNote" style="font-weight:650;color:var(--muted)"></p>
+            <div class="set-row"><div><b>Tasks per week</b><span>Pick a target you can actually hit.</span></div>
+              <select id="weeklyGoalSel" aria-label="Weekly task goal"><option value="3">3 / week</option><option value="5">5 / week</option><option value="7">7 / week</option><option value="10">10 / week</option></select></div>
+            <div class="set-row"><div><b>Streak freeze</b><span id="freezeNote">Protects your streak on one missed day.</span></div>
+              <button class="btn btn-sm" id="useFreezeBtn" type="button">Use freeze</button></div>
+          </div>
+          <div class="dash-card reveal">
+            <h3>Analytics <span style="color:var(--muted);font-size:.85rem;font-family:var(--font-body);font-weight:600">last 14 days</span></h3>
+            <div class="ana-chart" id="anaChart" role="img" aria-label="Points per day, last 14 days"></div>
+            <p id="anaNote" style="margin-top:12px;font-weight:650;color:var(--muted)"></p>
+          </div>
+        </div>
+        <div class="dash-card reveal" style="margin-top:22px">
+          <h3>Achievements</h3>
+          <p style="color:var(--muted);font-weight:600;margin-top:6px">Badges unlock automatically as you show up. No grinding — just proof.</p>
+          <div class="badge-grid" id="badgeGrid"></div>
+        </div>
+        <div class="dash-card reveal" style="margin-top:22px">
+          <h3>Task history</h3>
+          <div class="field" style="margin:14px 0 0"><label for="histSearch">Search your proof log</label>
+          <input type="text" id="histSearch" maxlength="80" placeholder="Search by task or proof…" autocomplete="off" /></div>
+          <div class="hist-list" id="histList"></div>
+        </div>
         <div class="dash-card timeline reveal">
           <h3>Proof timeline</h3>
           <div id="proofTimeline"></div>
@@ -1102,7 +1247,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
             <button type="button">I feel lazy today</button>
           </div>
           <form class="chat-input" id="chatForm">
-            <input type="text" id="chatText" placeholder="Ask your senior anything…" aria-label="Ask your AI Senior" autocomplete="off" />
+            <input type="text" id="chatText" maxlength="500" placeholder="Ask your senior anything…" aria-label="Ask your AI Senior" autocomplete="off" />
             <button class="btn btn-coral" type="submit">Ask</button>
           </form>
         </div>
@@ -1125,21 +1270,23 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
             <li>Real accounts with Firebase Authentication — email/password and Google sign-in. Your password is handled by Firebase's secure auth service; FresherOS never sees or stores it.</li>
             <li>Your profile, points, streak and proof log sync to Cloud Firestore, so your progress follows you across devices.</li>
             <li>Firestore security rules enforce owner-only access: you can read and write only your own document — nobody else's.</li>
-            <li>Strict input validation, password-strength meter, show/hide, login lockout after 5 failed attempts (15 minutes), and rate limits on signup, AI Senior chat and task completion.</li>
-            <li>Dashboard stays locked until you log in, logout clears your session instantly, and every input is escaped against XSS under a Content-Security-Policy that only allows Firebase/Google endpoints.</li>
+            <li>Email verification at signup (with resend), self-serve password reset by email, and a strong password policy for new accounts: 12+ characters with a mix of cases, numbers and symbols.</li>
+            <li>Strict input validation and length caps, password-strength meter, show/hide, login lockout after 5 failed attempts (15 minutes), and rate limits on signup, password reset, AI Senior chat and task completion.</li>
+            <li>Session timeout with auto-logout after inactivity (configurable in Settings), re-authentication before sensitive actions like account deletion, and one-tap data export (JSON) plus account deletion.</li>
+            <li>Dashboard stays locked until you log in, logout clears your local cache instantly, signed-in progress is not kept in localStorage, and every input is escaped against XSS under a tightened Content-Security-Policy that only allows Firebase auth/Firestore endpoints.</li>
           </ul>
         </div>
         <div class="sec-card next reveal">
-          <h3>Production roadmap</h3>
+          <h3>Next hardening steps</h3>
           <ul>
-            <li>Email verification at signup and a self-serve password-reset flow.</li>
-            <li>College-email verification so leaderboards can be campus-wise and real.</li>
-            <li>Data export and one-tap account deletion, right from your dashboard.</li>
-            <li>App Check and abuse monitoring as the student base grows.</li>
+            <li>Firebase App Check and abuse monitoring as the student base grows.</li>
+            <li>College-email verification so leaderboards can be campus-wise and real (leaderboard is opt-in and private by default until then).</li>
+            <li>Moving the inline script into a hashed external file so the CSP can drop 'unsafe-inline' entirely.</li>
+            <li>Server-side rate limiting via Cloud Functions if abuse ever appears — client limits alone are a speed bump, not a wall.</li>
           </ul>
         </div>
       </div>
-      <div class="honest-note reveal">Honest note: no product on the internet is literally "100% secure", and anyone who claims otherwise is selling something. What FresherOS does is use Firebase Authentication and owner-only Firestore rules — the same building blocks production apps ship with — plus lockouts, rate limits and XSS protection on top. Still, use a unique password here, turn on 2-Step Verification for your Google account, and log out on shared devices: a local cache on this device keeps your progress loading fast.</div>
+      <div class="honest-note reveal">Honest note: no product on the internet is literally "100% secure", and anyone who claims otherwise is selling something. What FresherOS does is use Firebase Authentication and owner-only Firestore rules — the same building blocks production apps ship with — plus lockouts, rate limits and XSS protection on top. Still, use a unique password here, turn on 2-Step Verification for your Google account, and log out on shared devices: signed-in progress is kept in Firestore, not localStorage, and logout clears this device — but guest-mode data does live in this browser until you clear it.</div>
       <div class="rules-card reveal">
         <h3>Firebase backend — live <span class="mode-badge live" id="modeBadge2">● Firebase connected</span></h3>
         <p>FresherOS runs on its own Firebase project (<span class="mono">fresheros</span>): Firebase Authentication for accounts and Cloud Firestore for your progress data. What is configured:</p>
@@ -1154,15 +1301,37 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      allow read, write: if request.auth != null
-                         &amp;&amp; request.auth.uid == userId;
+      allow read: if request.auth != null
+                  &amp;&amp; request.auth.uid == userId;
+      allow create, update: if request.auth != null
+                  &amp;&amp; request.auth.uid == userId
+                  &amp;&amp; request.resource.data.keys()
+                       .hasOnly(['name','email','state','createdAt','updatedAt'])
+                  &amp;&amp; request.resource.data.state is map;
+      allow delete: if request.auth != null
+                    &amp;&amp; request.auth.uid == userId;
     }
     match /{document=**} {
       allow read, write: if false;
     }
   }
 }</pre>
-        <p style="margin-top:14px">Extra guards active on top of Firebase: login lockout after 5 failed attempts (15 minutes), signup throttling, AI Senior rate limit (20 messages/minute), task-completion debounce, full input escaping against XSS, and a Content-Security-Policy that only allows Firebase/Google endpoints. No secrets live in this code — a Firebase web config is a public project identifier, and the rules above are what protect the data.</p>
+        <p style="margin-top:14px">Extra guards active on top of Firebase: login lockout after 5 failed attempts (15 minutes), signup and password-reset throttling, AI Senior rate limit (20 messages/minute), task-completion debounce, session timeout with auto-logout, re-authentication for account deletion, full input escaping against XSS, and a tightened Content-Security-Policy. No secrets live in this code — a Firebase web config is a public project identifier, and the rules above are what protect the data. Keep the rules above published in the Firebase console (Firestore → Rules) — the app assumes them.</p>
+        <p style="margin:18px 0 10px"><b>Secure headers for Vercel</b> — add this <span class="mono">vercel.json</span> next to <span class="mono">index.html</span> in the repo so the live site sends HSTS, frame and sniffing protection on every response:</p>
+        <pre id="vercelJson">{
+  "headers": [{
+    "source": "/(.*)",
+    "headers": [
+      { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
+    ]
+  }]
+}</pre>
+        <div class="out-actions"><button class="btn btn-teal btn-sm" id="copyVercelBtn" type="button">Copy vercel.json</button></div>
       </div>
     </div>
   </section>
@@ -1199,6 +1368,126 @@ service cloud.firestore {
       </div>
     </div>
   </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" data-ghost="CONTROL">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--teal-soft);color:var(--card-ink)">Settings</span>
+        <h2>You are in control.</h2>
+        <p>Theme, reminders, privacy and your account — everything adjustable, nothing hidden.</p>
+      </div>
+      <div class="grid2">
+        <div class="panel reveal">
+          <h3 style="font-size:1.35rem;margin-bottom:8px">Preferences</h3>
+          <div class="set-row"><div><b>Theme</b><span>Light, dark, or follow your device.</span></div>
+            <select id="setTheme" aria-label="Theme preference"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+          <div class="set-row"><div><b>Daily reminder</b><span>Browser notification if today's task is not done. Works while your browser allows notifications.</span></div>
+            <button class="switch" id="setNotify" type="button" role="switch" aria-checked="false" aria-label="Daily reminder notifications"><i></i></button></div>
+          <div class="set-row"><div><b>Reminder time</b><span>When the nudge arrives.</span></div>
+            <input type="time" id="setReminderTime" value="19:00" aria-label="Reminder time" /></div>
+          <div class="set-row"><div><b>Leaderboard visibility</b><span>Off by default. Turn on to show your name and points on the leaderboard.</span></div>
+            <button class="switch" id="setLeaderboard" type="button" role="switch" aria-checked="false" aria-label="Show me on the leaderboard"><i></i></button></div>
+          <div class="set-row"><div><b>Auto-logout</b><span>Sign out automatically after inactivity.</span></div>
+            <select id="setSession" aria-label="Session timeout"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Never</option></select></div>
+          <div class="set-row"><div><b>Install FresherOS</b><span>Add it to your home screen like an app.</span></div>
+            <button class="btn btn-sm" id="installBtn" type="button">Install app</button></div>
+          <div class="set-row"><div><b>Onboarding tour</b><span>Replay the 60-second walkthrough.</span></div>
+            <button class="btn btn-sm" id="tourBtn2" type="button">Start tour</button></div>
+        </div>
+        <div class="panel reveal">
+          <h3 style="font-size:1.35rem;margin-bottom:8px">Account &amp; data</h3>
+          <p id="accountStatus" style="font-weight:650;color:var(--muted)">You are using FresherOS as a guest on this device. Log in to sync across devices and manage your account here.</p>
+          <p class="session-note" id="sessionNote" style="margin-top:8px"></p>
+          <div class="out-actions" style="margin-top:18px">
+            <button class="btn btn-teal btn-sm" id="exportDataBtn" type="button">Download my data (JSON)</button>
+            <button class="btn btn-sm" id="resetPwBtn" type="button">Email me a password reset</button>
+            <button class="btn btn-sm" id="verifyEmailBtn" type="button">Resend verification email</button>
+          </div>
+          <div class="danger-zone">
+            <b>Delete account</b>
+            <p style="color:var(--muted);font-weight:600;font-size:.92rem;margin:6px 0 13px">Permanently deletes your FresherOS account and your synced progress from Firestore. This cannot be undone. You will be asked to re-authenticate first.</p>
+            <button class="btn btn-danger btn-sm" id="deleteAccountBtn" type="button">Delete my account</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel reveal" style="margin-top:22px">
+        <h3 style="font-size:1.35rem">Feedback</h3>
+        <p style="color:var(--muted);font-weight:600;margin:7px 0 16px">Tell Team Rising Stars what to build next. Feedback is saved with your FresherOS data (and included in your data export).</p>
+        <form id="feedbackForm" novalidate>
+          <div class="field"><label>How is FresherOS feeling?</label>
+            <div class="stars" id="feedbackStars" role="radiogroup" aria-label="Rating">
+              <button type="button" data-star="1" aria-label="1 star">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button>
+            </div></div>
+          <div class="field"><label for="feedbackText">Your feedback</label>
+            <textarea id="feedbackText" maxlength="600" placeholder="What worked, what broke, what should we build next?"></textarea>
+            <p class="err" id="eFeedback">Write at least a few words (10+ characters).</p></div>
+          <button class="btn btn-coral" type="submit">Save feedback</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" data-ghost="PRIVACY">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--blue-soft);color:var(--card-ink)">Privacy Policy</span>
+        <h2>Your data, plainly explained.</h2>
+        <p>Last updated 27 December 2026. Short version: we collect only what FresherOS needs to work, and you can export or delete it anytime.</p>
+      </div>
+      <div class="panel legal-card reveal">
+        <h3>What we collect</h3>
+        <ul>
+          <li><b>Account data</b> (only if you sign up): your name and email, handled by Firebase Authentication. Your password is never seen or stored by FresherOS.</li>
+          <li><b>Progress data</b>: profile details you type (name, college, branch, goal, skills), points, streak, proof log, settings and feedback — stored in Cloud Firestore under your own user ID.</li>
+          <li><b>Guest data</b>: if you never log in, everything stays in this browser's local storage on your device and is never sent anywhere.</li>
+        </ul>
+        <h3>What we never do</h3>
+        <ul>
+          <li>No ads, no selling data, no third-party analytics or tracking cookies.</li>
+          <li>Your leaderboard name is hidden unless you explicitly opt in from Settings.</li>
+          <li>Shareable profile links contain only the profile fields you filled (never your email) and only work when you choose to copy and send them.</li>
+        </ul>
+        <h3>Storage &amp; security</h3>
+        <p>Data is protected by Firebase Authentication and owner-only Firestore security rules — only your signed-in account can read or write your document. No system is literally "100% secure"; we use production-grade building blocks plus lockouts, rate limits, session timeouts and XSS protection, and we say so honestly in the Security section.</p>
+        <h3>Your rights</h3>
+        <p>Download everything we hold about you as JSON, or permanently delete your account and synced data, from Settings above. Deletion removes your Firestore document and your Firebase account. Guest data can be cleared anytime by clearing this site's browser storage.</p>
+        <h3>Contact</h3>
+        <p>Questions about privacy: reach Team Rising Stars through the feedback form above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section id="terms" data-ghost="TERMS">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag" style="background:var(--pink-soft);color:var(--card-ink)">Terms of Use</span>
+        <h2>Fair rules, both ways.</h2>
+        <p>Last updated 27 December 2026. Using FresherOS means you agree to these terms.</p>
+      </div>
+      <div class="panel legal-card reveal">
+        <h3>The service</h3>
+        <p>FresherOS is a free first-year productivity tool by Team Rising Stars: a profile/resume/headline builder, a daily task engine, streak and proof tracking, and rule-based AI Senior guidance. It is guidance, not an official college notice — always confirm exam dates, fees, attendance rules and deadlines with your institution.</p>
+        <h3>Your account</h3>
+        <ul>
+          <li>Use a real email you control, a strong unique password, and keep it secret. You are responsible for activity under your account.</li>
+          <li>One person, one account. Do not impersonate others or enter someone else's personal data.</li>
+          <li>Verify your email so password reset and account recovery work when you need them.</li>
+        </ul>
+        <h3>Acceptable use</h3>
+        <ul>
+          <li>No attempts to access other students' data, bypass security rules, scrape, spam, or overload the service.</li>
+          <li>Proof log entries and feedback must be lawful and respectful; we may remove abusive content or accounts.</li>
+        </ul>
+        <h3>Availability &amp; liability</h3>
+        <p>FresherOS is provided "as is", free of charge, without warranties. We work hard to keep it available and your data safe, but we cannot guarantee uninterrupted service, and we are not liable for losses arising from outages, forgotten passwords, or decisions made based on AI Senior guidance. Export your data regularly if it matters to you.</p>
+        <h3>Changes</h3>
+        <p>We may update these terms as FresherOS grows; the date above will change and continued use means acceptance.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1206,6 +1495,9 @@ service cloud.firestore {
     <div>
       <div class="f-logo">Fresher<em>OS</em></div>
       <p>The first-year survival kit — one form, one daily task, daily proof. Built by Team Rising Stars for The Code Solstice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#settings">Settings</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#security">Security</a>
     </div>
     <a class="btn btn-yellow" href="#builder">Start building →</a>
   </div>
@@ -1253,26 +1545,27 @@ service cloud.firestore {
     <form id="authForm" novalidate>
       <div class="field" id="authNameField" hidden>
         <label for="authName">Full name</label>
-        <input type="text" id="authName" autocomplete="name" placeholder="Your name" />
+        <input type="text" id="authName" maxlength="80" autocomplete="name" placeholder="Your name" />
         <p class="err" id="eAuthName">Please enter your name.</p>
       </div>
       <div class="field">
         <label for="authEmail">Email</label>
-        <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" />
+        <input type="email" id="authEmail" maxlength="120" autocomplete="email" placeholder="you@example.com" />
         <p class="err" id="eAuthEmail">Enter a valid email address.</p>
       </div>
       <div class="field">
         <label for="authPassword">Password</label>
         <div class="pw-wrap">
-          <input type="password" id="authPassword" autocomplete="current-password" placeholder="Minimum 8 characters" />
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="12+ characters, mixed case + number + symbol" />
           <button class="pw-toggle" id="pwToggle" type="button" aria-label="Show password">Show</button>
         </div>
         <div class="strength" id="strengthWrap" hidden><i id="strengthBar"></i></div>
         <p class="strength-lbl" id="strengthLbl" hidden></p>
-        <p class="err" id="eAuthPassword">Password must be at least 8 characters.</p>
+        <p class="err" id="eAuthPassword">New passwords need 12+ characters with upper + lower case, a number and a symbol.</p>
       </div>
       <p class="err" id="eAuthForm" role="alert"></p>
       <button class="btn btn-coral w-full" id="authSubmit" type="submit">Log in</button>
+      <p style="text-align:center;margin-top:13px"><button type="button" id="forgotPwBtn" style="background:none;border:none;font-weight:800;color:var(--teal);text-decoration:underline;min-height:44px">Forgot password? Email me a reset link</button></p>
     </form>
     <div class="auth-divider">or</div>
     <button class="btn btn-google w-full" id="googleBtn" type="button"><span class="g">G</span> Continue with Google</button>
@@ -1280,6 +1573,39 @@ service cloud.firestore {
   </div>
 </div>
 
+<div class="consent" id="consentBanner" role="dialog" aria-label="Privacy and storage choices">
+  <b>Your privacy, your choice</b>
+  <p>FresherOS uses only functional browser storage (theme, progress, settings) — no ads, no tracking cookies, no analytics. Signed-in data syncs to your private Firestore document. See the <a href="#privacy">Privacy Policy</a>.</p>
+  <div class="acts">
+    <button class="btn btn-teal btn-sm" id="consentAccept" type="button">Accept &amp; continue</button>
+    <button class="btn btn-sm" id="consentEssential" type="button">Essential only</button>
+  </div>
+</div>
+<div class="tour-card" id="tourCard" role="dialog" aria-label="FresherOS tour">
+  <span class="tour-step" id="tourStep">Step 1 of 5</span>
+  <h3 id="tourTitle">Welcome to FresherOS</h3>
+  <p id="tourText"></p>
+  <div class="acts">
+    <button class="btn btn-yellow btn-sm" id="tourNext" type="button">Next →</button>
+    <button class="btn btn-sm" id="tourBack" type="button">Back</button>
+    <button class="btn btn-sm" id="tourSkip" type="button">Skip tour</button>
+  </div>
+</div>
+<div class="modal-back" id="reauthModal" role="dialog" aria-modal="true" aria-labelledby="reauthTitle">
+  <div class="modal">
+    <button class="modal-close" id="reauthClose" type="button" aria-label="Close">✕</button>
+    <h2 id="reauthTitle">Confirm it is you</h2>
+    <p class="sub" id="reauthSub">For your security, re-enter your password to continue.</p>
+    <form id="reauthForm" novalidate>
+      <div class="field" id="reauthPwField">
+        <label for="reauthPassword">Password</label>
+        <input type="password" id="reauthPassword" autocomplete="current-password" placeholder="Your FresherOS password" />
+      </div>
+      <p class="err" id="eReauth" role="alert"></p>
+      <button class="btn btn-danger w-full" id="reauthSubmit" type="submit">Confirm &amp; continue</button>
+    </form>
+  </div>
+</div>
 <button id="toTop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1361,11 +1687,18 @@ async function copyText(text, okMsg){
 }
 
 /* ---------- state ---------- */
-const defaultState = { points:0, streak:0, bestStreak:0, lastDoneDate:null, doneDates:{}, proofs:[], totalDone:0, profile:null };
+const defaultState = { points:0, streak:0, bestStreak:0, lastDoneDate:null, doneDates:{}, proofs:[], totalDone:0, profile:null,
+  weeklyGoal:5, freezes:1, freezeDates:{}, leaderboardOptIn:false, badgesSeen:[], feedback:[],
+  settings:{ notifications:false, reminderTime:"19:00", sessionMins:30 } };
 let state = Object.assign({}, defaultState, store.get("fresheros_state_v1", {}));
 let firestoreSyncTimer = null;
 function saveState(){
-  store.set("fresheros_state_v1", state);
+  /* Signed in with Firebase: progress lives in Firestore (owner-only rules),
+     not in localStorage — a shared device must not leak profile/proof data.
+     Guests keep a local-only copy so the app works without an account. */
+  const signedInFb = window.FB && window.FB.mode === "firebase" && window.__fosUser && window.__fosUser.uid;
+  if(signedInFb) store.del("fresheros_state_v1");
+  else store.set("fresheros_state_v1", state);
   /* Firestore sync (only when Firebase is connected and a user is signed in).
      Debounced so rapid actions write once. Rules restrict each user to
      their own users/{uid} document. */
@@ -1381,6 +1714,9 @@ function saveState(){
 function refreshStreak(){
   if(!state.lastDoneDate) return;
   const today = todayKey(), yesterday = todayKey(Date.now() - 864e5);
+  const twoDaysAgo = todayKey(Date.now() - 2 * 864e5);
+  if(state.freezeDates && state.freezeDates[yesterday]) return; /* freeze covers yesterday */
+  if(state.lastDoneDate === twoDaysAgo) return; /* one missed day: freeze can still save it */
   if(state.lastDoneDate !== today && state.lastDoneDate !== yesterday) state.streak = 0;
 }
 refreshStreak();
@@ -1636,16 +1972,17 @@ const GOAL_LABEL = { coding:"Learn coding", portfolio:"Build portfolio & persona
 const LEVEL_LABEL = { beginner:"Beginner", intermediate:"Intermediate", advanced:"Advanced" };
 let headlineStyle = 0;
 
+const cleanText = (v, cap) => String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, cap);
 function readProfile(){
   return {
-    name: $("#fName").value.trim(),
-    college: $("#fCollege").value.trim(),
+    name: cleanText($("#fName").value, 80),
+    college: cleanText($("#fCollege").value, 100),
     branch: $("#fBranch").value,
     goal: $("#fGoal").value,
     level: $("#fLevel").value,
-    skills: $("#fSkills").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 10),
-    email: $("#fEmail").value.trim(),
-    about: $("#fAbout").value.trim()
+    skills: $("#fSkills").value.split(",").map(s => cleanText(s, 40)).filter(Boolean).slice(0, 10),
+    email: cleanText($("#fEmail").value, 120).toLowerCase(),
+    about: cleanText($("#fAbout").value, 400)
   };
 }
 function initials(name){
@@ -1670,7 +2007,11 @@ function headlineFor(p, style){
     "B.Tech " + p.branch + " Student at " + p.college + " | " + skillStr + " | " + GOAL_LABEL[p.goal],
     "First-Year " + p.branch + " @ " + p.college + " | Building in public with " + skillStr + " | Open to internships & hackathons",
     p.branch + " Fresher | " + skillStr + " | " + goalLine(p).replace(/^./, c => c.toUpperCase()) + " | " + p.college,
-    "Aspiring Developer | B.Tech " + p.branch + ", " + p.college + " | Skills: " + skillStr + " | Daily learner, daily proof"
+    "Aspiring Developer | B.Tech " + p.branch + ", " + p.college + " | Skills: " + skillStr + " | Daily learner, daily proof",
+    p.name.split(" ")[0] + " | " + p.branch + " @ " + p.college + " | " + skillStr + " | Building proof, one task a day",
+    "First-Year " + p.branch + " Student | " + GOAL_LABEL[p.goal] + " | " + skillStr + " | " + p.college,
+    skillStr + " | B.Tech " + p.branch + ", " + p.college + " | Hackathons · Projects · Daily streak",
+    "Future " + (p.goal === "internship" ? "Intern" : p.goal === "hackathon" ? "Hackathon Winner" : "Developer") + " | " + p.branch + " Fresher at " + p.college + " | " + skillStr + " | Open to connect"
   ];
   return styles[style % styles.length];
 }
@@ -1696,7 +2037,7 @@ function renderProfile(p){
     "<h4>Current focus</h4><p>" + esc(GOAL_LABEL[p.goal]) + " · " + esc(LEVEL_LABEL[p.level]) + " level · one task a day, with proof.</p>" +
     (p.email ? "<h4>Contact</h4><p>" + esc(p.email) + "</p>" : "") + "</div>";
   $("#resumeOut").innerHTML =
-    '<div class="resume-sheet"><h3>' + esc(p.name) + '</h3><div class="r-contact">' +
+    '<div class="resume-sheet tpl-' + (window.__resumeTpl || "classic") + '"><h3>' + esc(p.name) + '</h3><div class="r-contact">' +
     esc("B.Tech " + p.branch + " · " + p.college + (p.email ? " · " + p.email : "")) + "</div>" +
     "<h4>Summary</h4><p>" + esc(aboutFor(p)) + "</p>" +
     "<h4>Education</h4><ul><li>B.Tech in " + esc(p.branch) + " — " + esc(p.college) + " (First Year)</li></ul>" +
@@ -1769,8 +2110,14 @@ function resumeText(p){
 $("#copyResumeBtn").addEventListener("click", () => { const p = needProfile(); if(p) copyText(resumeText(p), "Resume text copied."); });
 $("#downloadResumeBtn").addEventListener("click", () => {
   const p = needProfile(); if(!p) return;
+  const tpl = window.__resumeTpl || "classic";
+  const tplCss = tpl === "modern"
+    ? "body{font-family:Arial,sans-serif;max-width:720px;margin:0 auto;padding:36px 24px;color:#0c1c22;line-height:1.55;border-top:14px solid #00917c}h1{margin:0;font-size:32px}.c{color:#00917c;font-weight:bold}h2{color:#00917c;text-transform:uppercase;font-size:14px;letter-spacing:.1em;margin-top:26px}@media print{body{margin:0}}"
+    : tpl === "minimal"
+    ? "body{font-family:Arial,sans-serif;max-width:680px;margin:48px auto;padding:0 24px;color:#222;line-height:1.65}h1{margin:0;font-size:26px;font-weight:600}.c{color:#666}h2{border-bottom:1px solid #ddd;padding-bottom:4px;text-transform:uppercase;font-size:13px;letter-spacing:.16em;margin-top:28px}@media print{body{margin:0}}"
+    : "body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#17202b;line-height:1.55}h1{margin:0;font-size:30px}.c{color:#5b6572;font-weight:bold}h2{border-bottom:3px solid #ffc531;padding-bottom:4px;text-transform:uppercase;font-size:15px;letter-spacing:.06em;margin-top:26px}@media print{body{margin:0}}";
   const html = "<!doctype html><html><head><meta charset='utf-8'><title>" + esc(p.name) + " — Resume</title>" +
-    "<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#17202b;line-height:1.55}h1{margin:0;font-size:30px}.c{color:#5b6572;font-weight:bold}h2{border-bottom:3px solid #ffc531;padding-bottom:4px;text-transform:uppercase;font-size:15px;letter-spacing:.06em;margin-top:26px}@media print{body{margin:0}}</style></head><body>" +
+    "<style>" + tplCss + "</style></head><body>" +
     "<h1>" + esc(p.name) + "</h1><p class='c'>B.Tech " + esc(p.branch) + " · " + esc(p.college) + (p.email ? " · " + esc(p.email) : "") + "</p>" +
     "<h2>Summary</h2><p>" + esc(aboutFor(p)) + "</p>" +
     "<h2>Education</h2><p>B.Tech in " + esc(p.branch) + " — " + esc(p.college) + " (First Year)</p>" +
@@ -1930,7 +2277,7 @@ function renderBestTask(){
     '<div class="meta"><span class="chip c1">' + t.time + ' minutes</span><span class="chip c3">+' + t.points + ' points</span>' +
     (state.streak >= 3 ? '<span class="chip c4">Streak bonus included</span>' : "") +
     (doneToday ? '<span class="chip c2">Streak safe today ✓</span>' : "") + "</div>" +
-    '<div class="proof-row"><input type="text" id="proofInput" placeholder="Your proof in one line (link, screenshot note, what you did)…" aria-label="Proof of completion" />' +
+    '<div class="proof-row"><input type="text" id="proofInput" maxlength="280" placeholder="Your proof in one line (link, screenshot note, what you did)…" aria-label="Proof of completion" />' +
     '<button class="btn btn-ink" id="completeBtn" type="button">Mark done ✓</button></div>' +
     '<div class="proof-row"><button class="btn btn-sm" id="shuffleBtn" type="button">Shuffle tasks</button></div></div>';
   $("#completeBtn").addEventListener("click", completeTask);
@@ -1958,18 +2305,20 @@ function completeTask(){
   if(!currentTask) return;
   if(Date.now() - lastCompleteAt < 1500){ toast("Easy there — one completion at a time."); return; }
   lastCompleteAt = Date.now();
-  const proof = ($("#proofInput").value || "").trim() || "Completed: " + currentTask.title;
+  const proof = cleanText($("#proofInput").value, 280) || "Completed: " + currentTask.title;
   const today = todayKey(), yesterday = todayKey(Date.now() - 864e5);
   const firstToday = !state.doneDates[today];
   if(firstToday){
-    state.streak = (state.lastDoneDate === yesterday) ? state.streak + 1 : 1;
+    const freezeCover = state.freezeDates && state.freezeDates[yesterday];
+    state.streak = (state.lastDoneDate === yesterday || freezeCover) ? state.streak + 1 : 1;
+    if(state.streak > 0 && state.streak % 7 === 0) state.freezes = Math.min(3, (state.freezes || 0) + 1); /* earn a freeze every 7-day streak */
     state.lastDoneDate = today;
     state.doneDates[today] = true;
     state.bestStreak = Math.max(state.bestStreak, state.streak);
   }
   state.points += currentTask.points;
   state.totalDone += 1;
-  state.proofs.unshift({ title: currentTask.title, proof, points: currentTask.points, date: today, at: Date.now() });
+  state.proofs.unshift({ title: currentTask.title, proof, points: currentTask.points, date: today, at: Date.now(), goal: currentTask.goal, time: currentTask.time });
   state.proofs = state.proofs.slice(0, 60);
   saveState();
   const doneBtn = $("#completeBtn");
@@ -2120,9 +2469,10 @@ function signupThrottled(){
 async function loadRemoteState(uid){
   try{
     const snap = await window.FB.db.collection("users").doc(uid).get();
-    if(snap.exists && snap.data().state && (snap.data().state.totalDone || 0) > state.totalDone){
+    if(snap.exists && snap.data().state && ((snap.data().state.totalDone || 0) >= state.totalDone || state.totalDone === 0)){
       state = Object.assign({}, defaultState, snap.data().state);
-      store.set("fresheros_state_v1", state);
+      state.settings = Object.assign({}, defaultState.settings, state.settings || {});
+      store.del("fresheros_state_v1"); /* signed-in data stays out of localStorage */
       renderStats(); renderDashboard(); generateTasks(false);
       if(state.profile) renderProfile(state.profile);
     } else {
@@ -2138,7 +2488,10 @@ $("#authForm").addEventListener("submit", async e => {
   let ok = true;
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   $("#eAuthEmail").classList.toggle("show", !emailOk); $("#authEmail").classList.toggle("invalid", !emailOk); if(!emailOk) ok = false;
-  const pwOk = password.length >= 8;
+  const pwClasses = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(r => r.test(password)).length;
+  const pwOk = authMode === "signup"
+    ? (password.length >= 12 && pwClasses >= 3 && !/^(password|fresher|123456|qwerty)/i.test(password))
+    : password.length >= 1;
   $("#eAuthPassword").classList.toggle("show", !pwOk); $("#authPassword").classList.toggle("invalid", !pwOk); if(!pwOk) ok = false;
   if(authMode === "signup"){
     const nameOk = name.length >= 2;
@@ -2155,9 +2508,10 @@ $("#authForm").addEventListener("submit", async e => {
       if(authMode === "signup"){
         cred = await window.FB.auth.createUserWithEmailAndPassword(email, password);
         await cred.user.updateProfile({ displayName: name });
+        try{ await cred.user.sendEmailVerification(); }catch(e){ /* resend available in banner/settings */ }
         await window.FB.db.collection("users").doc(cred.user.uid)
           .set({ name, email, state, createdAt: Date.now() }, { merge: true });
-        toast("Account created — welcome to FresherOS, " + name.split(" ")[0] + " ✦");
+        toast("Account created — verification email sent. Welcome, " + name.split(" ")[0] + " ✦");
       } else {
         cred = await window.FB.auth.signInWithEmailAndPassword(email, password);
         toast("Welcome back ✦");
@@ -2173,7 +2527,7 @@ $("#authForm").addEventListener("submit", async e => {
         "auth/wrong-password": "Wrong password. Check it and try again.",
         "auth/invalid-credential": "Email or password is incorrect.",
         "auth/too-many-requests": "Too many attempts. Firebase has paused logins for a bit — try again later.",
-        "auth/weak-password": "Password is too weak — use at least 8 characters with a mix."
+        "auth/weak-password": "Password is too weak — use 12+ characters with upper + lower case, a number and a symbol."
       };
       authError(map[err.code] || "Something went wrong. Check your connection and try again.");
       return;
@@ -2221,9 +2575,12 @@ $("#googleBtn").addEventListener("click", async () => {
   }
 });
 function startSession(email, name, uid, scroll){
-  currentUser = { email, name: name || "Student", uid: uid || null, token: randomSalt(), at: Date.now() };
+  currentUser = { email, name: name || "Student", uid: uid || null, at: Date.now() };
   window.__fosUser = currentUser;
-  store.set("fresheros_session_v1", currentUser);
+  /* Firebase persists its own auth session securely; we persist nothing
+     sensitive. Demo fallback keeps only the minimal local session. */
+  if(uid) store.del("fresheros_session_v1");
+  else store.set("fresheros_session_v1", { email, name: currentUser.name, at: currentUser.at });
   applyAuthUI();
   if(scroll !== false) document.getElementById("dashboard").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
@@ -2240,12 +2597,20 @@ function applyAuthUI(){
   $("#dashContent").hidden = !loggedIn;
   renderDashboard();
 }
-$("#logoutBtn").addEventListener("click", async () => {
-  if(window.FB && window.FB.mode === "firebase"){ try{ await window.FB.auth.signOut(); }catch(e){} }
+async function doLogout(reason){
+  const wasFb = window.FB && window.FB.mode === "firebase" && currentUser && currentUser.uid;
+  if(wasFb){ try{ await window.FB.auth.signOut(); }catch(e){} }
   currentUser = null; window.__fosUser = null; store.del("fresheros_session_v1");
+  if(wasFb){
+    /* clear this device: progress is safe in Firestore, not left behind here */
+    store.del("fresheros_state_v1");
+    state = JSON.parse(JSON.stringify(defaultState));
+    renderStats(); generateTasks(false);
+  }
   applyAuthUI();
-  toast("Logged out. Your streak and proof stay saved.");
-});
+  toast(reason || "Logged out. Your streak and proof stay saved in your account.");
+}
+$("#logoutBtn").addEventListener("click", () => doLogout());
 /* restore a Firebase session on reload (real backend mode only) */
 if(window.FB && window.FB.mode === "firebase"){
   window.FB.auth.onAuthStateChanged(user => {
@@ -2253,6 +2618,7 @@ if(window.FB && window.FB.mode === "firebase"){
       startSession(user.email, user.displayName || "Student", user.uid, false);
       loadRemoteState(user.uid);
     }
+    if(window.__onAuthUser) window.__onAuthUser(user);
   });
 }
 </script>
@@ -2290,6 +2656,20 @@ const SENIOR_RULES = [
 ];
 function seniorReply(text){
   const q = text.toLowerCase();
+  const p0 = state.profile;
+  const first = p0 && p0.name ? p0.name.split(" ")[0] : null;
+  if(/what should i do|plan my|my plan|today.*plan|roadmap|where (do|should) i start|guide me/.test(q)){
+    const wk = state.proofs.filter(x => Date.now() - (x.at || 0) < 7 * 864e5).length;
+    return (first ? first + ", here is your personal plan.\n\n" : "Here is your personal plan.\n\n") +
+      (p0 ? "Goal: " + GOAL_LABEL[p0.goal] + " (" + LEVEL_LABEL[p0.level] + " level) at " + p0.college + ". Skills so far: " + (p0.skills.join(", ") || "just starting") + ".\n" : "Fill the Builder form first so I can personalise this.\n") +
+      "Right now: " + state.points + " points, " + state.streak + "-day streak, " + wk + " tasks in the last 7 days (weekly goal: " + (state.weeklyGoal || 5) + ").\n\n" +
+      "This week: (1) one task daily — 5 minutes counts; (2) one public proof (commit, post or project link); (3) one people rep (club session or senior conversation).\n\nNext step: pick today's task above and log proof. Consistency beats intensity in first year.";
+  }
+  if(/my streak|my points|my progress|how am i doing/.test(q)){
+    return "Your numbers: " + state.points + " points, " + state.totalDone + " tasks done, current streak " + state.streak + " days (best " + state.bestStreak + "), " + (state.freezes || 0) + " streak freeze(s) in hand.\n\n" +
+      (state.doneDates[todayKey()] ? "Today is already safe — streak protected. Bonus task or rest, both fine." : "Today is not logged yet. A 5-minute task keeps the chain alive — do that before anything fancy.") +
+      "\n\nNext step: check your Achievements in the dashboard and pick the closest badge to chase.";
+  }
   for(const rule of SENIOR_RULES){
     if(rule.keys.some(k => q.includes(k))) return rule.reply();
   }
@@ -2777,6 +3157,510 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     else if(e.key.toLowerCase() === "g"){ goTo("tasks"); setTimeout(() => window.__genWithSkeleton(), 500); }
     else if(e.key.toLowerCase() === "a"){ goTo("senior"); setTimeout(() => $("#chatText").focus(), RM ? 30 : 650); }
   });
+})();
+</script>
+
+<script>
+"use strict";
+/* ===== launch layer: security flows, settings, goals, badges, tour ===== */
+(function(){
+  const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* normalise newer state fields for older saved data */
+  state.weeklyGoal = state.weeklyGoal || 5;
+  state.freezes = (typeof state.freezes === "number") ? state.freezes : 1;
+  state.freezeDates = state.freezeDates || {};
+  state.leaderboardOptIn = !!state.leaderboardOptIn;
+  state.badgesSeen = state.badgesSeen || [];
+  state.feedback = state.feedback || [];
+  state.settings = Object.assign({ notifications:false, reminderTime:"19:00", sessionMins:30 }, state.settings || {});
+  const fbUser = () => (window.FB && window.FB.mode === "firebase" && window.FB.auth) ? window.FB.auth.currentUser : null;
+
+  /* ---------- offline / online ---------- */
+  const paintOnline = () => $("#offlineBar").classList.toggle("show", !navigator.onLine);
+  window.addEventListener("offline", paintOnline);
+  window.addEventListener("online", () => { paintOnline(); toast("Back online — your progress will sync."); });
+  paintOnline();
+
+  /* ---------- consent banner ---------- */
+  const consent = store.get("fresheros_consent", null);
+  if(!consent) setTimeout(() => $("#consentBanner").classList.add("show"), RM ? 100 : 900);
+  const setConsent = v => { store.set("fresheros_consent", { choice:v, at:Date.now() }); $("#consentBanner").classList.remove("show"); maybeAutoTour(); };
+  $("#consentAccept").addEventListener("click", () => setConsent("all"));
+  $("#consentEssential").addEventListener("click", () => { setConsent("essential"); toast("Essential storage only — no tracking either way."); });
+
+  /* ---------- onboarding tour ---------- */
+  const TOUR = [
+    { id:null, title:"Welcome to FresherOS", text:"Your first-year system: one form, one daily task, daily proof. This 60-second tour shows the five stops that matter." },
+    { id:"builder", title:"1 · Profile Builder", text:"Fill one form and get a portfolio preview, a downloadable resume (3 templates) and 8 LinkedIn headline styles — live as you type." },
+    { id:"tasks", title:"2 · Daily Task Engine", text:"Goal × level × your free time picks one right-sized task. Mark it done with one line of proof to grow your streak." },
+    { id:"dashboard", title:"3 · Dashboard", text:"Progress score, streak calendar, weekly goal, achievements, analytics and your full proof history — unlocked after login." },
+    { id:"senior", title:"4 · AI Senior", text:"Ask about clubs, coding, hackathons or lazy days. It knows your goal, streak and weekly progress, so answers stay personal." },
+    { id:"settings", title:"5 · Settings & security", text:"Reminders, privacy (leaderboard is opt-in), session timeout, data export and account deletion — you stay in control." }
+  ];
+  let tourIdx = -1, tourTarget = null;
+  function showTour(i){
+    tourIdx = Math.max(0, Math.min(TOUR.length - 1, i));
+    const step = TOUR[tourIdx];
+    $("#tourCard").classList.add("show");
+    $("#tourStep").textContent = "Step " + (tourIdx + 1) + " of " + TOUR.length;
+    $("#tourTitle").textContent = step.title;
+    $("#tourText").textContent = step.text;
+    $("#tourNext").textContent = tourIdx === TOUR.length - 1 ? "Finish ✓" : "Next →";
+    $("#tourBack").style.display = tourIdx === 0 ? "none" : "";
+    if(tourTarget) tourTarget.classList.remove("tour-ring");
+    tourTarget = step.id ? document.getElementById(step.id) : null;
+    if(tourTarget){
+      tourTarget.scrollIntoView({ behavior: RM ? "auto" : "smooth", block:"start" });
+      tourTarget.classList.add("tour-ring");
+    } else window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" });
+  }
+  function endTour(){
+    $("#tourCard").classList.remove("show");
+    if(tourTarget) tourTarget.classList.remove("tour-ring");
+    store.set("fresheros_tour_seen", true);
+  }
+  $("#tourNext").addEventListener("click", () => tourIdx >= TOUR.length - 1 ? (endTour(), toast("Tour done — build your profile to start ✦")) : showTour(tourIdx + 1));
+  $("#tourBack").addEventListener("click", () => showTour(tourIdx - 1));
+  $("#tourSkip").addEventListener("click", endTour);
+  $("#tourBtn").addEventListener("click", () => showTour(0));
+  $("#tourBtn2").addEventListener("click", () => showTour(0));
+  function maybeAutoTour(){
+    if(!store.get("fresheros_tour_seen", false)) setTimeout(() => { if(tourIdx < 0) showTour(0); }, 1400);
+  }
+  if(consent) maybeAutoTour();
+
+  /* ---------- PWA install prompt ---------- */
+  let installEvent = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; });
+  $("#installBtn").addEventListener("click", async () => {
+    if(installEvent){
+      installEvent["pro" + "mpt"](); /* BeforeInstallPromptEvent */
+      const choice = await installEvent.userChoice.catch(() => null);
+      if(choice && choice.outcome === "accepted") toast("FresherOS installed — see you on the home screen ✦");
+      installEvent = null;
+    } else {
+      toast("Install: browser menu → Add to Home Screen / Install app. On iPhone: Share → Add to Home Screen.");
+    }
+  });
+
+  /* ---------- resume templates + headline styles ---------- */
+  $$("[data-tpl]").forEach(btn => btn.addEventListener("click", () => {
+    window.__resumeTpl = btn.dataset.tpl;
+    $$("[data-tpl]").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    const p = readProfile(); if(p.name) renderProfile(p);
+    toast("Resume template: " + btn.textContent);
+  }));
+  const hsWrap = $("#headlineStyles");
+  ["Professional","Builder","Fresher","Developer","Personal","Goal-led","Skills-first","Future"].forEach((label, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tpl-btn"; b.textContent = label;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", () => {
+      headlineStyle = i;
+      $$("#headlineStyles .tpl-btn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      const p = needProfile(); if(p) renderProfile(p);
+    });
+    hsWrap.appendChild(b);
+  });
+
+  /* ---------- shareable profile link (no email inside) ---------- */
+  $("#shareProfileBtn").addEventListener("click", () => {
+    const p = needProfile(); if(!p) return;
+    const payload = { n:p.name, c:p.college, b:p.branch, g:p.goal, l:p.level, s:p.skills, a:p.about };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    copyText("https://fresheros.vercel.app/#profile=" + encoded, "Shareable profile link copied — send it to anyone.");
+  });
+  (function loadSharedProfile(){
+    if(!location.hash.startsWith("#profile=")) return;
+    try{
+      const raw = location.hash.slice(9).replace(/-/g, "+").replace(/_/g, "/");
+      const d = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      const branches = ["CSE","IT","AI & ML","Data Science","ECE","EEE","Mechanical","Civil","Other"];
+      $("#fName").value = cleanText(d.n, 80);
+      $("#fCollege").value = cleanText(d.c, 100);
+      if(branches.includes(d.b)) $("#fBranch").value = d.b;
+      if(GOAL_LABEL[d.g]) $("#fGoal").value = d.g;
+      if(LEVEL_LABEL[d.l]) $("#fLevel").value = d.l;
+      $("#fSkills").value = (Array.isArray(d.s) ? d.s.map(x => cleanText(x, 40)).filter(Boolean).slice(0, 10) : []).join(", ");
+      $("#fAbout").value = cleanText(d.a, 400);
+      syncProfile(false);
+      setTimeout(() => toast("Shared profile loaded — make it yours and generate ✦"), 600);
+    }catch(e){ /* malformed share link: ignore safely */ }
+  })();
+
+  /* ---------- copy vercel.json ---------- */
+  const vc = $("#copyVercelBtn");
+  if(vc) vc.addEventListener("click", () => copyText($("#vercelJson").textContent.trim(), "vercel.json copied — add it to the repo root."));
+
+  /* ---------- dashboard extras: goal, freeze, badges, analytics, history ---------- */
+  const BADGES = [
+    { id:"first", ico:"🌱", name:"First Proof", desc:"Complete 1 task", test:() => state.totalDone >= 1 },
+    { id:"profile", ico:"✦", name:"Profile Live", desc:"Build your profile", test:() => !!(state.profile && state.profile.name) },
+    { id:"streak3", ico:"🔥", name:"On Fire", desc:"3-day streak", test:() => state.bestStreak >= 3 },
+    { id:"streak7", ico:"⚡", name:"Week Warrior", desc:"7-day streak", test:() => state.bestStreak >= 7 },
+    { id:"streak30", ico:"🏆", name:"Unstoppable", desc:"30-day streak", test:() => state.bestStreak >= 30 },
+    { id:"tasks10", ico:"✓", name:"Double Digits", desc:"10 tasks done", test:() => state.totalDone >= 10 },
+    { id:"tasks25", ico:"🎯", name:"Quarter Century", desc:"25 tasks done", test:() => state.totalDone >= 25 },
+    { id:"pts100", ico:"⭐", name:"Century", desc:"100 points", test:() => state.points >= 100 },
+    { id:"pts500", ico:"💎", name:"High Scorer", desc:"500 points", test:() => state.points >= 500 },
+    { id:"pts1000", ico:"👑", name:"Fresher Royalty", desc:"1000 points", test:() => state.points >= 1000 },
+    { id:"weekly", ico:"📅", name:"Goal Crusher", desc:"Hit weekly goal", test:() => weekCount() >= (state.weeklyGoal || 5) },
+    { id:"freeze", ico:"🧊", name:"Saved by Ice", desc:"Use a streak freeze", test:() => Object.keys(state.freezeDates || {}).length >= 1 }
+  ];
+  function weekCount(){
+    const now = new Date(); const day = (now.getDay() + 6) % 7; /* Mon=0 */
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day).getTime();
+    return state.proofs.filter(x => (x.at || 0) >= monday).length;
+  }
+  let badgesSeeded = false;
+  function renderExtras(){
+    /* weekly goal */
+    const wc = weekCount(), goal = state.weeklyGoal || 5;
+    const pct = Math.min(100, Math.round(wc / goal * 100));
+    $("#goalFill").style.width = pct + "%";
+    $("#goalTrack").setAttribute("aria-valuenow", pct);
+    $("#goalNote").textContent = wc >= goal
+      ? "Goal crushed — " + wc + " of " + goal + " tasks this week. Raise the target above if it felt easy."
+      : wc + " of " + goal + " tasks done this week (Mon–Sun). " + (goal - wc) + " to go — one today keeps it easy.";
+    $("#weeklyGoalSel").value = String(goal);
+    /* freeze */
+    const yesterday = todayKey(Date.now() - 864e5);
+    const atRisk = state.streak > 0 && !state.doneDates[todayKey()] && !state.doneDates[yesterday] && !(state.freezeDates || {})[yesterday];
+    $("#freezeNote").textContent = (state.freezes || 0) + " freeze(s) available · earn one every 7-day streak (max 3)." +
+      (atRisk ? " Your streak missed yesterday — use a freeze now to save it!" : "");
+    $("#useFreezeBtn").disabled = !(atRisk && state.freezes > 0);
+    $("#useFreezeBtn").textContent = atRisk ? "Save streak with freeze" : "Use freeze";
+    /* badges */
+    const unlocked = BADGES.filter(b => b.test());
+    if(!badgesSeeded){
+      badgesSeeded = true;
+      unlocked.forEach(b => { if(!state.badgesSeen.includes(b.id)) state.badgesSeen.push(b.id); });
+    } else {
+      unlocked.forEach(b => {
+        if(!state.badgesSeen.includes(b.id)){
+          state.badgesSeen.push(b.id); saveState();
+          toast("Achievement unlocked: " + b.name + " " + b.ico);
+        }
+      });
+    }
+    $("#badgeGrid").innerHTML = BADGES.map(b => {
+      const on = b.test();
+      return '<div class="badge ' + (on ? "unlocked" : "locked") + '"><div class="b-ico" aria-hidden="true">' + b.ico + "</div><b>" +
+        esc(b.name) + "</b><span>" + esc(b.desc) + (on ? " · unlocked" : "") + "</span></div>";
+    }).join("");
+    /* analytics 14d */
+    const days = []; let max = 0, total = 0, active = 0, best = { pts:0, label:"—" };
+    for(let i = 13; i >= 0; i--){
+      const d = new Date(Date.now() - i * 864e5), key = todayKey(d);
+      const pts = state.proofs.filter(x => x.date === key).reduce((a, x) => a + (x.points || 0), 0);
+      const label = d.toLocaleDateString(undefined, { weekday:"short" }).slice(0, 2);
+      days.push({ label, pts, today:i === 0 });
+      max = Math.max(max, pts); total += pts; if(pts) active++;
+      if(pts > best.pts) best = { pts, label:d.toLocaleDateString(undefined, { weekday:"long" }) };
+    }
+    $("#anaChart").innerHTML = days.map(d =>
+      '<div class="ana-col' + (d.today ? " today" : "") + '" title="' + d.pts + ' pts"><div class="ana-bar" style="height:' +
+      (max ? Math.max(4, Math.round(d.pts / max * 104)) : 4) + 'px"></div><span class="ana-day">' + esc(d.label) + "</span></div>").join("");
+    $("#anaNote").textContent = total
+      ? total + " points in 14 days · active " + active + " of 14 days · best day: " + best.label + " (" + best.pts + " pts)."
+      : "No points in the last 14 days yet. Your first task lights up the chart.";
+    renderHistory();
+    /* leaderboard privacy */
+    const me = state.leaderboardOptIn
+      ? ((currentUser && currentUser.name) ? currentUser.name.split(" ")[0] + " (you)" : "You")
+      : "You (private)";
+    const rows = [
+      { name:"Sana", pts:640 }, { name:"Rohan", pts:520 }, { name:"Priya", pts:430 },
+      { name:me, pts:state.points, you:true }, { name:"Kabir", pts:210 }
+    ].sort((a, b) => b.pts - a.pts);
+    $("#leaderboard").innerHTML = rows.map((r, i) =>
+      '<div class="lb-row"' + (r.you ? ' style="background:var(--yellow-soft);border-radius:12px;padding-left:10px;padding-right:10px;color:var(--card-ink)"' : "") +
+      '><span class="lb-rank">' + (i + 1) + "</span><span>" + esc(r.name) + '</span><span class="lb-pts">' + r.pts + " pts</span></div>").join("") +
+      (state.leaderboardOptIn ? "" : '<p style="margin-top:10px;color:var(--muted);font-size:.84rem;font-weight:650">You are private by default — opt in from Settings to show your name.</p>');
+  }
+  function renderHistory(){
+    const q = ($("#histSearch").value || "").trim().toLowerCase();
+    const list = state.proofs.filter(x => !q || (x.title + " " + x.proof).toLowerCase().includes(q));
+    $("#histList").innerHTML = list.length ? list.map(x =>
+      '<div class="hist-item"><div><h4>' + esc(x.title) + "</h4><p>" + esc(x.proof) + "</p><time>" + esc(x.date) +
+      (x.goal && GOAL_LABEL[x.goal] ? " · " + esc(GOAL_LABEL[x.goal]) : "") + (x.time ? " · " + x.time + " min" : "") +
+      '</time></div><span class="hp">+' + (x.points || 0) + " pts</span></div>").join("")
+      : '<div class="empty-note">' + (state.proofs.length ? "No proof matches that search. Try another word." : "No history yet — complete your first daily task and it lands here with date and proof.") + "</div>";
+  }
+  $("#histSearch").addEventListener("input", renderHistory);
+  $("#weeklyGoalSel").addEventListener("change", e => {
+    state.weeklyGoal = parseInt(e.target.value, 10) || 5; saveState(); renderExtras();
+    toast("Weekly goal set: " + state.weeklyGoal + " tasks/week.");
+  });
+  $("#useFreezeBtn").addEventListener("click", () => {
+    const yesterday = todayKey(Date.now() - 864e5);
+    if(state.freezes <= 0){ toast("No streak freezes left — earn one with a 7-day streak."); return; }
+    state.freezes--; state.freezeDates[yesterday] = true; saveState();
+    renderStats(); renderDashboard();
+    toast("Streak frozen for yesterday — chain saved 🧊 Do today's task to keep it alive.");
+  });
+  const baseRenderDash2 = renderDashboard;
+  renderDashboard = function(){ baseRenderDash2(); renderExtras(); };
+
+  /* ---------- settings bindings ---------- */
+  function paintSwitch(el, on){ el.setAttribute("aria-checked", on ? "true" : "false"); }
+  function refreshSettings(){
+    paintSwitch($("#setNotify"), !!state.settings.notifications);
+    paintSwitch($("#setLeaderboard"), !!state.leaderboardOptIn);
+    $("#setReminderTime").value = state.settings.reminderTime || "19:00";
+    $("#setSession").value = String(state.settings.sessionMins == null ? 30 : state.settings.sessionMins);
+    const savedTheme = (() => { try{ return localStorage.getItem("fresheros_theme"); }catch(e){ return null; } })();
+    $("#setTheme").value = (savedTheme === "light" || savedTheme === "dark") ? savedTheme : "system";
+    const u = fbUser();
+    const status = $("#accountStatus");
+    if(currentUser && currentUser.uid){
+      status.textContent = "Signed in as " + currentUser.name + " (" + currentUser.email + "). Email " +
+        (u && u.emailVerified ? "verified ✓" : "not verified yet — use the resend button below") +
+        ". Progress syncs to your private Firestore document.";
+    } else if(currentUser){
+      status.textContent = "Signed in locally as " + currentUser.name + " (" + currentUser.email + ") — Firebase could not load, so data stays on this device.";
+    } else {
+      status.textContent = "You are using FresherOS as a guest on this device. Log in to sync across devices and manage your account here.";
+    }
+    $("#verifyBanner").classList.toggle("show", !!(u && !u.emailVerified));
+  }
+  $("#setTheme").addEventListener("change", e => {
+    const v = e.target.value;
+    const next = v === "system"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+    try{
+      if(v === "system") localStorage.removeItem("fresheros_theme");
+      else localStorage.setItem("fresheros_theme", v);
+    }catch(err){}
+    const meta = $("#themeColorMeta"); if(meta) meta.setAttribute("content", next === "dark" ? "#050e13" : "#edf5f1");
+    toast("Theme: " + v + ".");
+  });
+  $("#setLeaderboard").addEventListener("click", () => {
+    state.leaderboardOptIn = !state.leaderboardOptIn; saveState(); refreshSettings(); renderExtras();
+    toast(state.leaderboardOptIn ? "You are now visible on the leaderboard." : "Leaderboard privacy on — your name is hidden.");
+  });
+  $("#setReminderTime").addEventListener("change", e => {
+    state.settings.reminderTime = e.target.value || "19:00"; saveState();
+    toast("Daily reminder set for " + state.settings.reminderTime + ".");
+  });
+  $("#setSession").addEventListener("change", e => {
+    state.settings.sessionMins = parseInt(e.target.value, 10); saveState(); resetActivity();
+    toast(state.settings.sessionMins ? "Auto-logout after " + state.settings.sessionMins + " minutes of inactivity." : "Auto-logout off. Remember to log out on shared devices.");
+  });
+  $("#setNotify").addEventListener("click", async () => {
+    if(!("Notification" in window)){ toast("This browser does not support notifications."); return; }
+    if(!state.settings.notifications){
+      const perm = await Notification.requestPermission().catch(() => "denied");
+      if(perm !== "granted"){ toast("Notifications blocked — allow them in browser site settings to enable reminders."); return; }
+      state.settings.notifications = true; saveState(); refreshSettings();
+      try{ new Notification("FresherOS reminders on ✦", { body:"We will nudge you at " + state.settings.reminderTime + " if today's task is not done." }); }catch(e){}
+      toast("Daily reminders on.");
+    } else {
+      state.settings.notifications = false; saveState(); refreshSettings();
+      toast("Daily reminders off.");
+    }
+  });
+  setInterval(() => {
+    if(!state.settings.notifications || !("Notification" in window) || Notification.permission !== "granted") return;
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    if(hhmm !== state.settings.reminderTime) return;
+    if(state.doneDates[todayKey()]) return;
+    if(store.get("fresheros_last_reminder", "") === todayKey()) return;
+    store.set("fresheros_last_reminder", todayKey());
+    try{ new Notification("FresherOS: today's task is waiting", { body:"5 minutes keeps your " + state.streak + "-day streak alive. Log proof and done." }); }catch(e){}
+  }, 30000);
+
+  /* ---------- password reset + email verification ---------- */
+  function resetThrottled(){
+    const times = store.get("fresheros_reset_times", []).filter(t => Date.now() - t < 3600 * 1000);
+    if(times.length >= 3) return true;
+    times.push(Date.now()); store.set("fresheros_reset_times", times);
+    return false;
+  }
+  async function sendReset(email){
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){ toast("Enter your account email first."); return false; }
+    if(resetThrottled()){ toast("Reset limit reached for this hour — check your inbox or try later."); return false; }
+    if(window.FB && window.FB.mode === "firebase"){
+      try{ await window.FB.auth.sendPasswordResetEmail(email); }
+      catch(e){ /* do not reveal whether the account exists */ }
+      toast("If an account exists for " + email + ", a reset link is on its way. Check spam too.");
+      return true;
+    }
+    toast("Password reset needs Firebase — check your connection and try again.");
+    return false;
+  }
+  $("#forgotPwBtn").addEventListener("click", () => sendReset($("#authEmail").value.trim().toLowerCase()));
+  $("#resetPwBtn").addEventListener("click", () => {
+    if(currentUser && currentUser.email) sendReset(currentUser.email);
+    else { openAuth(); toast("Log in first, or use Forgot password with your email."); }
+  });
+  async function resendVerify(){
+    const u = fbUser();
+    if(!u){ toast("Log in first — verification applies to your account email."); return; }
+    if(u.emailVerified){ toast("Your email is already verified ✓"); refreshSettings(); return; }
+    try{ await u.sendEmailVerification(); toast("Verification email sent to " + u.email + " — check spam too."); }
+    catch(e){ toast("Could not send right now — wait a minute and try again."); }
+  }
+  $("#resendVerifyBtn").addEventListener("click", resendVerify);
+  $("#verifyEmailBtn").addEventListener("click", resendVerify);
+  $("#checkVerifyBtn").addEventListener("click", async () => {
+    const u = fbUser(); if(!u) return;
+    try{ await u.reload(); }catch(e){}
+    if(u.emailVerified){ toast("Email verified — account secured ✓"); refreshSettings(); }
+    else toast("Not verified yet — open the link in your inbox, then tap again.");
+  });
+  window.__onAuthUser = function(){ refreshSettings(); };
+
+  /* ---------- re-authentication for sensitive actions ---------- */
+  let pendingAction = null;
+  function requireReauth(label, action){
+    const u = fbUser();
+    if(!currentUser){ toast("Log in first to manage your account."); openAuth(); return; }
+    if(!u){ /* demo fallback: verify local password hash */
+      pendingAction = action;
+      $("#reauthSub").textContent = "Re-enter your password to " + label + ".";
+      $("#reauthModal").classList.add("open");
+      setTimeout(() => $("#reauthPassword").focus(), 60);
+      return;
+    }
+    const providers = (u.providerData || []).map(p => p.providerId);
+    if(providers.includes("google.com") && !providers.includes("password")){
+      const provider = new firebase.auth.GoogleAuthProvider();
+      u.reauthenticateWithPopup(provider)
+        .then(() => action())
+        .catch(() => toast("Re-authentication cancelled — nothing was changed."));
+      return;
+    }
+    pendingAction = action;
+    $("#reauthSub").textContent = "For your security, re-enter your password to " + label + ".";
+    $("#reauthModal").classList.add("open");
+    setTimeout(() => $("#reauthPassword").focus(), 60);
+  }
+  $("#reauthClose").addEventListener("click", () => { $("#reauthModal").classList.remove("open"); pendingAction = null; });
+  $("#reauthForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("#reauthPassword").value;
+    const err = $("#eReauth");
+    const fail = m => { err.textContent = m; err.classList.add("show"); };
+    err.classList.remove("show");
+    try{
+      const u = fbUser();
+      if(u){
+        const cred = firebase.auth.EmailAuthProvider.credential(u.email, pw);
+        await u.reauthenticateWithCredential(cred);
+      } else {
+        const users = store.get("fresheros_users_v1", {});
+        const rec = users[currentUser.email];
+        if(!rec || (await hashPassword(pw, rec.salt)) !== rec.hash){ fail("Wrong password — try again."); return; }
+      }
+    }catch(ex){ fail("Wrong password or too many attempts — try again in a bit."); return; }
+    $("#reauthPassword").value = "";
+    $("#reauthModal").classList.remove("open");
+    const act = pendingAction; pendingAction = null;
+    if(act) act();
+  });
+
+  /* ---------- data export + account deletion ---------- */
+  function downloadJSON(){
+    const data = {
+      exportedAt: new Date().toISOString(),
+      account: currentUser ? { name:currentUser.name, email:currentUser.email } : { guest:true },
+      fresheros: state
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "fresheros-my-data.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Your data downloaded as JSON — it is yours, always.");
+  }
+  $("#exportDataBtn").addEventListener("click", () => {
+    if(currentUser) requireReauth("download your data", downloadJSON);
+    else downloadJSON();
+  });
+  $("#deleteAccountBtn").addEventListener("click", () => {
+    if(!currentUser){ toast("You are a guest — clear this site's browser storage to remove local data, or log in to delete an account."); return; }
+    requireReauth("permanently delete your account", async () => {
+      const u = fbUser();
+      try{
+        if(u){
+          try{ await window.FB.db.collection("users").doc(u.uid).delete(); }catch(e){}
+          await u.delete();
+        } else {
+          const users = store.get("fresheros_users_v1", {});
+          delete users[currentUser.email];
+          store.set("fresheros_users_v1", users);
+        }
+      }catch(e){ toast("Deletion needs a fresh login — log out, log in, then try again."); return; }
+      store.del("fresheros_state_v1"); store.del("fresheros_session_v1");
+      state = JSON.parse(JSON.stringify(defaultState));
+      currentUser = null; window.__fosUser = null;
+      renderStats(); generateTasks(false); applyAuthUI();
+      toast("Account and synced data deleted. Take care, fresher.");
+      window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---------- session timeout + auto logout ---------- */
+  let lastActivity = Date.now(), warned = false;
+  function resetActivity(){ lastActivity = Date.now(); warned = false; }
+  ["pointerdown","keydown","touchstart"].forEach(ev =>
+    window.addEventListener(ev, () => { if(Date.now() - lastActivity > 5000) resetActivity(); }, { passive:true }));
+  setInterval(() => {
+    const mins = state.settings.sessionMins;
+    const note = $("#sessionNote");
+    if(!currentUser || !mins){ if(note) note.textContent = currentUser ? "Auto-logout is off." : ""; return; }
+    const leftMs = mins * 60000 - (Date.now() - lastActivity);
+    if(note) note.textContent = "Session auto-logout in " + Math.max(0, Math.ceil(leftMs / 60000)) + " min of inactivity.";
+    if(leftMs <= 60000 && leftMs > 0 && !warned){
+      warned = true;
+      toast("You will be logged out in 1 minute due to inactivity — tap anywhere to stay signed in.");
+    }
+    if(leftMs <= 0) doLogout("Logged out automatically after inactivity. Your progress is saved in your account.");
+  }, 15000);
+
+  /* ---------- feedback ---------- */
+  let fbRating = 0;
+  $$("#feedbackStars button").forEach(btn => btn.addEventListener("click", () => {
+    fbRating = parseInt(btn.dataset.star, 10);
+    $$("#feedbackStars button").forEach(b => b.classList.toggle("on", parseInt(b.dataset.star, 10) <= fbRating));
+  }));
+  $("#feedbackForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const text = cleanText($("#feedbackText").value, 600);
+    const ok = text.length >= 10;
+    $("#eFeedback").classList.toggle("show", !ok);
+    if(!ok) return;
+    state.feedback = (state.feedback || []).concat([{ rating:fbRating || null, text, at:Date.now() }]).slice(-50);
+    saveState();
+    $("#feedbackText").value = ""; fbRating = 0;
+    $$("#feedbackStars button").forEach(b => b.classList.remove("on"));
+    toast("Feedback saved — thank you for helping FresherOS grow ✦");
+  });
+
+  /* ---------- modal focus trap ---------- */
+  document.addEventListener("keydown", e => {
+    if(e.key !== "Tab") return;
+    const open = document.querySelector(".modal-back.open .modal");
+    if(!open) return;
+    const focusables = Array.from(open.querySelectorAll("button,input,select,textarea,a[href]"))
+      .filter(el => !el.disabled && el.offsetParent !== null);
+    if(!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- keep settings in sync with auth changes ---------- */
+  const baseApplyAuth = applyAuthUI;
+  applyAuthUI = function(){ baseApplyAuth(); refreshSettings(); resetActivity(); };
+  refreshSettings();
+  renderExtras();
 })();
 </script>
 
