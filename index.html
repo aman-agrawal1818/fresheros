@@ -1290,6 +1290,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
       <div class="rules-card reveal">
         <h3>Firebase backend — live <span class="mode-badge live" id="modeBadge2">● Firebase connected</span></h3>
         <p>FresherOS runs on Firebase: Authentication for accounts (Email/Password and Google) and Cloud Firestore for your progress, with each student's data kept in their own private document that only their account can access — everything else is denied by default. If Firebase ever fails to load (for example, no network), the app falls back to a local mode on this device instead of breaking, and the badge above says so honestly.</p>
+        <p><strong>Google sign-in setup note (for whoever deploys FresherOS):</strong> <span class="mono">fresheros.vercel.app</span> must be listed in Firebase Console → Authentication → Settings → <strong>Authorized domains</strong>, with the Google provider enabled under Sign-in method — otherwise Google sign-in is rejected with <span class="mono">auth/unauthorized-domain</span> even though email login keeps working. The live site also sends <span class="mono">Cross-Origin-Opener-Policy: same-origin-allow-popups</span> (see <span class="mono">vercel.json</span>) so the Google popup can talk back to this page; a stricter COOP value silently breaks popup sign-in.</p>
       </div>
     </div>
   </section>
@@ -1586,6 +1587,11 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
    secret — data is protected by the Firestore security rules, not by
    hiding this object. Never put service-account keys in front-end code.
    ===================================================================== */
+/* authDomain must stay the Firebase project's own domain
+   (fresheros.firebaseapp.com) — it hosts the Google sign-in handler.
+   The site's own domain (fresheros.vercel.app) belongs in Firebase
+   Console -> Authentication -> Settings -> Authorized domains instead;
+   putting the Vercel domain here breaks Google sign-in. */
 const firebaseConfig = {
   apiKey: "AIzaSyCZ5Be__FLTWECoLwKZeSRLQfWyJWJ-z3A",
   authDomain: "fresheros.firebaseapp.com",
@@ -2533,21 +2539,89 @@ $("#authForm").addEventListener("submit", async e => {
   }
   closeAuth();
 });
+/* --- Google sign-in: popup first, redirect fallback ---
+   Popups get blocked by browsers, in-app webviews and strict COOP
+   headers, and a second tap cancels the first popup request
+   (auth/cancelled-popup-request). For those cases we fall back to
+   signInWithRedirect, and getRedirectResult() on page load (below,
+   next to the session-restore listener) completes the sign-in when
+   Google sends the student back. Every other failure gets its own
+   honest message instead of one generic "cancelled or blocked". */
+let googleInFlight = false;
+let googleFinishedUid = null;
+function googleProvider(){
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  return provider;
+}
+function finishGoogleSignIn(user){
+  if(!user || googleFinishedUid === user.uid) return;
+  googleFinishedUid = user.uid;
+  guardReset();
+  startSession(user.email, user.displayName || "Student", user.uid);
+  loadRemoteState(user.uid);
+  closeAuth();
+  toast("Welcome, " + (user.displayName || "Student").split(" ")[0] + " ✦");
+}
+function googleAuthErrorMessage(err){
+  const code = (err && err.code) || "";
+  const host = window.location.hostname || "this domain";
+  const map = {
+    "auth/popup-closed-by-user": "The Google window was closed before sign-in finished. Tap Continue with Google and pick your account — or use email login above.",
+    "auth/unauthorized-domain": "Google sign-in is not authorised for " + host + " yet. Site owner: add " + host + " in Firebase Console → Authentication → Settings → Authorized domains. Email login above works meanwhile.",
+    "auth/operation-not-allowed": "Google sign-in is not enabled for FresherOS yet. Site owner: enable the Google provider in Firebase Console → Authentication → Sign-in method. Email login above works meanwhile.",
+    "auth/account-exists-with-different-credential": "An account with this email already exists using a password. Log in with email + password above instead.",
+    "auth/network-request-failed": "Network problem while talking to Google. Check your connection and try again, or use email login above.",
+    "auth/too-many-requests": "Too many sign-in attempts. Wait a few minutes, then try again — or use email login above.",
+    "auth/user-disabled": "This account has been disabled. Contact the FresherOS team if you think this is a mistake.",
+    "auth/web-storage-unsupported": "This browser is blocking the storage Google sign-in needs (private/incognito mode can do this). Try a normal browser window, or use email login above.",
+    "auth/internal-error": "Google sign-in hit an internal error. Try again in a moment, or use email login above."
+  };
+  return map[code] || ("Google sign-in failed" + (code ? " (" + code + ")" : "") + ". Try again, or use email login above.");
+}
 $("#googleBtn").addEventListener("click", async () => {
+  if(googleInFlight) return; /* a second tap would cancel the first popup */
   if(!window.FB || window.FB.mode !== "firebase"){
     toast("Google sign-in is unavailable right now — Firebase could not load. Check your connection, or use email login.");
     return;
   }
+  const btn = $("#googleBtn");
+  const btnLabel = btn.innerHTML;
+  let redirecting = false;
+  googleInFlight = true;
+  btn.disabled = true;
+  btn.textContent = "Opening Google…";
   try{
-    const provider = new firebase.auth.GoogleAuthProvider();
-    const cred = await window.FB.auth.signInWithPopup(provider);
-    guardReset();
-    startSession(cred.user.email, cred.user.displayName || "Student", cred.user.uid);
-    loadRemoteState(cred.user.uid);
-    closeAuth();
-    toast("Welcome, " + (cred.user.displayName || "Student").split(" ")[0] + " ✦");
+    const cred = await window.FB.auth.signInWithPopup(googleProvider());
+    finishGoogleSignIn(cred.user);
   }catch(err){
-    authError("Google sign-in was cancelled or blocked. Try again, or use email login.");
+    const code = (err && err.code) || "";
+    const popupUnusable = code === "auth/popup-blocked" ||
+      code === "auth/cancelled-popup-request" ||
+      code === "auth/operation-not-supported-in-this-environment";
+    if(popupUnusable && window.self !== window.top){
+      /* Inside an embedded preview frame a redirect would navigate the
+         frame itself to Google, which refuses to be framed — say so
+         instead of leaving a blank page. */
+      authError("Google sign-in can't run inside this embedded preview. Open fresheros.vercel.app directly in your browser to use Google, or log in with email above.");
+    } else if(popupUnusable){
+      toast("Popup blocked — redirecting to Google instead…");
+      try{
+        await window.FB.auth.signInWithRedirect(googleProvider());
+        redirecting = true; /* page is navigating to Google; keep the button busy */
+        return;
+      }catch(redirectErr){
+        authError(googleAuthErrorMessage(redirectErr));
+      }
+    } else {
+      authError(googleAuthErrorMessage(err));
+    }
+  }finally{
+    if(!redirecting){
+      googleInFlight = false;
+      btn.disabled = false;
+      btn.innerHTML = btnLabel;
+    }
   }
 });
 function startSession(email, name, uid, scroll){
@@ -2631,6 +2705,15 @@ async function doLogout(reason){
 $("#logoutBtn").addEventListener("click", () => doLogout());
 /* restore a Firebase session on reload (real backend mode only) */
 if(window.FB && window.FB.mode === "firebase"){
+  /* If we just came back from the Google redirect fallback, finish the
+     sign-in here; surface any redirect error in the auth dialog instead
+     of failing silently. Resolves with no user on ordinary page loads. */
+  window.FB.auth.getRedirectResult().then(result => {
+    if(result && result.user) finishGoogleSignIn(result.user);
+  }).catch(err => {
+    openAuth();
+    authError(googleAuthErrorMessage(err));
+  });
   window.FB.auth.onAuthStateChanged(user => {
     if(user && !currentUser){
       startSession(user.email, user.displayName || "Student", user.uid, false);
