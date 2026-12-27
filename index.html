@@ -8,7 +8,7 @@
 <script>(function(){try{var t=localStorage.getItem("fresheros_theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <meta name="description" content="FresherOS — the first-year survival kit. One form builds your portfolio, resume and LinkedIn headline. A daily task engine, streaks, proof log and an AI Senior keep you moving." />
 <!-- Content Security Policy: only our own code, Google Fonts and Firebase/Google auth endpoints may load or connect. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://fresheros.firebaseapp.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://apis.google.com wss:; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Team Rising Stars" />
@@ -287,6 +287,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
 .err{color:#d92d0f;font-weight:750;font-size:.88rem;margin-top:6px;display:none}
 :root[data-theme="dark"] .err{color:#ff9a85}
 .err.show{display:block}
+.err .err-code{display:block;margin-top:4px;font-family:var(--font-mono);font-size:.72rem;font-weight:600;opacity:.75;word-break:break-all}
 input.invalid{border-color:#d92d0f;background:#fff1ec;color:#3a1408}
 
 /* output tabs */
@@ -2421,7 +2422,17 @@ $("#authPassword").addEventListener("input", () => {
   $("#strengthBar").style.background = colors[s];
   $("#strengthLbl").textContent = v ? "Password strength: " + labels[s] : "";
 });
-function authError(msg){ const e = $("#eAuthForm"); e.textContent = msg; e.classList.add("show"); }
+function authError(msg, code){
+  const e = $("#eAuthForm");
+  e.textContent = msg;
+  if(code){
+    const small = document.createElement("span");
+    small.className = "err-code";
+    small.textContent = code; /* actual Firebase error.code, small, for debugging */
+    e.appendChild(small);
+  }
+  e.classList.add("show");
+}
 
 /* --- rate limiting: login lockout + signup throttle --- */
 function loginGuard(){ return store.get("fresheros_login_guard", { fails:0, windowStart:0, lockedUntil:0 }); }
@@ -2577,9 +2588,9 @@ function googleAuthErrorMessage(err){
     "auth/web-storage-unsupported": "This browser is blocking the storage Google sign-in needs (private/incognito mode can do this). Try a normal browser window, or use email login above.",
     "auth/internal-error": "Google sign-in hit an internal error. Try again in a moment, or use email login above."
   };
-  return map[code] || ("Google sign-in failed" + (code ? " (" + code + ")" : "") + ". Try again, or use email login above.");
+  return map[code] || "Google sign-in failed. Try again, or use email login above.";
 }
-$("#googleBtn").addEventListener("click", async () => {
+$("#googleBtn").addEventListener("click", () => {
   if(googleInFlight) return; /* a second tap would cancel the first popup */
   if(!window.FB || window.FB.mode !== "firebase"){
     toast("Google sign-in is unavailable right now — Firebase could not load. Check your connection, or use email login.");
@@ -2589,12 +2600,25 @@ $("#googleBtn").addEventListener("click", async () => {
   const btnLabel = btn.innerHTML;
   let redirecting = false;
   googleInFlight = true;
+  /* CRITICAL: signInWithPopup must be called synchronously inside the
+     click handler — no await, no async work and no UI mutation before
+     it. Browsers only honour the popup while the click's user
+     activation is live; deferring it gets the popup blocked (or an
+     opaque auth/internal-error with no popup at all). The promise is
+     handled afterwards with .then/.catch. */
+  let popupPromise;
+  try{
+    popupPromise = window.FB.auth.signInWithPopup(googleProvider());
+  }catch(err){
+    googleInFlight = false;
+    authError(googleAuthErrorMessage(err), err && err.code);
+    return;
+  }
   btn.disabled = true;
   btn.textContent = "Opening Google…";
-  try{
-    const cred = await window.FB.auth.signInWithPopup(googleProvider());
+  popupPromise.then(cred => {
     finishGoogleSignIn(cred.user);
-  }catch(err){
+  }).catch(err => {
     const code = (err && err.code) || "";
     const popupUnusable = code === "auth/popup-blocked" ||
       code === "auth/cancelled-popup-request" ||
@@ -2603,26 +2627,26 @@ $("#googleBtn").addEventListener("click", async () => {
       /* Inside an embedded preview frame a redirect would navigate the
          frame itself to Google, which refuses to be framed — say so
          instead of leaving a blank page. */
-      authError("Google sign-in can't run inside this embedded preview. Open fresheros.vercel.app directly in your browser to use Google, or log in with email above.");
-    } else if(popupUnusable){
-      toast("Popup blocked — redirecting to Google instead…");
-      try{
-        await window.FB.auth.signInWithRedirect(googleProvider());
-        redirecting = true; /* page is navigating to Google; keep the button busy */
-        return;
-      }catch(redirectErr){
-        authError(googleAuthErrorMessage(redirectErr));
-      }
-    } else {
-      authError(googleAuthErrorMessage(err));
+      authError("Google sign-in can't run inside this embedded preview. Open fresheros.vercel.app directly in your browser to use Google, or log in with email above.", code);
+      return undefined;
     }
-  }finally{
+    if(popupUnusable){
+      toast("Popup blocked — redirecting to Google instead…");
+      return window.FB.auth.signInWithRedirect(googleProvider())
+        .then(() => { redirecting = true; /* page is navigating to Google; keep the button busy */ })
+        .catch(redirectErr => {
+          authError(googleAuthErrorMessage(redirectErr), redirectErr && redirectErr.code);
+        });
+    }
+    authError(googleAuthErrorMessage(err), code);
+    return undefined;
+  }).finally(() => {
     if(!redirecting){
       googleInFlight = false;
       btn.disabled = false;
       btn.innerHTML = btnLabel;
     }
-  }
+  });
 });
 function startSession(email, name, uid, scroll){
   clearPasswordFields(); /* successful auth: password leaves the DOM now */
@@ -2712,7 +2736,7 @@ if(window.FB && window.FB.mode === "firebase"){
     if(result && result.user) finishGoogleSignIn(result.user);
   }).catch(err => {
     openAuth();
-    authError(googleAuthErrorMessage(err));
+    authError(googleAuthErrorMessage(err), err && err.code);
   });
   window.FB.auth.onAuthStateChanged(user => {
     if(user && !currentUser){
