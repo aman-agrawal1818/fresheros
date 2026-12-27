@@ -577,12 +577,13 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 .search-bar kbd{flex:none;transition:opacity .3s,transform .3s}
 .search-wrap:focus-within .search-bar kbd{opacity:0;transform:translateX(8px)}
 .search-go{flex:none;min-height:44px;padding:9px 20px}
-.search-results{position:absolute;left:0;right:0;top:calc(100% + 12px);border:1px solid var(--line);border-radius:24px;
+.btn:disabled,.switch:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 12px);visibility:hidden;border:1px solid var(--line);border-radius:24px;
   background:color-mix(in srgb,var(--surface2) 94%,transparent);backdrop-filter:blur(20px) saturate(1.5);
   -webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 38px 70px -24px rgba(6,26,32,.55);
   padding:10px;max-height:420px;overflow-y:auto;opacity:0;transform:translateY(-10px) scale(.98);
   pointer-events:none;transition:opacity .32s,transform .38s cubic-bezier(.2,.9,.3,1.2);transform-origin:50% 0}
-.search-results.open{opacity:1;transform:none;pointer-events:auto}
+.search-results.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
 .sr-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px;
   font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .sr-head button{border:none;background:none;color:var(--coral);font-weight:800;font-size:.78rem;padding:4px 6px}
@@ -1268,70 +1269,27 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
           <h3>Live today</h3>
           <ul>
             <li>Real accounts with Firebase Authentication — email/password and Google sign-in. Your password is handled by Firebase's secure auth service; FresherOS never sees or stores it.</li>
-            <li>Your profile, points, streak and proof log sync to Cloud Firestore, so your progress follows you across devices.</li>
-            <li>Firestore security rules enforce owner-only access: you can read and write only your own document — nobody else's.</li>
-            <li>Email verification at signup (with resend), self-serve password reset by email, and a strong password policy for new accounts: 12+ characters with a mix of cases, numbers and symbols.</li>
-            <li>Strict input validation and length caps, password-strength meter, show/hide, login lockout after 5 failed attempts (15 minutes), and rate limits on signup, password reset, AI Senior chat and task completion.</li>
-            <li>Session timeout with auto-logout after inactivity (configurable in Settings), re-authentication before sensitive actions like account deletion, and one-tap data export (JSON) plus account deletion.</li>
-            <li>Dashboard stays locked until you log in, logout clears your local cache instantly, signed-in progress is not kept in localStorage, and every input is escaped against XSS under a tightened Content-Security-Policy that only allows Firebase auth/Firestore endpoints.</li>
+            <li>Your profile, points, streak and proof log sync to Cloud Firestore, protected by owner-only access rules: only your signed-in account can read or write your data.</li>
+            <li>Email verification, self-serve password reset, and a strong password policy for new accounts.</li>
+            <li>Abuse protection on sensitive actions — rate limits, login lockouts and input validation — plus escaping against XSS and a Content-Security-Policy that only allows the services FresherOS actually uses.</li>
+            <li>Session timeout with auto-logout after inactivity, re-authentication before sensitive actions, and one-tap data export (JSON) plus account deletion from Settings.</li>
+            <li>The dashboard stays locked until you log in, signed-in progress is not kept in this browser's local storage, and logging out clears your profile and cached data from this device.</li>
+            <li>Security response headers (transport security, clickjacking, content-sniffing and referrer protection) are applied at the hosting layer on the live site.</li>
           </ul>
         </div>
         <div class="sec-card next reveal">
           <h3>Next hardening steps</h3>
           <ul>
             <li>Firebase App Check and abuse monitoring as the student base grows.</li>
-            <li>College-email verification so leaderboards can be campus-wise and real (leaderboard is opt-in and private by default until then).</li>
-            <li>Moving the inline script into a hashed external file so the CSP can drop 'unsafe-inline' entirely.</li>
-            <li>Server-side rate limiting via Cloud Functions if abuse ever appears — client limits alone are a speed bump, not a wall.</li>
+            <li>College-email verification so leaderboards can be campus-wise and real (leaderboard is opt-in, verified-email only, and private by default until then).</li>
+            <li>Server-side rate limiting if abuse ever appears — client limits alone are a speed bump, not a wall.</li>
           </ul>
         </div>
       </div>
-      <div class="honest-note reveal">Honest note: no product on the internet is literally "100% secure", and anyone who claims otherwise is selling something. What FresherOS does is use Firebase Authentication and owner-only Firestore rules — the same building blocks production apps ship with — plus lockouts, rate limits and XSS protection on top. Still, use a unique password here, turn on 2-Step Verification for your Google account, and log out on shared devices: signed-in progress is kept in Firestore, not localStorage, and logout clears this device — but guest-mode data does live in this browser until you clear it.</div>
+      <div class="honest-note reveal">Honest note: no product on the internet is literally "100% secure", and anyone who claims otherwise is selling something. What FresherOS does is use Firebase Authentication and owner-only Firestore rules — the same building blocks production apps ship with — plus lockouts, rate limits and XSS protection on top. Still, use a unique password here, turn on 2-Step Verification for your Google account, and log out on shared devices.</div>
       <div class="rules-card reveal">
         <h3>Firebase backend — live <span class="mode-badge live" id="modeBadge2">● Firebase connected</span></h3>
-        <p>FresherOS runs on its own Firebase project (<span class="mono">fresheros</span>): Firebase Authentication for accounts and Cloud Firestore for your progress data. What is configured:</p>
-        <ol>
-          <li><b>Authentication</b> with Email/Password and Google sign-in providers enabled.</li>
-          <li><b>Cloud Firestore</b> in production mode, storing each student's state in their own <span class="mono">users/{uid}</span> document.</li>
-          <li><b>Security rules</b> (below) that allow each signed-in student to read and write only their own document — everything else is denied.</li>
-          <li>If Firebase ever fails to load (for example, no network), the app falls back to a local mode on this device instead of breaking, and the badge above says so honestly.</li>
-        </ol>
-        <p style="margin-bottom:10px"><b>Firestore security rules</b> — every student can read and write only their own document:</p>
-        <pre>rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read: if request.auth != null
-                  &amp;&amp; request.auth.uid == userId;
-      allow create, update: if request.auth != null
-                  &amp;&amp; request.auth.uid == userId
-                  &amp;&amp; request.resource.data.keys()
-                       .hasOnly(['name','email','state','createdAt','updatedAt'])
-                  &amp;&amp; request.resource.data.state is map;
-      allow delete: if request.auth != null
-                    &amp;&amp; request.auth.uid == userId;
-    }
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}</pre>
-        <p style="margin-top:14px">Extra guards active on top of Firebase: login lockout after 5 failed attempts (15 minutes), signup and password-reset throttling, AI Senior rate limit (20 messages/minute), task-completion debounce, session timeout with auto-logout, re-authentication for account deletion, full input escaping against XSS, and a tightened Content-Security-Policy. No secrets live in this code — a Firebase web config is a public project identifier, and the rules above are what protect the data. Keep the rules above published in the Firebase console (Firestore → Rules) — the app assumes them.</p>
-        <p style="margin:18px 0 10px"><b>Secure headers for Vercel</b> — add this <span class="mono">vercel.json</span> next to <span class="mono">index.html</span> in the repo so the live site sends HSTS, frame and sniffing protection on every response:</p>
-        <pre id="vercelJson">{
-  "headers": [{
-    "source": "/(.*)",
-    "headers": [
-      { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
-      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
-    ]
-  }]
-}</pre>
-        <div class="out-actions"><button class="btn btn-teal btn-sm" id="copyVercelBtn" type="button">Copy vercel.json</button></div>
+        <p>FresherOS runs on Firebase: Authentication for accounts (Email/Password and Google) and Cloud Firestore for your progress, with each student's data kept in their own private document that only their account can access — everything else is denied by default. If Firebase ever fails to load (for example, no network), the app falls back to a local mode on this device instead of breaking, and the badge above says so honestly.</p>
       </div>
     </div>
   </section>
@@ -1386,7 +1344,7 @@ service cloud.firestore {
             <button class="switch" id="setNotify" type="button" role="switch" aria-checked="false" aria-label="Daily reminder notifications"><i></i></button></div>
           <div class="set-row"><div><b>Reminder time</b><span>When the nudge arrives.</span></div>
             <input type="time" id="setReminderTime" value="19:00" aria-label="Reminder time" /></div>
-          <div class="set-row"><div><b>Leaderboard visibility</b><span>Off by default. Turn on to show your name and points on the leaderboard.</span></div>
+          <div class="set-row"><div><b>Leaderboard visibility</b><span id="leaderboardHint">Off by default. Turn on to show your name and points on the leaderboard.</span></div>
             <button class="switch" id="setLeaderboard" type="button" role="switch" aria-checked="false" aria-label="Show me on the leaderboard"><i></i></button></div>
           <div class="set-row"><div><b>Auto-logout</b><span>Sign out automatically after inactivity.</span></div>
             <select id="setSession" aria-label="Session timeout"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Never</option></select></div>
@@ -1404,7 +1362,7 @@ service cloud.firestore {
             <button class="btn btn-sm" id="resetPwBtn" type="button">Email me a password reset</button>
             <button class="btn btn-sm" id="verifyEmailBtn" type="button">Resend verification email</button>
           </div>
-          <div class="danger-zone">
+          <div class="danger-zone" id="dangerZone">
             <b>Delete account</b>
             <p style="color:var(--muted);font-weight:600;font-size:.92rem;margin:6px 0 13px">Permanently deletes your FresherOS account and your synced progress from Firestore. This cannot be undone. You will be asked to re-authenticate first.</p>
             <button class="btn btn-danger btn-sm" id="deleteAccountBtn" type="button">Delete my account</button>
@@ -2276,7 +2234,7 @@ function renderBestTask(){
     "<h3>" + esc(t.title) + "</h3><p>" + esc(t.desc) + "</p>" +
     '<div class="meta"><span class="chip c1">' + t.time + ' minutes</span><span class="chip c3">+' + t.points + ' points</span>' +
     (state.streak >= 3 ? '<span class="chip c4">Streak bonus included</span>' : "") +
-    (doneToday ? '<span class="chip c2">Streak safe today ✓</span>' : "") + "</div>" +
+    (doneToday && state.streak > 0 ? '<span class="chip c2">Streak safe today ✓</span>' : doneToday ? '<span class="chip c2">Done today ✓</span>' : "") + "</div>" +
     '<div class="proof-row"><input type="text" id="proofInput" maxlength="280" placeholder="Your proof in one line (link, screenshot note, what you did)…" aria-label="Proof of completion" />' +
     '<button class="btn btn-ink" id="completeBtn" type="button">Mark done ✓</button></div>' +
     '<div class="proof-row"><button class="btn btn-sm" id="shuffleBtn" type="button">Shuffle tasks</button></div></div>';
@@ -2324,7 +2282,7 @@ function completeTask(){
   const doneBtn = $("#completeBtn");
   if(doneBtn){ doneBtn.classList.add("success"); doneBtn.innerHTML = '<span class="btn-check">✓</span> Done!'; doneBtn.disabled = true; }
   confettiBurst();
-  toast("Done! +" + currentTask.points + " points" + (firstToday ? " · streak now " + state.streak + (state.streak === 1 ? " day" : " days") + " 🔥" : " · streak already safe today"));
+  toast("Done! +" + currentTask.points + " points" + (firstToday ? " · streak now " + state.streak + (state.streak === 1 ? " day" : " days") + " 🔥" : state.streak > 0 ? " · streak already safe today" : " · done for today"));
   renderStats(); renderDashboard(); setTimeout(renderBestTask, reduceMotion ? 60 : 720);
   if(state.profile) renderProfile(state.profile);
 }
@@ -2441,7 +2399,7 @@ $("#authPassword").addEventListener("input", () => {
 });
 function authError(msg){ const e = $("#eAuthForm"); e.textContent = msg; e.classList.add("show"); }
 
-/* --- rate limiting: login lockout (5 fails / 15 min) + signup throttle --- */
+/* --- rate limiting: login lockout + signup throttle --- */
 function loginGuard(){ return store.get("fresheros_login_guard", { fails:0, windowStart:0, lockedUntil:0 }); }
 function guardCheck(){
   const g = loginGuard(), now = Date.now();
@@ -2474,7 +2432,7 @@ async function loadRemoteState(uid){
       state.settings = Object.assign({}, defaultState.settings, state.settings || {});
       store.del("fresheros_state_v1"); /* signed-in data stays out of localStorage */
       renderStats(); renderDashboard(); generateTasks(false);
-      if(state.profile) renderProfile(state.profile);
+      if(state.profile){ fillProfileForm(state.profile); renderProfile(state.profile); }
     } else {
       saveState(); /* push local progress up */
     }
@@ -2597,16 +2555,53 @@ function applyAuthUI(){
   $("#dashContent").hidden = !loggedIn;
   renderDashboard();
 }
+function fillProfileForm(p){
+  if(!p) return;
+  $("#fName").value = p.name || ""; $("#fCollege").value = p.college || "";
+  $("#fBranch").value = p.branch || "CSE"; $("#fGoal").value = p.goal || "coding";
+  $("#fLevel").value = p.level || "beginner"; $("#fSkills").value = (p.skills || []).join(", ");
+  $("#fEmail").value = p.email || ""; $("#fAbout").value = p.about || "";
+  $("#tGoal").value = p.goal || "coding"; $("#tLevel").value = p.level || "beginner";
+}
+function clearProfileUI(){
+  /* Wipe every trace of the signed-in student's personal data from this
+     device: form fields, generated outputs, hero card, auth fields,
+     feedback/history inputs, chat and the local profile/progress cache.
+     Progress itself stays safe in Firestore for the next login. */
+  ["fName","fCollege","fSkills","fEmail","fAbout","authName","authEmail","authPassword",
+   "feedbackText","histSearch","siteSearch","chatText"].forEach(id => {
+    const el = document.getElementById(id); if(el) el.value = "";
+  });
+  $("#fBranch").value = "CSE"; $("#fGoal").value = "coding"; $("#fLevel").value = "beginner";
+  $("#tGoal").value = "coding"; $("#tLevel").value = "beginner";
+  $$("#profileForm .err").forEach(e => e.classList.remove("show"));
+  $$("#profileForm .invalid").forEach(e => e.classList.remove("invalid"));
+  $("#portfolioOut").innerHTML = '<div class="empty-note">Your portfolio preview will appear here.<br/>Start typing on the left — it updates live.</div>';
+  $("#resumeOut").innerHTML = '<div class="empty-note">Your resume preview will appear here, ready to download.</div>';
+  $("#headlineOut").innerHTML = '<div class="empty-note">Your LinkedIn headline will appear here.</div>';
+  $("#heroName").textContent = "Your Name";
+  $("#heroAvatar").textContent = "YO";
+  $("#heroRole").textContent = "B.Tech CSE · First Year";
+  $("#heroChips").innerHTML = '<span class="chip c1">HTML</span><span class="chip c2">Python</span><span class="chip c3">GitHub</span><span class="chip c4">Public Speaking</span>';
+  const log = $("#chatLog"); if(log) log.innerHTML = "";
+  if(typeof addMsg === "function") addMsg("Hey fresher, I'm your AI Senior 🎓\nAsk me about clubs, coding, hackathons, internships — or tap a question below. Straight answers, one next step, no gyaan.", "bot");
+  store.del("fresheros_state_v1");
+  store.del("fresheros_session_v1");
+  store.del("fresheros_recent_searches");
+  store.del("fresheros_last_reminder");
+}
+window.__clearProfileUI = clearProfileUI;
+window.__fillProfileForm = fillProfileForm;
 async function doLogout(reason){
   const wasFb = window.FB && window.FB.mode === "firebase" && currentUser && currentUser.uid;
   if(wasFb){ try{ await window.FB.auth.signOut(); }catch(e){} }
-  currentUser = null; window.__fosUser = null; store.del("fresheros_session_v1");
-  if(wasFb){
-    /* clear this device: progress is safe in Firestore, not left behind here */
-    store.del("fresheros_state_v1");
-    state = JSON.parse(JSON.stringify(defaultState));
-    renderStats(); generateTasks(false);
-  }
+  currentUser = null; window.__fosUser = null;
+  /* Always clear this device on logout (Firebase or local fallback):
+     account progress lives in Firestore / the account, never left
+     behind in the form or local cache for the next person here. */
+  state = JSON.parse(JSON.stringify(defaultState));
+  clearProfileUI();
+  renderStats(); generateTasks(false);
   applyAuthUI();
   toast(reason || "Logged out. Your streak and proof stay saved in your account.");
 }
@@ -2692,12 +2687,12 @@ function addMsg(text, who){
 const seniorMsgTimes = [];
 function askSenior(text){
   const q = (text || "").trim(); if(!q) return;
-  /* rate limit: max 20 messages per minute */
+  /* rate limit AI Senior messages */
   const now = Date.now();
   while(seniorMsgTimes.length && now - seniorMsgTimes[0] > 60000) seniorMsgTimes.shift();
   if(seniorMsgTimes.length >= 20){
     addMsg(q, "me");
-    addMsg("Slow down, champ — 20 questions a minute is plenty. Take a breath, try today's task, then ask me again in a bit.", "bot");
+    addMsg("Slow down, champ — that is plenty of questions for now. Take a breath, try today's task, then ask me again in a bit.", "bot");
     return;
   }
   seniorMsgTimes.push(now);
@@ -3076,7 +3071,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   function pickSearch(i){
     const item = sResults[i]; if(!item) return;
     saveRecent(sInput.value || item.title);
-    closeSearch(); sInput.blur();
+    closeSearch(); sInput.value = ""; sInput.blur();
     item.run();
   }
   sInput.addEventListener("focus", renderSearch);
@@ -3084,13 +3079,19 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   sInput.addEventListener("keydown", e => {
     if(e.key === "ArrowDown"){ e.preventDefault(); if(sResults.length) setSearchActive((sActive + 1) % sResults.length); }
     else if(e.key === "ArrowUp"){ e.preventDefault(); if(sResults.length) setSearchActive((sActive - 1 + sResults.length) % sResults.length); }
-    else if(e.key === "Escape"){ closeSearch(); sInput.blur(); }
+    else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); closeSearch(); sInput.blur(); }
+  });
+  sWrap.addEventListener("focusout", e => {
+    if(!sWrap.contains(e.relatedTarget)) closeSearch();
   });
   $("#siteSearchForm").addEventListener("submit", e => {
     e.preventDefault();
     if(sResults.length) pickSearch(sActive);
     else if(sInput.value.trim()){ saveRecent(sInput.value); toast("No match — try a shorter word like “coding”."); }
   });
+  /* pointerdown (capture) so the panel closes even when the outside
+     tap lands on an element that swallows the later click event */
+  document.addEventListener("pointerdown", e => { if(!sWrap.contains(e.target)) closeSearch(); }, true);
   document.addEventListener("click", e => { if(!sWrap.contains(e.target)) closeSearch(); });
 
   /* ---------- command palette (Ctrl+K) ---------- */
@@ -3128,6 +3129,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   }
   $("#paletteBtn").addEventListener("click", openPalette);
   pBack.addEventListener("click", e => { if(e.target === pBack) closePalette(); });
+  pBack.addEventListener("pointerdown", e => { if(e.target === pBack) closePalette(); });
   pInput.addEventListener("input", renderPalette);
   pInput.addEventListener("keydown", e => {
     if(e.key === "ArrowDown"){ e.preventDefault(); if(pResults.length) setPaletteActive((pActive + 1) % pResults.length); }
@@ -3289,10 +3291,6 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     }catch(e){ /* malformed share link: ignore safely */ }
   })();
 
-  /* ---------- copy vercel.json ---------- */
-  const vc = $("#copyVercelBtn");
-  if(vc) vc.addEventListener("click", () => copyText($("#vercelJson").textContent.trim(), "vercel.json copied — add it to the repo root."));
-
   /* ---------- dashboard extras: goal, freeze, badges, analytics, history ---------- */
   const BADGES = [
     { id:"first", ico:"🌱", name:"First Proof", desc:"Complete 1 task", test:() => state.totalDone >= 1 },
@@ -3366,8 +3364,10 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
       ? total + " points in 14 days · active " + active + " of 14 days · best day: " + best.label + " (" + best.pts + " pts)."
       : "No points in the last 14 days yet. Your first task lights up the chart.";
     renderHistory();
-    /* leaderboard privacy */
-    const me = state.leaderboardOptIn
+    /* leaderboard privacy: opt-in + verified email only */
+    const lbUser = fbUser();
+    const lbVisible = !!(state.leaderboardOptIn && lbUser && lbUser.emailVerified);
+    const me = lbVisible
       ? ((currentUser && currentUser.name) ? currentUser.name.split(" ")[0] + " (you)" : "You")
       : "You (private)";
     const rows = [
@@ -3377,7 +3377,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     $("#leaderboard").innerHTML = rows.map((r, i) =>
       '<div class="lb-row"' + (r.you ? ' style="background:var(--yellow-soft);border-radius:12px;padding-left:10px;padding-right:10px;color:var(--card-ink)"' : "") +
       '><span class="lb-rank">' + (i + 1) + "</span><span>" + esc(r.name) + '</span><span class="lb-pts">' + r.pts + " pts</span></div>").join("") +
-      (state.leaderboardOptIn ? "" : '<p style="margin-top:10px;color:var(--muted);font-size:.84rem;font-weight:650">You are private by default — opt in from Settings to show your name.</p>');
+      (lbVisible ? "" : '<p style="margin-top:10px;color:var(--muted);font-size:.84rem;font-weight:650">You are private by default — opt in from Settings (verified email required) to show your name.</p>');
   }
   function renderHistory(){
     const q = ($("#histSearch").value || "").trim().toLowerCase();
@@ -3424,6 +3424,31 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
       status.textContent = "You are using FresherOS as a guest on this device. Log in to sync across devices and manage your account here.";
     }
     $("#verifyBanner").classList.toggle("show", !!(u && !u.emailVerified));
+    /* Guests get preferences only: account actions stay disabled/hidden
+       until login, and leaderboard opt-in needs a verified email. */
+    const guest = !currentUser;
+    const verified = !!(u && u.emailVerified);
+    if(state.leaderboardOptIn && !verified){
+      state.leaderboardOptIn = false; saveState();
+      paintSwitch($("#setLeaderboard"), false);
+    }
+    [["#resetPwBtn", guest], ["#verifyEmailBtn", guest || verified],
+     ["#deleteAccountBtn", guest], ["#setSession", guest],
+     ["#setLeaderboard", !verified]].forEach(([sel, off]) => {
+      const el = $(sel); if(!el) return;
+      el.disabled = !!off;
+      el.setAttribute("aria-disabled", off ? "true" : "false");
+      el.title = off ? (sel === "#setLeaderboard"
+        ? "Verify your email to appear on the leaderboard"
+        : guest ? "Log in first" : "") : "";
+    });
+    const dz = $("#dangerZone"); if(dz) dz.style.display = guest ? "none" : "";
+    const hint = $("#leaderboardHint");
+    if(hint) hint.textContent = verified
+      ? "Off by default. Turn on to show your name and points on the leaderboard."
+      : guest
+        ? "Log in with a verified email to appear on the leaderboard. Private by default."
+        : "Verify your email first — only verified accounts can appear on the leaderboard.";
   }
   $("#setTheme").addEventListener("change", e => {
     const v = e.target.value;
@@ -3439,6 +3464,14 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     toast("Theme: " + v + ".");
   });
   $("#setLeaderboard").addEventListener("click", () => {
+    const u = fbUser();
+    if(!state.leaderboardOptIn && !(u && u.emailVerified)){
+      state.leaderboardOptIn = false; refreshSettings(); renderExtras();
+      toast(currentUser
+        ? "Verify your email first — only verified accounts can appear on the leaderboard."
+        : "Log in with a verified email to appear on the leaderboard.");
+      return;
+    }
     state.leaderboardOptIn = !state.leaderboardOptIn; saveState(); refreshSettings(); renderExtras();
     toast(state.leaderboardOptIn ? "You are now visible on the leaderboard." : "Leaderboard privacy on — your name is hidden.");
   });
@@ -3482,18 +3515,31 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     return false;
   }
   async function sendReset(email){
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){ toast("Enter your account email first."); return false; }
+    email = String(email || "").trim().toLowerCase().slice(0, 120);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      toast("Enter a valid email address first, then tap Forgot password.");
+      return false;
+    }
     if(resetThrottled()){ toast("Reset limit reached for this hour — check your inbox or try later."); return false; }
     if(window.FB && window.FB.mode === "firebase"){
       try{ await window.FB.auth.sendPasswordResetEmail(email); }
       catch(e){ /* do not reveal whether the account exists */ }
-      toast("If an account exists for " + email + ", a reset link is on its way. Check spam too.");
+      toast("If an account exists for that email, a reset link is on its way. Check spam too.");
       return true;
     }
     toast("Password reset needs Firebase — check your connection and try again.");
     return false;
   }
-  $("#forgotPwBtn").addEventListener("click", () => sendReset($("#authEmail").value.trim().toLowerCase()));
+  $("#forgotPwBtn").addEventListener("click", async () => {
+    /* Read the login email field at click time, exactly as typed. */
+    const field = $("#authEmail");
+    const email = field.value.trim().toLowerCase();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    $("#eAuthEmail").classList.toggle("show", !valid);
+    field.classList.toggle("invalid", !valid);
+    if(!valid){ field.focus(); toast("Enter your account email above first."); return; }
+    await sendReset(email);
+  });
   $("#resetPwBtn").addEventListener("click", () => {
     if(currentUser && currentUser.email) sendReset(currentUser.email);
     else { openAuth(); toast("Log in first, or use Forgot password with your email."); }
@@ -3597,9 +3643,9 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
           store.set("fresheros_users_v1", users);
         }
       }catch(e){ toast("Deletion needs a fresh login — log out, log in, then try again."); return; }
-      store.del("fresheros_state_v1"); store.del("fresheros_session_v1");
       state = JSON.parse(JSON.stringify(defaultState));
       currentUser = null; window.__fosUser = null;
+      if(window.__clearProfileUI) window.__clearProfileUI();
       renderStats(); generateTasks(false); applyAuthUI();
       toast("Account and synced data deleted. Take care, fresher.");
       window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" });
