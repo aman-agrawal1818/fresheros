@@ -6,9 +6,10 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#edf5f1" id="themeColorMeta" />
 <script>(function(){try{var t=localStorage.getItem("fresheros_theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<meta name="fresheros-version" content="2026.12.27.1" />
 <meta name="description" content="FresherOS — the first-year survival kit. One form builds your portfolio, resume and LinkedIn headline. A daily task engine, streaks, proof log and an AI Senior keep you moving." />
 <!-- Content Security Policy: only our own code, Google Fonts and Firebase/Google auth endpoints may load or connect. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://apis.google.com wss:; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://apis.google.com wss:; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Team Rising Stars" />
@@ -832,6 +833,26 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 .set-row .btn{flex:none}
 @media(max-width:560px){.set-row{flex-wrap:wrap}.offline-bar{top:76px}}
 
+/* smart auto-refresh: new-version banner */
+.update-banner{position:fixed;left:50%;z-index:460;width:min(560px,calc(100vw - 32px));
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,0);
+  display:none;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--ink);color:var(--bg);border:1px solid var(--line);border-radius:22px;
+  padding:16px 18px;box-shadow:0 30px 56px -20px rgba(0,0,0,.6)}
+.update-banner.show{display:flex;animation:ubIn .45s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes ubIn{from{opacity:0;transform:translate(-50%,24px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.update-banner .ub-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#ffcf3f,var(--yellow));color:#2a1d00;font-weight:900;font-size:1.2rem}
+.update-banner .ub-main{flex:1;min-width:180px}
+.update-banner b{font-family:var(--font-display);font-size:1.05rem;display:block;line-height:1.25}
+.update-banner span{font-size:.87rem;font-weight:600;opacity:.82}
+.update-banner .ub-acts{display:flex;gap:9px;flex-wrap:wrap;margin-left:auto}
+.update-banner .ub-later{background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);box-shadow:none}
+@media(max-width:560px){.update-banner .ub-acts{margin-left:0;width:100%}.update-banner .ub-acts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.update-banner.show{animation:none}}
+@media print{.update-banner{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1350,6 +1371,8 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
             <button class="switch" id="setLeaderboard" type="button" role="switch" aria-checked="false" aria-label="Show me on the leaderboard"><i></i></button></div>
           <div class="set-row"><div><b>Auto-logout</b><span>Sign out automatically after inactivity.</span></div>
             <select id="setSession" aria-label="Session timeout"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Never</option></select></div>
+          <div class="set-row"><div><b>Auto-refresh</b><span id="autoRefreshNote">Checks for a new FresherOS version every few minutes and refreshes only when you are idle — never while you are typing or a dialog is open. Your streak and daily task also reset at midnight without reloading.</span></div>
+            <button class="switch" id="setAutoRefresh" type="button" role="switch" aria-checked="true" aria-label="Auto-refresh when a new version is available"><i></i></button></div>
           <div class="set-row"><div><b>Install FresherOS</b><span>Add it to your home screen like an app.</span></div>
             <button class="btn btn-sm" id="installBtn" type="button">Install app</button></div>
           <div class="set-row"><div><b>Onboarding tour</b><span>Replay the 60-second walkthrough.</span></div>
@@ -1568,6 +1591,14 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 </div>
 <button id="toTop" type="button" aria-label="Back to top">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+  <div class="ub-ico" aria-hidden="true">↻</div>
+  <div class="ub-main"><b>New version available</b><span id="updateBannerNote">Refresh to get the latest FresherOS. It will also refresh on its own once you are idle.</span></div>
+  <div class="ub-acts">
+    <button class="btn btn-sm ub-later" id="updateLaterBtn" type="button">Later</button>
+    <button class="btn btn-yellow btn-sm" id="updateRefreshBtn" type="button">Refresh</button>
+  </div>
+</div>
 
 <!-- Firebase SDK (compat builds: same Auth + Firestore APIs, loadable as classic
      scripts so this stays a single exportable file for Netlify / GitHub Pages). -->
@@ -1654,7 +1685,7 @@ async function copyText(text, okMsg){
 /* ---------- state ---------- */
 const defaultState = { points:0, streak:0, bestStreak:0, lastDoneDate:null, doneDates:{}, proofs:[], totalDone:0, profile:null,
   weeklyGoal:5, freezes:1, freezeDates:{}, leaderboardOptIn:false, badgesSeen:[], feedback:[],
-  settings:{ notifications:false, reminderTime:"19:00", sessionMins:30 } };
+  settings:{ notifications:false, reminderTime:"19:00", sessionMins:30, autoRefresh:true } };
 let state = Object.assign({}, defaultState, store.get("fresheros_state_v1", {}));
 let firestoreSyncTimer = null;
 function saveState(){
@@ -3329,7 +3360,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   state.leaderboardOptIn = !!state.leaderboardOptIn;
   state.badgesSeen = state.badgesSeen || [];
   state.feedback = state.feedback || [];
-  state.settings = Object.assign({ notifications:false, reminderTime:"19:00", sessionMins:30 }, state.settings || {});
+  state.settings = Object.assign({ notifications:false, reminderTime:"19:00", sessionMins:30, autoRefresh:true }, state.settings || {});
   const fbUser = () => (window.FB && window.FB.mode === "firebase" && window.FB.auth) ? window.FB.auth.currentUser : null;
 
   /* ---------- offline / online ---------- */
@@ -3562,6 +3593,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   function paintSwitch(el, on){ el.setAttribute("aria-checked", on ? "true" : "false"); }
   function refreshSettings(){
     paintSwitch($("#setNotify"), !!state.settings.notifications);
+    paintSwitch($("#setAutoRefresh"), state.settings.autoRefresh !== false);
     paintSwitch($("#setLeaderboard"), !!state.leaderboardOptIn);
     $("#setReminderTime").value = state.settings.reminderTime || "19:00";
     $("#setSession").value = String(state.settings.sessionMins == null ? 30 : state.settings.sessionMins);
@@ -3873,6 +3905,154 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
+
+  /* ---------- smart auto-refresh ----------
+     1) Version watch: every 5 minutes (and when the tab becomes visible
+        again) fetch this page with a cache-buster and compare its
+        fresheros-version meta against the running one. A newer version
+        shows the "New version available" banner; it auto-reloads only
+        once the user has been idle for a minute, has no unsaved form
+        input, and no dialog/banner is open. "Later" snoozes that
+        version for this session. Settings can turn this off (default on).
+     2) Midnight reset: streak, dashboard and the daily task roll over
+        to the new day in place — no reload needed. */
+  (function(){
+    const versionMeta = document.querySelector('meta[name="fresheros-version"]');
+    const APP_VERSION = versionMeta ? versionMeta.getAttribute("content") : "";
+    const note = $("#autoRefreshNote");
+    if(note && APP_VERSION) note.textContent += " You are on version " + APP_VERSION + ".";
+    const enabled = () => state.settings.autoRefresh !== false;
+    const banner = $("#updateBanner");
+    let pendingVersion = null, dismissedVersion = null, bannerShownAt = 0;
+    let lastCheckAt = 0, checking = false;
+
+    /* --- idle + unsaved-input tracking --- */
+    let lastInteractAt = Date.now();
+    const bumpIdle = () => { const n = Date.now(); if(n - lastInteractAt > 1000) lastInteractAt = n; };
+    ["pointerdown","pointermove","keydown","touchstart","wheel","scroll","input"].forEach(ev =>
+      window.addEventListener(ev, bumpIdle, { passive:true }));
+    const baselines = new WeakMap(), dirtyEls = new Set();
+    const isEditable = el => el && el.matches &&
+      el.matches("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select") &&
+      !el.closest("#settings") && el.id !== "histSearch";
+    document.addEventListener("focusin", e => {
+      if(isEditable(e.target) && !baselines.has(e.target)) baselines.set(e.target, e.target.value);
+    });
+    const trackDirty = e => {
+      const el = e.target;
+      if(!isEditable(el)) return;
+      if(!baselines.has(el)) baselines.set(el, "");
+      if(el.value !== baselines.get(el)) dirtyEls.add(el); else dirtyEls.delete(el);
+    };
+    document.addEventListener("input", trackDirty);
+    document.addEventListener("change", trackDirty);
+    document.addEventListener("submit", e => {
+      /* a submitted form is saved — its fields no longer block refresh */
+      e.target.querySelectorAll("input, textarea, select").forEach(el => {
+        baselines.set(el, el.value); dirtyEls.delete(el);
+      });
+    });
+    function hasUnsavedInput(){
+      let dirty = false;
+      dirtyEls.forEach(el => {
+        if(!document.contains(el) || el.value === baselines.get(el)) dirtyEls.delete(el);
+        else dirty = true;
+      });
+      if(dirty) return true;
+      return $$('input[type="password"]').some(el => el.value.length > 0);
+    }
+    const dialogOpen = () => !!document.querySelector(
+      ".modal-back.open, .consent.show, .tour-card.show, .search-results.open");
+
+    /* --- version check + banner --- */
+    function showBanner(version){
+      pendingVersion = version;
+      if(!banner.classList.contains("show")){
+        bannerShownAt = Date.now();
+        banner.classList.add("show");
+      }
+      $("#updateBannerNote").textContent =
+        "Version " + version + " is ready. Refresh now, or it will refresh on its own once you are idle — never while you are typing.";
+    }
+    function hideBanner(){ banner.classList.remove("show"); }
+    function doReload(){
+      const v = encodeURIComponent(pendingVersion || Date.now());
+      location.replace(location.pathname + "?v=" + v + location.hash);
+    }
+    async function checkForUpdate(force){
+      if(!enabled() || checking || !navigator.onLine) return;
+      if(location.protocol !== "http:" && location.protocol !== "https:") return;
+      if(!force && Date.now() - lastCheckAt < 4 * 60 * 1000) return;
+      checking = true; lastCheckAt = Date.now();
+      try{
+        const res = await fetch(location.pathname + "?vcheck=" + Date.now(),
+          { cache:"no-store", credentials:"same-origin" });
+        if(res.ok){
+          const html = await res.text();
+          const m = html.match(/name="fresheros-version"\s+content="([^"]+)"/) ||
+                    html.match(/content="([^"]+)"\s+name="fresheros-version"/);
+          const found = m ? m[1] : "";
+          if(found && APP_VERSION && found !== APP_VERSION && found !== dismissedVersion) showBanner(found);
+          else if(found && found === APP_VERSION){ pendingVersion = null; hideBanner(); }
+        }
+      }catch(e){ /* offline / blocked: stay silent, retry next cycle */ }
+      checking = false;
+    }
+    $("#updateRefreshBtn").addEventListener("click", doReload);
+    $("#updateLaterBtn").addEventListener("click", () => {
+      dismissedVersion = pendingVersion; pendingVersion = null; hideBanner();
+      toast("Okay — refresh whenever you are ready. The update will wait.");
+    });
+    $("#setAutoRefresh").addEventListener("click", () => {
+      state.settings.autoRefresh = !enabled();
+      saveState(); refreshSettings();
+      if(enabled()){
+        toast("Auto-refresh on — new versions will load when you are idle.");
+        setTimeout(() => checkForUpdate(true), 800);
+      } else {
+        pendingVersion = null; hideBanner();
+        toast("Auto-refresh off — refresh manually to get new versions.");
+      }
+    });
+    setTimeout(() => checkForUpdate(true), 45000);
+    setInterval(() => checkForUpdate(false), 5 * 60 * 1000);
+    window.addEventListener("online", () => checkForUpdate(false));
+    /* auto-reload gate: banner seen, user idle, nothing unsaved, no dialog */
+    setInterval(() => {
+      if(!pendingVersion || !enabled()) return;
+      if(Date.now() - bannerShownAt < 15000) return;
+      if(Date.now() - lastInteractAt < 60000) return;
+      if(hasUnsavedInput() || dialogOpen()) return;
+      doReload();
+    }, 10000);
+
+    /* --- midnight dashboard reset (no reload) --- */
+    let lastDay = todayKey(), midnightTimer = null;
+    function dailyReset(){
+      refreshStreak(); saveState();
+      renderStats(); renderDashboard();
+      if(typeof generateTasks === "function") generateTasks(false);
+      toast("New day — streak, dashboard and today's task refreshed ✦");
+    }
+    function checkDayChange(){
+      const t = todayKey();
+      if(t !== lastDay){ lastDay = t; dailyReset(); }
+    }
+    function scheduleMidnight(){
+      clearTimeout(midnightTimer);
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+      midnightTimer = setTimeout(() => { checkDayChange(); scheduleMidnight(); },
+        Math.max(1000, next.getTime() - now.getTime()));
+    }
+    scheduleMidnight();
+    setInterval(checkDayChange, 30000); /* sleep / clock-change fallback */
+    document.addEventListener("visibilitychange", () => {
+      if(document.hidden) return;
+      checkDayChange();
+      checkForUpdate(false);
+    });
+  })();
 
   /* ---------- keep settings in sync with auth changes ---------- */
   const baseApplyAuth = applyAuthUI;
