@@ -24,3 +24,4 @@ FresherOS is a single-page web app built for freshers, deployed as a static site
 ## Deployment
 
 Imported from this GitHub repository into Vercel as a static project (no build command, output root).
+**Live site:** https://fresheros.vercel.app/
