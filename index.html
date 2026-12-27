@@ -6,12 +6,13 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#edf5f1" id="themeColorMeta" />
 <script>(function(){try{var t=localStorage.getItem("fresheros_theme");if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
-<meta name="fresheros-version" content="2026.12.27.1" />
+<meta name="fresheros-version" content="2026.12.27.2" />
 <meta name="description" content="FresherOS — the first-year survival kit. One form builds your portfolio, resume and LinkedIn headline. A daily task engine, streaks, proof log and an AI Senior keep you moving." />
 <!-- Content Security Policy: only our own code, Google Fonts and Firebase/Google auth endpoints may load or connect. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://apis.google.com wss:; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://apis.google.com wss:; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; manifest-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<!-- Deploy note: also serve /robots.txt allowing all crawlers (full text in the Security section). -->
 <meta name="author" content="Team Rising Stars" />
 <meta name="keywords" content="FresherOS, first year, B.Tech, portfolio builder, resume builder, daily task, streak, AI senior, hackathon, internship" />
 <link rel="canonical" href="https://fresheros.vercel.app/" />
@@ -27,7 +28,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="FresherOS" />
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22FresherOS%20%5Cu2014%20First%20Year%20Survival%20Kit%22%2C%20%22short_name%22%3A%20%22FresherOS%22%2C%20%22description%22%3A%20%22One%20form%20builds%20your%20portfolio%2C%20resume%20and%20LinkedIn%20headline.%20One%20daily%20task%2C%20streaks%2C%20proof%20log%20and%20an%20AI%20Senior.%22%2C%20%22start_url%22%3A%20%22https%3A//fresheros.vercel.app/%22%2C%20%22scope%22%3A%20%22https%3A//fresheros.vercel.app/%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23edf5f1%22%2C%20%22theme_color%22%3A%20%22%2300917c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%252300917c%27/%253E%253Cpath%20d%3D%27M50%2014%2060%2040l27%202-21%2018%207%2027-23-15-23%2015%207-27-21-18%2027-2z%27%20fill%3D%27%2523ffb703%27/%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D" />
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22FresherOS%20%E2%80%94%20First%20Year%20Survival%20Kit%22%2C%20%22short_name%22%3A%20%22FresherOS%22%2C%20%22id%22%3A%20%22https%3A%2F%2Ffresheros.vercel.app%2F%22%2C%20%22description%22%3A%20%22One%20form%20builds%20your%20portfolio%2C%20resume%20and%20LinkedIn%20headline.%20One%20daily%20task%2C%20streaks%2C%20proof%20log%20and%20an%20AI%20Senior.%22%2C%20%22lang%22%3A%20%22en%22%2C%20%22dir%22%3A%20%22ltr%22%2C%20%22start_url%22%3A%20%22https%3A%2F%2Ffresheros.vercel.app%2F%22%2C%20%22scope%22%3A%20%22https%3A%2F%2Ffresheros.vercel.app%2F%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%23edf5f1%22%2C%20%22theme_color%22%3A%20%22%2300917c%22%2C%20%22categories%22%3A%20%5B%22education%22%2C%20%22productivity%22%5D%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%252300917c%27%2F%253E%253Cpath%20d%3D%27M50%2014%2060%2040l27%202-21%2018%207%2027-23-15-23%2015%207-27-21-18%2027-2z%27%20fill%3D%27%2523ffb703%27%2F%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%252300917c%27%2F%253E%253Cpath%20d%3D%27M50%2014%2060%2040l27%202-21%2018%207%2027-23-15-23%2015%207-27-21-18%2027-2z%27%20fill%3D%27%2523ffb703%27%2F%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27%252300917c%27%2F%253E%253Cpath%20d%3D%27M50%2014%2060%2040l27%202-21%2018%207%2027-23-15-23%2015%207-27-21-18%2027-2z%27%20fill%3D%27%2523ffb703%27%2F%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22maskable%22%7D%5D%7D" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2300917c'/%3E%3Cpath d='M50 14 60 40l27 2-21 18 7 27-23-15-23 15 7-27-21-18 27-2z' fill='%23ffb703'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2300917c'/%3E%3Cpath d='M50 14 60 40l27 2-21 18 7 27-23-15-23 15 7-27-21-18 27-2z' fill='%23ffb703'/%3E%3C/svg%3E" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FresherOS","url":"https://fresheros.vercel.app/","applicationCategory":"EducationApplication","operatingSystem":"Web","description":"First-year survival kit: portfolio, resume and LinkedIn headline builder with a daily task engine, streaks, proof log and AI Senior.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Team Rising Stars"}}</script>
@@ -288,7 +289,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);
 .err{color:#d92d0f;font-weight:750;font-size:.88rem;margin-top:6px;display:none}
 :root[data-theme="dark"] .err{color:#ff9a85}
 .err.show{display:block}
-.err .err-code{display:block;margin-top:4px;font-family:var(--font-mono);font-size:.72rem;font-weight:600;opacity:.75;word-break:break-all}
 input.invalid{border-color:#d92d0f;background:#fff1ec;color:#3a1408}
 
 /* output tabs */
@@ -350,6 +350,11 @@ input.invalid{border-color:#d92d0f;background:#fff1ec;color:#3a1408}
 .alt .pts{font-family:var(--font-mono);font-weight:700;white-space:nowrap;background:var(--lime-soft);color:var(--card-ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.83rem}
 .proof-row{display:flex;gap:11px;margin-top:18px;flex-wrap:wrap}
 .proof-row input{flex:1;min-width:210px;background:rgba(255,255,255,.92);color:#17202b;border-color:rgba(42,29,0,.25)}
+.proof-row input.invalid{border-color:#d92d0f;background:#fff1ec;box-shadow:0 0 0 4px rgba(217,45,15,.22)}
+.proof-row input:disabled{opacity:.65}
+.deploy-note{margin-top:16px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:18px;padding:14px 18px}
+.deploy-note summary{cursor:pointer;font-weight:800;min-height:32px}
+.deploy-note pre{margin-top:12px;max-height:320px;overflow:auto}
 
 /* dashboard */
 .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
@@ -669,11 +674,14 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
 .skel-title{height:30px;width:58%;margin-bottom:18px}
 
 /* command palette + shortcuts */
-.palette{width:min(620px,100%);padding:14px;border-radius:28px}
+.palette{width:min(620px,100%);padding:14px;border-radius:28px;overflow-x:hidden}
 .palette-input-row{display:flex;align-items:center;gap:12px;padding:6px 12px 12px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
 .palette-input-row input{border:none!important;background:transparent!important;box-shadow:none!important;min-height:48px;
   font-size:1.12rem;font-weight:650;padding:8px 2px;transform:none!important}
-.palette-list{max-height:min(52vh,440px);overflow-y:auto;padding:10px 2px 4px}
+.palette-list{max-height:min(52vh,440px);overflow-y:auto;overflow-x:hidden;padding:10px 2px 4px;scrollbar-gutter:stable}
+.palette .sr-item{max-width:100%;box-sizing:border-box}
+.palette .sr-item:hover,.palette .sr-item.active{transform:none}
+.search-results{overflow-x:hidden}
 .palette-foot{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px 6px;color:var(--muted);font-size:.82rem;font-weight:650;
   border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
 .shortcut-list{display:grid;gap:6px;margin-top:8px}
@@ -1312,7 +1320,48 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
       <div class="rules-card reveal">
         <h3>Firebase backend — live <span class="mode-badge live" id="modeBadge2">● Firebase connected</span></h3>
         <p>FresherOS runs on Firebase: Authentication for accounts (Email/Password and Google) and Cloud Firestore for your progress, with each student's data kept in their own private document that only their account can access — everything else is denied by default. If Firebase ever fails to load (for example, no network), the app falls back to a local mode on this device instead of breaking, and the badge above says so honestly.</p>
-        <p><strong>Google sign-in setup note (for whoever deploys FresherOS):</strong> <span class="mono">fresheros.vercel.app</span> must be listed in Firebase Console → Authentication → Settings → <strong>Authorized domains</strong>, with the Google provider enabled under Sign-in method — otherwise Google sign-in is rejected with <span class="mono">auth/unauthorized-domain</span> even though email login keeps working. The live site also sends <span class="mono">Cross-Origin-Opener-Policy: same-origin-allow-popups</span> (see <span class="mono">vercel.json</span>) so the Google popup can talk back to this page; a stricter COOP value silently breaks popup sign-in.</p>
+        <p><strong>Google sign-in setup note (for whoever deploys FresherOS):</strong> <span class="mono">fresheros.vercel.app</span> must be listed in Firebase Console → Authentication → Settings → <strong>Authorized domains</strong>, with the Google provider enabled under Sign-in method — otherwise Google sign-in is rejected for that domain even though email login keeps working. The live site also sends <span class="mono">Cross-Origin-Opener-Policy: same-origin-allow-popups</span> (see <span class="mono">vercel.json</span>) so the Google popup can talk back to this page; a stricter COOP value silently breaks popup sign-in.</p>
+        <details class="deploy-note">
+          <summary>PWA + robots deploy note (for whoever deploys FresherOS)</summary>
+          <p style="margin-top:10px">This single file ships a valid inline web app manifest (a <span class="mono">data:</span> URI in the page head, with name, start URL, standalone display, theme colours and 192/512/maskable icons) as a fallback, so Add to Home Screen has the right name, icon and colours. That alone does not make FresherOS truly installable or offline-capable: browsers will not register a service worker from a <span class="mono">blob:</span> or <span class="mono">data:</span> URL, so the page only attempts a guarded registration of <span class="mono">/sw.js</span> on the live HTTPS origin and ignores failure until that file exists. Full installability and offline support require deploying these three real files from the site root (and exporting 192×192 and 512×512 PNG icons from the star mark):</p>
+          <p style="margin-top:12px"><strong>manifest.webmanifest</strong> — then point the manifest link at it instead of the data URI:</p>
+          <pre>{
+  "name": "FresherOS — First Year Survival Kit",
+  "short_name": "FresherOS",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf5f1",
+  "theme_color": "#00917c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}</pre>
+          <p style="margin-top:12px"><strong>sw.js</strong> — network-first for pages (so auto-refresh still sees new versions), cache fallback offline:</p>
+          <pre>const CACHE = "fresheros-v2026.12.27.2";
+self.addEventListener("install", e =&gt; { self.skipWaiting(); });
+self.addEventListener("activate", e =&gt; {
+  e.waitUntil(caches.keys().then(keys =&gt;
+    Promise.all(keys.filter(k =&gt; k !== CACHE).map(k =&gt; caches.delete(k))))
+    .then(() =&gt; self.clients.claim()));
+});
+self.addEventListener("fetch", e =&gt; {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    fetch(e.request).then(res =&gt; {
+      const copy = res.clone();
+      caches.open(CACHE).then(c =&gt; c.put(e.request, copy));
+      return res;
+    }).catch(() =&gt; caches.match(e.request, { ignoreSearch: true }))
+  );
+});</pre>
+          <p style="margin-top:12px"><strong>robots.txt</strong> — the page already carries a robots meta tag; this file lets crawlers find the same policy at the root:</p>
+          <pre>User-agent: *
+Allow: /</pre>
+        </details>
       </div>
     </div>
   </section>
@@ -1565,7 +1614,7 @@ html.theme-anim .tab-btn,html.theme-anim .seg button,html.theme-anim .search-res
   </div>
 </div>
 <div class="tour-card" id="tourCard" role="dialog" aria-label="FresherOS tour">
-  <span class="tour-step" id="tourStep">Step 1 of 5</span>
+  <span class="tour-step" id="tourStep">Step 1 of 6</span>
   <h3 id="tourTitle">Welcome to FresherOS</h3>
   <p id="tourText"></p>
   <div class="acts">
@@ -1967,6 +2016,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const GOAL_LABEL = { coding:"Learn coding", portfolio:"Build portfolio & personal brand", hackathon:"Win hackathons", internship:"Get an internship", academics:"Top my academics", communication:"Communication & confidence" };
 const LEVEL_LABEL = { beginner:"Beginner", intermediate:"Intermediate", advanced:"Advanced" };
 let headlineStyle = 0;
+const HEADLINE_STYLE_NAMES = ["Professional","Builder","Fresher","Developer","Personal","Goal-led","Skills-first","Future"];
+function syncHeadlineButtons(){
+  $$("#headlineStyles .tpl-btn").forEach((b, i) =>
+    b.setAttribute("aria-pressed", i === ((headlineStyle % 8) + 8) % 8 ? "true" : "false"));
+}
 
 const cleanText = (v, cap) => String(v || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, cap);
 function readProfile(){
@@ -2040,8 +2094,11 @@ function renderProfile(p){
     "<h4>Skills</h4><ul>" + p.skills.map(s => "<li>" + esc(s) + "</li>").join("") + "</ul>" +
     "<h4>Focus &amp; Goals</h4><ul><li>" + esc(GOAL_LABEL[p.goal]) + " (" + esc(LEVEL_LABEL[p.level]) + " level)</li>" +
     "<li>Daily practice system: one task + proof log, " + state.streak + "-day current streak, " + state.totalDone + " tasks completed on FresherOS</li></ul></div>";
-  $("#headlineOut").innerHTML = '<div class="headline-box">' + esc(headlineFor(p, headlineStyle)) + "</div>" +
-    '<p style="margin-top:13px;color:var(--muted);font-weight:600;font-size:.92rem">Paste this into LinkedIn → Edit profile → Headline. Tap "Try another style" for a different tone.</p>';
+  const hsIdx = ((headlineStyle % 8) + 8) % 8;
+  $("#headlineOut").innerHTML = '<div class="headline-box">' + esc(headlineFor(p, hsIdx)) + "</div>" +
+    '<p style="margin-top:13px;color:var(--muted);font-weight:600;font-size:.92rem">Style ' + (hsIdx + 1) + " of 8 · " + HEADLINE_STYLE_NAMES[hsIdx] +
+    ' — paste this into LinkedIn → Edit profile → Headline. Tap "Try another style" to cycle to the next tone.</p>';
+  syncHeadlineButtons();
 }
 function validateProfile(p, showErrors){
   const checks = [
@@ -2061,8 +2118,12 @@ function syncProfile(save){
   const p = readProfile();
   renderProfile(p);
   if(save && validateProfile(p, false)){ state.profile = p; saveState(); }
-  /* keep task engine in sync */
-  $("#tGoal").value = p.goal; $("#tLevel").value = p.level;
+  /* Keep the task engine matched to the builder: if goal/level changed,
+     regenerate today's task immediately (not only after "Pick my task"). */
+  const taskGoalEl = $("#tGoal"), taskLevelEl = $("#tLevel");
+  const taskPrefsChanged = taskGoalEl.value !== p.goal || taskLevelEl.value !== p.level;
+  taskGoalEl.value = p.goal; taskLevelEl.value = p.level;
+  if(taskPrefsChanged && typeof generateTasks === "function") generateTasks(false);
 }
 ["fName","fCollege","fBranch","fGoal","fLevel","fSkills","fEmail","fAbout"].forEach(id => {
   $("#" + id).addEventListener("input", () => syncProfile(true));
@@ -2091,7 +2152,13 @@ function needProfile(){
   return p;
 }
 $("#copyHeadlineBtn").addEventListener("click", () => { const p = needProfile(); if(p) copyText(headlineFor(p, headlineStyle), "Headline copied — paste it on LinkedIn."); });
-$("#regenHeadlineBtn").addEventListener("click", () => { headlineStyle++; const p = needProfile(); if(p) renderProfile(p); });
+$("#regenHeadlineBtn").addEventListener("click", () => {
+  const p = needProfile(); if(!p) return;
+  headlineStyle = (headlineStyle + 1) % 8; /* cycle 0→1→…→7→0, never stuck */
+  syncHeadlineButtons();
+  renderProfile(p);
+  toast("Headline style " + (headlineStyle + 1) + " of 8: " + HEADLINE_STYLE_NAMES[headlineStyle]);
+});
 $("#copyPortfolioBtn").addEventListener("click", () => {
   const p = needProfile(); if(!p) return;
   copyText(p.name + " — B.Tech " + p.branch + ", " + p.college + "\n" + aboutFor(p) + "\nSkills: " + p.skills.join(", ") + "\nFocus: " + GOAL_LABEL[p.goal] + (p.email ? "\nContact: " + p.email : ""), "Portfolio summary copied.");
@@ -2247,15 +2314,29 @@ function pickTasks(){
     time: selectedTime, goal, level
   }));
 }
+/* One completion per task per day: identity is day + goal + time + title.
+   Checked against the proof log, so it survives reloads, shuffles,
+   swapping to an alternative and back, and re-renders. */
+function taskKey(t, date){ return (date || todayKey()) + "|" + t.goal + "|" + t.time + "|" + t.title; }
+function taskDoneOn(t, date){
+  const day = date || todayKey(), key = taskKey(t, day);
+  return (state.proofs || []).some(x =>
+    x.key ? x.key === key
+          : (x.date === day && x.title === t.title && (!x.goal || x.goal === t.goal) && (!x.time || x.time === t.time)));
+}
 function generateTasks(announce){
   const tasks = pickTasks();
   currentTask = tasks[0];
   renderBestTask();
-  $("#altTaskOut").innerHTML = tasks.slice(1).map((t, i) =>
-    '<div class="alt"><div><h4>' + esc(t.title) + "</h4><p>" + esc(t.desc) + '</p></div>' +
+  $("#altTaskOut").innerHTML = tasks.slice(1).map((t, i) => {
+    const altDone = taskDoneOn(t);
+    return '<div class="alt"><div><h4>' + esc(t.title) + "</h4><p>" + esc(t.desc) + '</p></div>' +
     '<div style="display:grid;gap:8px;justify-items:end"><span class="pts">+' + t.points + ' pts</span>' +
-    '<button class="btn btn-sm" type="button" data-alt="' + (i + 1) + '">Do this instead</button></div></div>'
-  ).join("");
+    (altDone
+      ? '<button class="btn btn-sm" type="button" disabled aria-disabled="true">Done today ✓</button>'
+      : '<button class="btn btn-sm" type="button" data-alt="' + (i + 1) + '">Do this instead</button>') +
+    '</div></div>';
+  }).join("");
   $$("#altTaskOut [data-alt]").forEach(btn => btn.addEventListener("click", () => {
     const all = pickTasks();
     currentTask = all[parseInt(btn.dataset.alt, 10)];
@@ -2267,16 +2348,27 @@ function generateTasks(announce){
 function renderBestTask(){
   const t = currentTask; if(!t) return;
   const doneToday = !!state.doneDates[todayKey()];
+  const thisTaskDone = taskDoneOn(t);
   $("#bestTaskOut").innerHTML =
     '<div class="best-task"><div class="tag">Best task for you · ' + esc(GOAL_LABEL[t.goal]) + " · " + esc(LEVEL_LABEL[t.level]) + "</div>" +
     "<h3>" + esc(t.title) + "</h3><p>" + esc(t.desc) + "</p>" +
     '<div class="meta"><span class="chip c1">' + t.time + ' minutes</span><span class="chip c3">+' + t.points + ' points</span>' +
     (state.streak >= 3 ? '<span class="chip c4">Streak bonus included</span>' : "") +
     (doneToday && state.streak > 0 ? '<span class="chip c2">Streak safe today ✓</span>' : doneToday ? '<span class="chip c2">Done today ✓</span>' : "") + "</div>" +
-    '<div class="proof-row"><input type="text" id="proofInput" maxlength="280" placeholder="Your proof in one line (link, screenshot note, what you did)…" aria-label="Proof of completion" />' +
-    '<button class="btn btn-ink" id="completeBtn" type="button">Mark done ✓</button></div>' +
+    (thisTaskDone
+      ? '<div class="proof-row"><input type="text" id="proofInput" maxlength="280" value="" disabled placeholder="Already logged today — proof saved in your timeline ✓" aria-label="Proof of completion (already logged today)" />' +
+        '<button class="btn btn-ink" id="completeBtn" type="button" disabled aria-disabled="true">Done today ✓</button></div>' +
+        '<p style="margin-top:12px;font-weight:700;color:#5c4300">This task is already counted for today. Shuffle or pick another task for bonus points — the same task cannot be marked done twice in one day.</p>'
+      : '<div class="proof-row"><input type="text" id="proofInput" maxlength="280" placeholder="Proof required — one line: link, screenshot note, or what you did…" aria-label="Proof of completion (required)" aria-required="true" />' +
+        '<button class="btn btn-ink" id="completeBtn" type="button">Mark done ✓</button></div>') +
     '<div class="proof-row"><button class="btn btn-sm" id="shuffleBtn" type="button">Shuffle tasks</button></div></div>';
-  $("#completeBtn").addEventListener("click", completeTask);
+  const completeBtnEl = $("#completeBtn");
+  if(completeBtnEl && !completeBtnEl.disabled) completeBtnEl.addEventListener("click", completeTask);
+  const proofEl = $("#proofInput");
+  if(proofEl && !proofEl.disabled){
+    proofEl.addEventListener("input", () => proofEl.classList.remove("invalid"));
+    proofEl.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); completeTask(); } });
+  }
   $("#shuffleBtn").addEventListener("click", () => { taskSeed++; generateTasks(false); });
 }
 function confettiBurst(){
@@ -2296,12 +2388,29 @@ function confettiBurst(){
     ], { duration: 1150 + Math.random() * 500, easing:"cubic-bezier(.2,.8,.3,1)" }).onfinish = () => el.remove();
   }
 }
-let lastCompleteAt = 0;
+let lastCompleteAt = 0, completingTask = false;
 function completeTask(){
-  if(!currentTask) return;
+  if(!currentTask || completingTask) return;
+  const proofInput = $("#proofInput");
+  /* Idempotent: same task + same day can never award points twice,
+     however the button is reached (double-tap, Enter, re-render). */
+  if(taskDoneOn(currentTask)){
+    if(proofInput) proofInput.value = "";
+    renderBestTask();
+    toast("Already done today ✓ — this task is counted. Pick another for bonus points.");
+    return;
+  }
+  const proof = cleanText(proofInput ? proofInput.value : "", 280);
+  if(proof.length < 3){
+    if(proofInput){ proofInput.classList.add("invalid"); proofInput.focus(); }
+    toast("Add one line of proof first — a link or what you did. Proof over promises ✦");
+    return;
+  }
   if(Date.now() - lastCompleteAt < 1500){ toast("Easy there — one completion at a time."); return; }
+  completingTask = true;
   lastCompleteAt = Date.now();
-  const proof = cleanText($("#proofInput").value, 280) || "Completed: " + currentTask.title;
+  const doneBtnEarly = $("#completeBtn");
+  if(doneBtnEarly) doneBtnEarly.disabled = true; /* lock before any state change */
   const today = todayKey(), yesterday = todayKey(Date.now() - 864e5);
   const firstToday = !state.doneDates[today];
   if(firstToday){
@@ -2314,14 +2423,23 @@ function completeTask(){
   }
   state.points += currentTask.points;
   state.totalDone += 1;
-  state.proofs.unshift({ title: currentTask.title, proof, points: currentTask.points, date: today, at: Date.now(), goal: currentTask.goal, time: currentTask.time });
+  state.proofs.unshift({ key: taskKey(currentTask, today), title: currentTask.title, proof, points: currentTask.points, date: today, at: Date.now(), goal: currentTask.goal, time: currentTask.time });
   state.proofs = state.proofs.slice(0, 60);
   saveState();
+  const proofInputAfter = $("#proofInput");
+  if(proofInputAfter){ proofInputAfter.value = ""; proofInputAfter.disabled = true; } /* proof field cleared */
   const doneBtn = $("#completeBtn");
-  if(doneBtn){ doneBtn.classList.add("success"); doneBtn.innerHTML = '<span class="btn-check">✓</span> Done!'; doneBtn.disabled = true; }
+  if(doneBtn){ doneBtn.classList.add("success"); doneBtn.innerHTML = '<span class="btn-check">✓</span> Done today'; doneBtn.disabled = true; doneBtn.setAttribute("aria-disabled", "true"); }
   confettiBurst();
   toast("Done! +" + currentTask.points + " points" + (firstToday ? " · streak now " + state.streak + (state.streak === 1 ? " day" : " days") + " 🔥" : state.streak > 0 ? " · streak already safe today" : " · done for today"));
-  renderStats(); renderDashboard(); setTimeout(renderBestTask, reduceMotion ? 60 : 720);
+  renderStats(); renderDashboard();
+  const completedTask = currentTask;
+  setTimeout(() => {
+    completingTask = false;
+    generateTasks(false); /* refresh alt list done-states too */
+    currentTask = completedTask; /* stay on the task just finished */
+    renderBestTask(); /* renders disabled "Done today" + cleared proof */
+  }, reduceMotion ? 60 : 720);
   if(state.profile) renderProfile(state.profile);
 }
 $("#genTaskBtn").addEventListener("click", () => { if(window.__genWithSkeleton) window.__genWithSkeleton(); else generateTasks(true); });
@@ -2401,7 +2519,7 @@ function randomSalt(){
    fields plus their visible state (show/hide toggle, strength meter,
    error styling) whenever a dialog closes, the login/signup tab
    switches, auth succeeds, or the user logs out. */
-function clearPasswordFields(){
+function clearPasswordOnly(){
   ["authPassword", "reauthPassword"].forEach(id => {
     const el = document.getElementById(id);
     if(el){ el.value = ""; el.classList.remove("invalid"); el.type = "password"; }
@@ -2409,9 +2527,15 @@ function clearPasswordFields(){
   const bar = $("#strengthBar"); if(bar){ bar.style.width = "0"; bar.style.background = ""; }
   const lbl = $("#strengthLbl"); if(lbl) lbl.textContent = "";
   const err = $("#eAuthPassword"); if(err) err.classList.remove("show");
-  const reErr = $("#eReauth"); if(reErr){ reErr.textContent = ""; reErr.classList.remove("show"); }
   const tg = $("#pwToggle");
   if(tg){ tg.textContent = "Show"; tg.setAttribute("aria-label", "Show password"); }
+}
+function clearPasswordFields(){
+  clearPasswordOnly();
+  /* Dialog close/reopen, tab switch, logout: no stale error either. */
+  const formErr = $("#eAuthForm");
+  if(formErr){ formErr.textContent = ""; formErr.classList.remove("show"); }
+  const reErr = $("#eReauth"); if(reErr){ reErr.textContent = ""; reErr.classList.remove("show"); }
 }
 window.__clearPasswordFields = clearPasswordFields;
 function setAuthMode(mode){
@@ -2454,14 +2578,13 @@ $("#authPassword").addEventListener("input", () => {
   $("#strengthLbl").textContent = v ? "Password strength: " + labels[s] : "";
 });
 function authError(msg, code){
+  /* Raw provider error codes stay in the console only — never on screen.
+     Any auth failure (wrong password included) clears the password field
+     immediately, while the friendly message stays visible. */
+  if(code) console.warn("[FresherOS auth]", code);
+  clearPasswordOnly();
   const e = $("#eAuthForm");
   e.textContent = msg;
-  if(code){
-    const small = document.createElement("span");
-    small.className = "err-code";
-    small.textContent = code; /* actual Firebase error.code, small, for debugging */
-    e.appendChild(small);
-  }
   e.classList.add("show");
 }
 
@@ -2497,8 +2620,11 @@ async function loadRemoteState(uid){
       state = Object.assign({}, defaultState, snap.data().state);
       state.settings = Object.assign({}, defaultState.settings, state.settings || {});
       store.del("fresheros_state_v1"); /* signed-in data stays out of localStorage */
-      renderStats(); renderDashboard(); generateTasks(false);
       if(state.profile){ fillProfileForm(state.profile); renderProfile(state.profile); }
+      /* task prefs come from the loaded profile, then generate */
+      $("#tGoal").value = $("#fGoal").value;
+      $("#tLevel").value = $("#fLevel").value;
+      renderStats(); renderDashboard(); generateTasks(false);
     } else {
       saveState(); /* push local progress up */
     }
@@ -2734,6 +2860,8 @@ function clearProfileUI(){
   $("#heroAvatar").textContent = "YO";
   $("#heroRole").textContent = "B.Tech CSE · First Year";
   $("#heroChips").innerHTML = '<span class="chip c1">HTML</span><span class="chip c2">Python</span><span class="chip c3">GitHub</span><span class="chip c4">Public Speaking</span>';
+  const proofEl = document.getElementById("proofInput");
+  if(proofEl){ proofEl.value = ""; proofEl.disabled = false; proofEl.classList.remove("invalid"); }
   const log = $("#chatLog"); if(log) log.innerHTML = "";
   if(typeof addMsg === "function") addMsg("Hey fresher, I'm your AI Senior 🎓\nAsk me about clubs, coding, hackathons, internships — or tap a question below. Straight answers, one next step, no gyaan.", "bot");
   store.del("fresheros_state_v1");
@@ -2753,7 +2881,11 @@ async function doLogout(reason){
      behind in the form or local cache for the next person here. */
   state = JSON.parse(JSON.stringify(defaultState));
   clearProfileUI();
-  renderStats(); generateTasks(false);
+  /* Done-today state resets with the account: fresh task, enabled
+     Mark done button, empty proof field, no "Done today" chip. */
+  $("#tGoal").value = $("#fGoal").value;
+  $("#tLevel").value = $("#fLevel").value;
+  renderStats(); generateTasks(false); renderDashboard();
   applyAuthUI();
   toast(reason || "Logged out. Your streak and proof stay saved in your account.");
 }
@@ -2882,6 +3014,9 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     $("#tGoal").value = p.goal || "coding"; $("#tLevel").value = p.level || "beginner";
     renderProfile(p);
   }
+  /* Initial daily task must match the builder goal/level from the start. */
+  $("#tGoal").value = $("#fGoal").value;
+  $("#tLevel").value = $("#fLevel").value;
   renderStats();
   generateTasks(false);
   applyAuthUI();
@@ -3248,7 +3383,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     sActive = i;
     $$("#searchResults .sr-item").forEach(el => el.classList.toggle("active", parseInt(el.dataset.i, 10) === i));
     const act = $("#searchResults .sr-item.active");
-    if(act) act.scrollIntoView({ block:"nearest" });
+    if(act) act.scrollIntoView({ block:"nearest", inline:"nearest" });
   }
   function closeSearch(){
     sBox.classList.remove("open");
@@ -3378,12 +3513,12 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
 
   /* ---------- onboarding tour ---------- */
   const TOUR = [
-    { id:null, title:"Welcome to FresherOS", text:"Your first-year system: one form, one daily task, daily proof. This 60-second tour shows the five stops that matter." },
-    { id:"builder", title:"1 · Profile Builder", text:"Fill one form and get a portfolio preview, a downloadable resume (3 templates) and 8 LinkedIn headline styles — live as you type." },
-    { id:"tasks", title:"2 · Daily Task Engine", text:"Goal × level × your free time picks one right-sized task. Mark it done with one line of proof to grow your streak." },
-    { id:"dashboard", title:"3 · Dashboard", text:"Progress score, streak calendar, weekly goal, achievements, analytics and your full proof history — unlocked after login." },
-    { id:"senior", title:"4 · AI Senior", text:"Ask about clubs, coding, hackathons or lazy days. It knows your goal, streak and weekly progress, so answers stay personal." },
-    { id:"settings", title:"5 · Settings & security", text:"Reminders, privacy (leaderboard is opt-in), session timeout, data export and account deletion — you stay in control." }
+    { id:null, title:"Welcome to FresherOS", text:"Your first-year system: one form, one daily task, daily proof. This 60-second tour walks through the sections that matter." },
+    { id:"builder", title:"Profile Builder", text:"Fill one form and get a portfolio preview, a downloadable resume (3 templates) and 8 LinkedIn headline styles — live as you type." },
+    { id:"tasks", title:"Daily Task Engine", text:"Goal × level × your free time picks one right-sized task. Mark it done with one line of proof to grow your streak." },
+    { id:"dashboard", title:"Dashboard", text:"Progress score, streak calendar, weekly goal, achievements, analytics and your full proof history — unlocked after login." },
+    { id:"senior", title:"AI Senior", text:"Ask about clubs, coding, hackathons or lazy days. It knows your goal, streak and weekly progress, so answers stay personal." },
+    { id:"settings", title:"Settings & security", text:"Reminders, privacy (leaderboard is opt-in), session timeout, data export and account deletion — you stay in control." }
   ];
   let tourIdx = -1, tourTarget = null;
   function showTour(i){
@@ -3417,7 +3552,21 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   }
   if(consent) maybeAutoTour();
 
-  /* ---------- PWA install prompt ---------- */
+  /* ---------- PWA install prompt + service worker ---------- */
+  /* The manifest ships inline as a valid data: URI (see <head>) as a
+     fallback for Add to Home Screen. A service worker cannot
+     be registered from a blob:/data: URL, so registration is attempted
+     only on the live HTTPS origin where /sw.js can be served as a real
+     file (contents in the Security section deploy note); any failure is
+     swallowed and the app keeps working as a normal website. */
+  if("serviceWorker" in navigator &&
+     location.protocol === "https:" &&
+     location.hostname === "fresheros.vercel.app"){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" })
+        .catch(err => console.warn("[FresherOS] service worker not registered:", err && err.message));
+    });
+  }
   let installEvent = null;
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; });
   $("#installBtn").addEventListener("click", async () => {
@@ -3439,10 +3588,10 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     toast("Resume template: " + btn.textContent);
   }));
   const hsWrap = $("#headlineStyles");
-  ["Professional","Builder","Fresher","Developer","Personal","Goal-led","Skills-first","Future"].forEach((label, i) => {
+  HEADLINE_STYLE_NAMES.forEach((label, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "tpl-btn"; b.textContent = label;
-    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.setAttribute("aria-pressed", i === headlineStyle ? "true" : "false");
     b.addEventListener("click", () => {
       headlineStyle = i;
       $$("#headlineStyles .tpl-btn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
@@ -3795,7 +3944,10 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     e.preventDefault();
     const pw = $("#reauthPassword").value;
     const err = $("#eReauth");
-    const fail = m => { err.textContent = m; err.classList.add("show"); };
+    const fail = m => {
+      const pwEl = $("#reauthPassword"); if(pwEl) pwEl.value = ""; /* wrong password: field cleared */
+      err.textContent = m; err.classList.add("show");
+    };
     err.classList.remove("show");
     try{
       const u = fbUser();
@@ -3850,7 +4002,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
       state = JSON.parse(JSON.stringify(defaultState));
       currentUser = null; window.__fosUser = null;
       if(window.__clearProfileUI) window.__clearProfileUI();
-      renderStats(); generateTasks(false); applyAuthUI();
+      renderStats(); generateTasks(false); renderDashboard(); applyAuthUI();
       toast("Account and synced data deleted. Take care, fresher.");
       window.scrollTo({ top:0, behavior: RM ? "auto" : "smooth" });
     });
