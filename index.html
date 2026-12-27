@@ -2359,7 +2359,25 @@ function randomSalt(){
   else for(let i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
   return Array.from(a).map(b => b.toString(16).padStart(2, "0")).join("");
 }
+/* Never leave a typed password sitting in the DOM: clear both password
+   fields plus their visible state (show/hide toggle, strength meter,
+   error styling) whenever a dialog closes, the login/signup tab
+   switches, auth succeeds, or the user logs out. */
+function clearPasswordFields(){
+  ["authPassword", "reauthPassword"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){ el.value = ""; el.classList.remove("invalid"); el.type = "password"; }
+  });
+  const bar = $("#strengthBar"); if(bar){ bar.style.width = "0"; bar.style.background = ""; }
+  const lbl = $("#strengthLbl"); if(lbl) lbl.textContent = "";
+  const err = $("#eAuthPassword"); if(err) err.classList.remove("show");
+  const reErr = $("#eReauth"); if(reErr){ reErr.textContent = ""; reErr.classList.remove("show"); }
+  const tg = $("#pwToggle");
+  if(tg){ tg.textContent = "Show"; tg.setAttribute("aria-label", "Show password"); }
+}
+window.__clearPasswordFields = clearPasswordFields;
 function setAuthMode(mode){
+  clearPasswordFields(); /* tab switch: password never carries across */
   authMode = mode;
   $("#tabLoginBtn").setAttribute("aria-selected", mode === "login" ? "true" : "false");
   $("#tabSignupBtn").setAttribute("aria-selected", mode === "signup" ? "true" : "false");
@@ -2372,8 +2390,8 @@ function setAuthMode(mode){
 }
 $("#tabLoginBtn").addEventListener("click", () => setAuthMode("login"));
 $("#tabSignupBtn").addEventListener("click", () => setAuthMode("signup"));
-function openAuth(){ $("#authModal").classList.add("open"); setTimeout(() => $("#authEmail").focus(), 60); }
-function closeAuth(){ $("#authModal").classList.remove("open"); }
+function openAuth(){ clearPasswordFields(); $("#authModal").classList.add("open"); setTimeout(() => $("#authEmail").focus(), 60); }
+function closeAuth(){ clearPasswordFields(); $("#authModal").classList.remove("open"); }
 $("#openAuthBtn").addEventListener("click", openAuth);
 $("#dashLoginBtn").addEventListener("click", openAuth);
 $("#authClose").addEventListener("click", closeAuth);
@@ -2533,6 +2551,7 @@ $("#googleBtn").addEventListener("click", async () => {
   }
 });
 function startSession(email, name, uid, scroll){
+  clearPasswordFields(); /* successful auth: password leaves the DOM now */
   currentUser = { email, name: name || "Student", uid: uid || null, at: Date.now() };
   window.__fosUser = currentUser;
   /* Firebase persists its own auth session securely; we persist nothing
@@ -2569,9 +2588,12 @@ function clearProfileUI(){
      feedback/history inputs, chat and the local profile/progress cache.
      Progress itself stays safe in Firestore for the next login. */
   ["fName","fCollege","fSkills","fEmail","fAbout","authName","authEmail","authPassword",
-   "feedbackText","histSearch","siteSearch","chatText"].forEach(id => {
+   "reauthPassword","feedbackText","histSearch","siteSearch","chatText"].forEach(id => {
     const el = document.getElementById(id); if(el) el.value = "";
   });
+  clearPasswordFields(); /* logout/deletion: reset toggle, strength + errors too */
+  $("#authModal").classList.remove("open");
+  $("#reauthModal").classList.remove("open");
   $("#fBranch").value = "CSE"; $("#fGoal").value = "coding"; $("#fLevel").value = "beginner";
   $("#tGoal").value = "coding"; $("#tLevel").value = "beginner";
   $$("#profileForm .err").forEach(e => e.classList.remove("show"));
@@ -2593,6 +2615,7 @@ function clearProfileUI(){
 window.__clearProfileUI = clearProfileUI;
 window.__fillProfileForm = fillProfileForm;
 async function doLogout(reason){
+  clearPasswordFields(); /* logout: clear immediately, before any await */
   const wasFb = window.FB && window.FB.mode === "firebase" && currentUser && currentUser.uid;
   if(wasFb){ try{ await window.FB.auth.signOut(); }catch(e){} }
   currentUser = null; window.__fosUser = null;
@@ -2735,38 +2758,63 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
 
   /* ---------- theme toggle ---------- */
   const themeBtn = $("#themeToggle");
-  function paintThemeBtn(){
-    const dark = document.documentElement.dataset.theme === "dark";
+  /* One source of truth for theme: the saved preference
+     ("light" | "dark" | absent = system). The header toggle, the
+     Settings combobox and the OS-change listener all go through
+     setTheme(), which repaints BOTH controls so they never disagree. */
+  function savedThemePref(){
+    try{ const t = localStorage.getItem("fresheros_theme");
+      return (t === "light" || t === "dark") ? t : "system"; }catch(e){ return "system"; }
+  }
+  function syncThemeSelect(){
+    const sel = $("#setTheme");
+    if(sel) sel.value = savedThemePref();
+  }
+  function paintThemeBtn(theme){
+    const dark = (theme || document.documentElement.dataset.theme) === "dark";
     themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
     themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     const meta = $("#themeColorMeta");
     if(meta) meta.setAttribute("content", dark ? "#050e13" : "#edf5f1");
+    syncThemeSelect();
   }
-  function setTheme(next, save){
+  /* pref: "light" | "dark" | "system" to save, or null to leave the
+     saved preference untouched (OS theme changed under "system"). */
+  function setTheme(next, pref){
+    if(pref === "system"){ try{ localStorage.removeItem("fresheros_theme"); }catch(e){} }
+    else if(pref === "light" || pref === "dark"){
+      try{ localStorage.setItem("fresheros_theme", pref); }catch(e){}
+    }
+    paintThemeBtn(next); /* sync header + Settings select immediately */
     const apply = () => {
       document.documentElement.dataset.theme = next;
       document.documentElement.style.colorScheme = next;
-      paintThemeBtn();
+      paintThemeBtn(next);
     };
     document.documentElement.classList.add("theme-anim");
     if(!RM && document.startViewTransition){
       try{ document.startViewTransition(apply); }catch(e){ apply(); }
     } else apply();
     setTimeout(() => document.documentElement.classList.remove("theme-anim"), 650);
-    if(save){ try{ localStorage.setItem("fresheros_theme", next); }catch(e){} }
   }
   function toggleTheme(){
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(next, true);
+    setTheme(next, next);
     toast(next === "dark" ? "Dark mode on — easy on the eyes." : "Light mode on — fresh and bright.");
   }
+  /* Settings combobox entry point: same path as the header toggle,
+     so choosing there also repaints the header button. */
+  window.__applyThemePref = function(pref){
+    const next = pref === "system"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : pref;
+    setTheme(next, pref);
+  };
   themeBtn.addEventListener("click", toggleTheme);
   paintThemeBtn();
   const sysTheme = window.matchMedia("(prefers-color-scheme: dark)");
   if(sysTheme.addEventListener) sysTheme.addEventListener("change", e => {
-    let saved = null;
-    try{ saved = localStorage.getItem("fresheros_theme"); }catch(_){}
-    if(saved !== "light" && saved !== "dark") setTheme(e.matches ? "dark" : "light", false);
+    if(savedThemePref() === "system") setTheme(e.matches ? "dark" : "light", null);
   });
 
   /* ---------- branded intro loader ---------- */
@@ -3452,15 +3500,20 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
   }
   $("#setTheme").addEventListener("change", e => {
     const v = e.target.value;
-    const next = v === "system"
-      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-    try{
-      if(v === "system") localStorage.removeItem("fresheros_theme");
-      else localStorage.setItem("fresheros_theme", v);
-    }catch(err){}
-    const meta = $("#themeColorMeta"); if(meta) meta.setAttribute("content", next === "dark" ? "#050e13" : "#edf5f1");
+    /* Same code path as the header toggle, so the header button,
+       this combobox and the saved preference always agree. */
+    if(window.__applyThemePref) window.__applyThemePref(v);
+    else {
+      const next = v === "system"
+        ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : v;
+      document.documentElement.dataset.theme = next;
+      document.documentElement.style.colorScheme = next;
+      try{
+        if(v === "system") localStorage.removeItem("fresheros_theme");
+        else localStorage.setItem("fresheros_theme", v);
+      }catch(err){}
+      const meta = $("#themeColorMeta"); if(meta) meta.setAttribute("content", next === "dark" ? "#050e13" : "#edf5f1");
+    }
     toast("Theme: " + v + ".");
   });
   $("#setLeaderboard").addEventListener("click", () => {
@@ -3563,14 +3616,23 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
 
   /* ---------- re-authentication for sensitive actions ---------- */
   let pendingAction = null;
+  function openReauth(){
+    if(window.__clearPasswordFields) window.__clearPasswordFields();
+    $("#reauthModal").classList.add("open");
+    setTimeout(() => $("#reauthPassword").focus(), 60);
+  }
+  function closeReauth(){
+    if(window.__clearPasswordFields) window.__clearPasswordFields();
+    $("#reauthModal").classList.remove("open");
+    pendingAction = null;
+  }
   function requireReauth(label, action){
     const u = fbUser();
     if(!currentUser){ toast("Log in first to manage your account."); openAuth(); return; }
     if(!u){ /* demo fallback: verify local password hash */
       pendingAction = action;
       $("#reauthSub").textContent = "Re-enter your password to " + label + ".";
-      $("#reauthModal").classList.add("open");
-      setTimeout(() => $("#reauthPassword").focus(), 60);
+      openReauth();
       return;
     }
     const providers = (u.providerData || []).map(p => p.providerId);
@@ -3583,10 +3645,13 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
     }
     pendingAction = action;
     $("#reauthSub").textContent = "For your security, re-enter your password to " + label + ".";
-    $("#reauthModal").classList.add("open");
-    setTimeout(() => $("#reauthPassword").focus(), 60);
+    openReauth();
   }
-  $("#reauthClose").addEventListener("click", () => { $("#reauthModal").classList.remove("open"); pendingAction = null; });
+  $("#reauthClose").addEventListener("click", closeReauth);
+  $("#reauthModal").addEventListener("click", e => { if(e.target === $("#reauthModal")) closeReauth(); });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape" && $("#reauthModal").classList.contains("open")) closeReauth();
+  });
   $("#reauthForm").addEventListener("submit", async e => {
     e.preventDefault();
     const pw = $("#reauthPassword").value;
@@ -3604,7 +3669,7 @@ $$("#chipAsks button").forEach(b => b.addEventListener("click", () => askSenior(
         if(!rec || (await hashPassword(pw, rec.salt)) !== rec.hash){ fail("Wrong password — try again."); return; }
       }
     }catch(ex){ fail("Wrong password or too many attempts — try again in a bit."); return; }
-    $("#reauthPassword").value = "";
+    if(window.__clearPasswordFields) window.__clearPasswordFields(); /* success: clear before acting */
     $("#reauthModal").classList.remove("open");
     const act = pendingAction; pendingAction = null;
     if(act) act();
